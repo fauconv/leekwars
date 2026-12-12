@@ -7,14 +7,14 @@ global boolean EFFECT_DEBUG = false
 global boolean ACTION_DEBUG = true
 global boolean BASIC_STRATEGY_DEBUG = true
 
-include("utils/gamedebug.leek")
+include("utils/gamedebug.ls")
 //include("utils/gamenodebug")
 
 /**************************************************************************
  * strategy files
  **************************************************************************/
-include("engine/strategy.leek")
-include("strategies/basicstrategy/basicstrategy.leek")
+include("engine/strategy.ls")
+include("strategies/basicstrategy/basicstrategy.ls")
 
 /**************************************************************************
  * init

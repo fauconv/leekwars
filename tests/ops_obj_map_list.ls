@@ -1,5 +1,5 @@
 // @version:4
-include("../src/leekscript/utils/functions.leek");
+include("../src/leekscript/utils/functions.ls");
 integer opts, opts2;
 opts = getOperations();
 
