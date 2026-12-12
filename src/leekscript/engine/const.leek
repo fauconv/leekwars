@@ -406,5 +406,5 @@ function getEffectsInfo(integer type) => Array<any> {
     setRegister("const.leek->getEffectsInfo_"+type, "type ("+type+") inconnu");
     return EFFECT_TYPE_TRANSLATOR_CATEGORY[0]!;
   }
-  return EFFECT_TYPE_TRANSLATOR_CATEGORY[type]!;
+  return EFFECT_TYPE_TRANSLATOR_CATEGORY[type];
 }
