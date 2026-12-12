@@ -1,8 +1,8 @@
 // @version:4
 // @strict
-include("chain.leek");
-include("objects.leek");
-include("functions.leek");
+include("chain.ls");
+include("objects.ls");
+include("functions.ls");
 
 /***************************************************************************
  * GameDebug

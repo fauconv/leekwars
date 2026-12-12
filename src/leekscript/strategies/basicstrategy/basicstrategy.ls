@@ -1,9 +1,9 @@
 // @version:4
 // @strict
-include("movecell.leek")
-include("basicstrategytools.leek")
-include("basicstrategyconst.leek")
-include("basicstrategyfunctions.leek")
+include("movecell.ls")
+include("basicstrategytools.ls")
+include("basicstrategyconst.ls")
+include("basicstrategyfunctions.ls")
 /****************************************************************************
  * BasicStrategy
  ***************************************************************************/
