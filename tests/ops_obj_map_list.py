@@ -1,15 +1,8 @@
-class GameDebug:
-    __str = ""
-    __opt = System.operations
-    __ram = System.usedRAM
+from ..src.python.utils.gamedebug import GameDebug
 
-    @classmethod
-    def displayOpt(cls, txt = ""):
-        opt = System.operations
-        print(txt +": "+str(opt-GameDebug.__opt-9))
-        GameDebug.__opt = System.operations
+GameDebug.addOperation(text="init")
+print("coucou")
+GameDebug.addOperation(text="vide")
+GameDebug.addOperation(text="vide2")
 
-GameDebug.displayOpt("init")
-GameDebug.displayOpt("vide")
-GameDebug.displayOpt("vide2")
-Debug.pause()
+GameDebug.display()
