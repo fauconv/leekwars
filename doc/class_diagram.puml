@@ -184,6 +184,7 @@ abstract class LeekRound {
   +Map<string,Array<ToolRound>> toolCategories
   +enum moveState
   +enum combatState
+  
   #constructor(Round roundObj, Leek|LeekRound leek)
   +void update()
   -void init()
@@ -337,9 +338,10 @@ Round *-- LeekRound : leeksRound
 LeekRound *-- ToolRound : toolsRound
 LeekRound o-- WeaponRound : weaponsRound
 LeekRound o-- ChipRound : chipsRound
+LeekRound o-- Action : actionsStack
+LeekRound o-- Action : simulatedActions
 ToolRound <|-- WeaponRound
 ToolRound <|-- ChipRound
-LeekRound o-- Action : actions
 Strategy .right.> Talk : use
 Strategy ..> Board : use
 Strategy ..> RelativeCell : use
