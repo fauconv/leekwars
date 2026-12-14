@@ -6,8 +6,65 @@ class GameDebug:
     "Permet un debugage plus fin"
     
     __str = ""
-    __opt = System.operations
-    __ram = System.usedRAM
+    __opt = 0
+    __ram = 0
+
+    ##
+    # dicoParcour
+    ##
+    @classmethod
+    def __iterParcour(cls, element, depth, limit, start, revers, space):
+        cls.__str += " ["
+        if len(element) >= 0:
+            cls.__str +="\n"
+            space2 = space + " "
+            depth -= 1
+            ## TODO: tester si c est mieux "for key in range(len(element))" ou "for key, value in enumerate(element)" 
+            for key in range(len(element)): 
+                cls.__str += space2+key+": "
+                cls.add(True, element[key], "", depth, limit, start, revers, space)
+            cls.__str += space
+        cls.__str +="]"
+
+    ##
+    # dicoParcour
+    ##
+    @classmethod
+    def __dicoParcour(cls, element, depth, limit, start, revers, space):
+        cls.__str += " {"
+        if len(element) >= 0:
+            cls.__str +="\n"
+            space2 = space + " "
+            depth -= 1
+            for key in element:
+                cls.__str += space2+key+": "
+                cls.add(True, element[key], "", depth, limit, start, revers, space)
+            cls.__str += space
+        cls.__str +="}"
+
+    ##
+    # dictDebug
+    ##
+    @classmethod
+    def __dictDebug(cls, element, depth, limit, start, revers, space):
+        cls.__str += element.__class__.__name__
+        if depth == 0:
+            return
+        cls.__dicoParcour(element.__dict__, depth, limit, start, revers, space)
+        
+        
+    ##
+    # iterDebug
+    ##
+    @classmethod
+    def __iterDebug(cls, element, depth, limit, start, revers, space):
+        cls.__str += element.__class__.__name__
+        if depth == 0:
+            return
+        if isinstance(element, dict):
+            cls.__dicoParcour(element, depth, limit, start, revers, space)
+            return    
+        cls.__iterParcour(element, depth, limit, start, revers, space)
 
     ##
     # add 
@@ -24,9 +81,9 @@ class GameDebug:
             case str():
                 cls.__str += element
             case _ if hasattr(element, "__dict__") :
-                cls.__str += str(element)
+                cls.__dictDebug(element, depth, limit, start, revers, space)
             case _ if hasattr(element, "__iter__") :
-                cls.__str += str(element)
+                cls.__iterDebug(element, depth, limit, start, revers, space)
             case _:
                 cls.__str += str(element)
         cls.__str += "\n"
@@ -40,7 +97,7 @@ class GameDebug:
         if not condition:
             return
         if previousOpt == None:
-            previousOpt = cls.__opt + 34
+            previousOpt = cls.__opt + 45
         if previousRam == None:
             previousRam = cls.__ram
         if text != "":

@@ -47,21 +47,35 @@ class Toto:
     
 a = C.OrderedDict({"a":1})
 myType(a)
+print(isinstance(a,dict))
 print(dir(a))
 a = Toto()
 myType(a)
+print(isinstance(a,dict))
 print(dir(a))
 a = 2
 myType(a)
+print(isinstance(a,dict))
 print(dir(a))
 a = None
 myType(a)
+print(isinstance(a,dict))
 print(dir(a))
 a = [3]
 myType(a)
+print(isinstance(a,dict))
 print(dir(a))
 a = SN(toto=3)
 myType(a)
+print(isinstance(a,dict))
+print(dir(a))
+a = {"un":1}
+myType(a)
+print(isinstance(a,dict))
+print(dir(a))
+a = {1,}
+myType(a)
+print(isinstance(a,dict))
 print(dir(a))
 
 Debug.pause()
