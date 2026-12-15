@@ -15,13 +15,14 @@ class GameDebug:
     @classmethod
     def __iterParcour(cls, element, depth, limit, start, revers, space):
         cls.__str += " ["
-        if len(element) >= 0:
+        if len(element) > 0:
             cls.__str +="\n"
             space2 = space + " "
             depth -= 1
-            ## TODO: tester si c est mieux "for key in range(len(element))" ou "for key, value in enumerate(element)" 
+            # c est mieux "for key in range(len(element))"
+            # plutot que "for key, value in enumerate(element)" 
             for key in range(len(element)): 
-                cls.__str += space2+key+": "
+                cls.__str += space2+str(key)+": "
                 cls.add(True, element[key], "", depth, limit, start, revers, space)
             cls.__str += space
         cls.__str +="]"
@@ -32,12 +33,12 @@ class GameDebug:
     @classmethod
     def __dicoParcour(cls, element, depth, limit, start, revers, space):
         cls.__str += " {"
-        if len(element) >= 0:
+        if len(element) > 0:
             cls.__str +="\n"
             space2 = space + " "
             depth -= 1
             for key in element:
-                cls.__str += space2+key+": "
+                cls.__str += space2+str(key)+": "
                 cls.add(True, element[key], "", depth, limit, start, revers, space)
             cls.__str += space
         cls.__str +="}"
@@ -51,7 +52,16 @@ class GameDebug:
         if depth == 0:
             return
         cls.__dicoParcour(element.__dict__, depth, limit, start, revers, space)
-        
+
+    ##
+    # slotsDebug
+    ##
+    @classmethod
+    def __slotsDebug(cls, element, depth, limit, start, revers, space):
+        cls.__str += element.__class__.__name__
+        if depth == 0:
+            return
+        cls.__dicoParcour(element.__slots__, depth, limit, start, revers, space)    
         
     ##
     # iterDebug
@@ -80,6 +90,8 @@ class GameDebug:
         match element:
             case str():
                 cls.__str += element
+            case _ if hasattr(element, "__slots__") :
+                cls.__slotsDebug(element, depth, limit, start, revers, space)
             case _ if hasattr(element, "__dict__") :
                 cls.__dictDebug(element, depth, limit, start, revers, space)
             case _ if hasattr(element, "__iter__") :
