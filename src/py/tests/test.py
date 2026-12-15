@@ -1,16 +1,13 @@
 from leekwars.src.py.utils.gamedebug import GameDebug as GD
 
 
-element = [1,2,2,2,2,2,2,2,2,2,2,2]
+a = {"un":1,"deux":2,"trois":3,"quatre":4,"quatr":4,"quat":4,"qua":4,"qu":4,"q":4,"uatre":4,"atre":4,"tre":4,"re":4,"e":4,"qutre":4,"qure":4,"que":4,"qre":4,"qe":4,"quare":4,"quae":4,"qtre":4,"qre":4,"kjj":6}
 
-GD.addOperation(text="Init", short=True)
-for key in range(len(element)):
-    a = element[key]
-GD.addOperation(text="\nCreation avec 1 element", short=True)
-for key, value in enumerate(element):
-    a = value
-GD.addOperation(text="\nCreation avec 1 element", short=True)
+GD.addOperation(text="init", short=True)
+print(iter(a))
+GD.addOperation(text="iter", short=True)
+print(a.__iter__().__next__())
+GD.addOperation(text="__iter__", short=True)
 
 
 GD.display()
-Debug.pause()

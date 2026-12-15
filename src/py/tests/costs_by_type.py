@@ -9,7 +9,7 @@ map = {} # dans l ordre d insertion mais pas triable
 GD.addOperation(text="dict", short=True)
 obj = SN() # surement dans l ordre d insertion -> a tester
 GD.addOperation(text="object anonyme", short=True)
-tup = () # ordonne / non modifiable
+tup = () # ordonne / non modifiable / immuable
 GD.addOperation(text="tuple", short=True)
 
 ## creation de 5 elements
@@ -112,5 +112,24 @@ GD.addOperation(text="items", short=True)
 for key in a:
     z = key+str(a[key])
 GD.addOperation(text="key", short=True)
+
+## test de copie
+a = {"un":1,"deux":2,"trois":3,"quatre":4,"quatr":4,"quat":4,"qua":4,"qu":4,"q":4,"uatre":4,"atre":4,"tre":4,"re":4,"e":4,"qutre":4,"qure":4,"que":4,"qre":4,"qe":4,"quare":4,"quae":4,"qtre":4,"qre":4,"kjj":6}
+c = [1,2,3,4,5,6,7,8,9,1,1,2,3,4,56,7,8,9,1,2,3,4,5,6,7,8,9,10]
+d = (1,2,3,4,5,6,7,8,9,10,11,12,13)
+GD.addOperation(text="\nvitesse de copie", short=True)
+b = a.copy() # O(4) WTF !!!!!
+GD.addOperation(text="via copie de dict", short=True)
+b = dict(a) # O(n)
+GD.addOperation(text="via constructuer de dict", short=True)
+b = c.copy() # O(4) WTF !!!!!
+GD.addOperation(text="via copie de list", short=True)
+b = list(c) # O(5) WTF !!!!!
+GD.addOperation(text="via constructuer de list", short=True)
+b = c[:] # O(5) WTF !!!!!
+GD.addOperation(text="via slicing de list", short=True)
+b = d # O(3)
+print(b)
+GD.addOperation(text="via tupple", short=True)
 
 GD.display()

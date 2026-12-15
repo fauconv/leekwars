@@ -3,7 +3,7 @@
 # GameDebug
 #############################################################################
 class GameDebug:
-    "Permet un debugage plus fin"
+    "Permet un debugage plus fin en generant des logs detailles en fin de script"
     
     __str = ""
     __opt = 0
@@ -79,10 +79,11 @@ class GameDebug:
     ##
     # add 
     #
-    # ajoute un element a debugger dans la liste a afficher
     ##
     @classmethod
     def add(cls, condition = True, element = None, text = "", depth = 1, limit = [], start = [], revers = [], space = ""):
+        "ajoute un element a debugger dans les logs"
+
         if not condition:
             return
         if text != "":
@@ -102,10 +103,11 @@ class GameDebug:
 
     ##
     # addOperation
-    # calcul les opt et la ram depuis le dernier addOperation et l affiche
     ##
     @classmethod
     def addOperation(cls, condition = True, text = "", short = False, previousOpt = None, previousRam = None):
+        "calcul les opt et la ram depuis le dernier addOperation et les mets dans les logs"
+
         if not condition:
             return
         if previousOpt == None:
@@ -130,6 +132,8 @@ class GameDebug:
     ##
     @classmethod
     def display(cls):
+        "A utiliser en fin de script pour afficher les logs"
+        
         cls.addOperation(text = "\n( "+str(Fight.me.tp)+" TP / "+str(Fight.me.mp)+" MP left ) total operations", previousOpt=0, previousRam=0);
         print(cls.__str)
         cls.__str = ""
