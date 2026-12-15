@@ -22,9 +22,6 @@ global integer MIN_COORD          = -17
 @unused
 global integer MAX_COORD          = 17;
 global real CRITICAL_BONUS      = CRITICAL_FACTOR - 1.0;
-global real PHYSICAL_EROSION    = 0.05;
-global real POISON_EROSION      = 0.1;
-global real CRITICAL_EROSION    = 0.1;
 global real AOE_DEC_LINE_FACTOR = 0.2;
 global real AOE_DEC_DIAG_FACTOR = 0.4;
 global integer SET_WEAPON_COST = 1;

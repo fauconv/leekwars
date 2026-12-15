@@ -177,9 +177,9 @@ class Effect extends Objects {
    **/
   void applyErosion(LeekRound target, real erosionFactor, IntegerEffectResult roundedDmg) {
     target.maxTotalLife = max(target.maxLife, target.maxTotalLife-round(erosionFactor * roundedDmg.minEffect));
-    target.minTotalLife = max(target.minLife, target.minTotalLife-round((erosionFactor + CRITICAL_EROSION) *
+    target.minTotalLife = max(target.minLife, target.minTotalLife-round((erosionFactor + EROSION_CRITICAL_BONUS) *
       roundedDmg.maxEffect));
-    target.midTotalLife = max(target.midLife, target.midTotalLife-round((erosionFactor + CRITICAL_EROSION *
+    target.midTotalLife = max(target.midLife, target.midTotalLife-round((erosionFactor + EROSION_CRITICAL_BONUS *
       tmpMidCriticalLuck) * roundedDmg.maxEffect));
   }
 
