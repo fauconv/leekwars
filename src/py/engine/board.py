@@ -1,0 +1,53 @@
+#############################################################################
+# Board
+# plateau du jeu / Encapsulation de Field et Fight
+# singleton
+#############################################################################
+class _Board:
+
+    """
+        bool firstRound
+        bool secondRound
+        me
+        myPlayOrder
+        maxAOERange
+        currentRound
+        previousRounds = []
+        centerCell
+        enemies = []
+        allies  = []
+        leeks
+        cells = [] 
+    """
+
+    ##
+    # __init__
+    ##
+    def __init__(self):
+        self.firstRound = True
+        self.secondRound = False
+
+    ##
+    # update()
+    ##
+    def update(self):
+        "a appeler a chaque tour sauf au premier tour"
+    
+    ##
+    # clean()
+    ##
+    def clean(self):
+        "a appeler en fin de tour pour nettoyer le board"
+        if self.firstRound:
+            self.firstRound = False
+            self.secondRound = True
+        else:
+            self.secondRound = False
+
+Board = _Board()
+
+
+
+
+
+    
