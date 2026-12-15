@@ -31,7 +31,7 @@ function effect_absolute_vulnerability(Effect obj, LeekRound _shooter, LeekRound
 function effect_aftereffect(Effect obj, LeekRound shooter, LeekRound target) => void {
   IntegerEffectResult roundedDmg = obj.targetDmg( shooter.minScience, shooter.maxScience, shooter.midScience).round();
   obj.applyDmg(target, roundedDmg); 
-  obj.applyErosion(target, PHYSICAL_EROSION, roundedDmg);
+  obj.applyErosion(target, EROSION_DAMAGE, roundedDmg);
 }
 
 /**
@@ -119,13 +119,13 @@ function effect_damage(Effect obj, LeekRound shooter, LeekRound target) => void 
   GameDebug.add(EFFECT_DEBUG, targetDmg, "shield");
   IntegerEffectResult roundedDmg = targetDmg.round()
   obj.applyDmg(target, roundedDmg);
-  obj.applyErosion(target, PHYSICAL_EROSION, roundedDmg);
+  obj.applyErosion(target, EROSION_DAMAGE, roundedDmg);
   GameDebug.add(EFFECT_DEBUG,{max:target.maxTotalLife,min:target.minTotalLife,mid:target.midTotalLife},"target totalLife");
   if(target.id != shooter.id) {
     IntegerEffectResult shooterDmg = obj.lifeSteal(shooter, roundedDmg, dmgReturn);
     GameDebug.add(EFFECT_DEBUG, shooterDmg, "shooterDmg");
     obj.applyLifeStealAndDmgReturn(shooter, shooterDmg);
-    obj.applyErosion(shooter, PHYSICAL_EROSION, dmgReturn);
+    obj.applyErosion(shooter, EROSION_DAMAGE, dmgReturn);
   }
 }
 
@@ -168,10 +168,10 @@ function effect_life_damage(Effect obj, LeekRound shooter, LeekRound target) => 
   obj.shield(target, targetDmg);
   IntegerEffectResult roundedDmg = targetDmg.round()
   obj.applyDmg(target, roundedDmg);
-  obj.applyErosion(target, PHYSICAL_EROSION, roundedDmg);
+  obj.applyErosion(target, EROSION_DAMAGE, roundedDmg);
   if(target.id != shooter.id) {
     obj.applyLifeStealAndDmgReturn(shooter, dmgReturn);
-    obj.applyErosion(shooter, PHYSICAL_EROSION, dmgReturn);
+    obj.applyErosion(shooter, EROSION_DAMAGE, dmgReturn);
   }
 }
 
@@ -180,7 +180,7 @@ function effect_life_damage(Effect obj, LeekRound shooter, LeekRound target) => 
  **/
 function effect_nova_damage(Effect obj, LeekRound shooter, LeekRound _target) => void {
   IntegerEffectResult roundedDmg = obj.targetDmg(shooter.minScience, shooter.maxScience, shooter.midScience).round();
-  obj.applyErosion(shooter, PHYSICAL_EROSION, roundedDmg);
+  obj.applyErosion(shooter, EROSION_DAMAGE, roundedDmg);
 }
 
 /**
@@ -203,7 +203,7 @@ function effect_poison(Effect obj, LeekRound shooter, LeekRound target) => void 
   IntegerEffectResult roundedDmg = obj.targetDmg( shooter.minMagic, shooter.maxMagic, shooter.midMagic).round();
   // TODO: puissance
   obj.applyDmg(target, roundedDmg);
-  obj.applyErosion(target, POISON_EROSION, roundedDmg);
+  obj.applyErosion(target, EROSION_POISON, roundedDmg);
   string category = EFFECT_TYPE_TRANSLATOR_CATEGORY[obj.type]![1] as string;
   Array<boolean|integer> applied_effect = [obj.type,roundedDmg.midEffect,shooter.id,getTurn(),false,obj.owner.id,target.id,0]
   mapPush(target.appliedEffectCategories[category]!, obj.type, applied_effect) // TODO: gerer le coup suivant comme il faut
