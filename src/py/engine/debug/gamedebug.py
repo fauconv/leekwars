@@ -82,7 +82,7 @@ class GameDebug:
     ##
     @classmethod
     def add(cls, condition = True, element = None, text = "", depth = 1, limit = [], start = [], revers = [], space = ""):
-        "ajoute un element a debugger dans les logs"
+        "Ajoute un element a debugger dans les logs"
 
         if not condition:
             return
@@ -106,7 +106,7 @@ class GameDebug:
     ##
     @classmethod
     def addOperation(cls, condition = True, text = "", short = False, previousOpt = None, previousRam = None):
-        "calcul les opt et la ram depuis le dernier addOperation et les mets dans les logs"
+        "Calcul les opt et la ram depuis le dernier addOperation et les mets dans les logs"
 
         if not condition:
             return
@@ -133,7 +133,7 @@ class GameDebug:
     @classmethod
     def display(cls):
         "A utiliser en fin de script pour afficher les logs"
-        
+
         cls.addOperation(text = "\n( "+str(Fight.me.tp)+" TP / "+str(Fight.me.mp)+" MP left ) total operations", previousOpt=0, previousRam=0);
         print(cls.__str)
         cls.__str = ""
