@@ -1,5 +1,5 @@
 #############################################################################
 # Point d'entre du moteur, expose toute l'API
 #############################################################################
-from board import *
-from strategy import *
+from .board import *
+from .strategy import *

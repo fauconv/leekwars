@@ -8,6 +8,7 @@ class _Board:
     """
         bool firstRound
         bool secondRound
+        maxAOERange
         me
         myPlayOrder
         maxAOERange
@@ -19,6 +20,7 @@ class _Board:
         leeks
         cells = [] 
     """
+    MAX_DISTANCE = 34 # 2*17
 
     ##
     # __init__
@@ -26,6 +28,7 @@ class _Board:
     def __init__(self):
         self.firstRound = True
         self.secondRound = False
+        self.maxAOERange = 0
 
     ##
     # update()

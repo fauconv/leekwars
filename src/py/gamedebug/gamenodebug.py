@@ -17,7 +17,7 @@ class GameDebug:
     # addOperation
     ##
     @classmethod
-    def addOperation(cls, condition = True, text = "", short = False, previousOpt = None, previousRam = None):
+    def addOperation(cls, condition = True, text = "", short = True, previousOpt = None, previousRam = None):
         "Simule la fonction addOperation"
 
     ##
