@@ -1,5 +1,5 @@
 from types import SimpleNamespace as SN
-from leekwars.src.py.utils.gamedebug import GameDebug as GD
+from leekwars.src.py.gamedebug import *
 
 ## creation
 GD.addOperation(text="\nCreation", short=True)

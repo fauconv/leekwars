@@ -1,6 +1,5 @@
-from leekwars.src.py.engine.strategy import Strategy
-from leekwars.src.py.engine.config import *
-from leekwars.src.py.engine.board import Board
+from leekwars.src.py.gamedebug import *
+from leekwars.src.py.engine import *
 
 #############################################################################
 # BasicStrategy
@@ -21,6 +20,7 @@ class BasicStrategy(Strategy):
     ##
     def __init__(self):
         "initiation de la strategie"
+        
 
     ##
     # apply
