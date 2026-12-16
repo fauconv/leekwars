@@ -1,10 +1,10 @@
 from leekwars.src.py.gamedebug import *
 
-class Toto:
-    def __init__(self):
-        self.tata = 2
 
-a = Toto()
+a = 3
 
-GD.add(element=dir(__builtins__))
+
+GD.addOperation()
+print(f"essai de {a}")
+GD.addOperation(text="f-string",short=True)
 GD.display()

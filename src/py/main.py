@@ -2,10 +2,13 @@
 # Script python qui initialise le moteur et choisi la strategie
 #############################################################################
 
+from leekwars.src.py.gamedebug import *
+from leekwars.src.py.engine import *
+
 ##
 # strategies
 ##
-from leekwars.src.py.strategies.basicstrategy.basicstrategy import *
+from leekwars.src.py.strategies.basicstrategy.basicstrategy import BasicStrategy
 
 ##
 # initialisation
