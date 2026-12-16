@@ -3,16 +3,9 @@
 #############################################################################
 
 ##
-# imports
-##
-from leekwars.src.py.engine.config import *
-from leekwars.src.py.engine.board import Board
-
-##
 # strategies
 ##
-from leekwars.src.py.engine.strategy import Strategy
-from leekwars.src.py.strategies.basicstrategy.basicstrategy import BasicStrategy
+from leekwars.src.py.strategies.basicstrategy.basicstrategy import *
 
 ##
 # initialisation

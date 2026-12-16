@@ -1,9 +1,5 @@
 #############################################################################
-# config du moteur
+# Point d'entre du moteur, expose toute l'API
 #############################################################################
-
-##
-# Debugage
-##
-from .debug.gamedebug import GameDebug as GD
-# from debug.gamenodebug import GameDebug as GD
+from board import *
+from strategy import *

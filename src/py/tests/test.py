@@ -1,5 +1,4 @@
-from leekwars.src.py.utils.gamedebug import GameDebug as GD
-import inspect
+from leekwars.src.py.gamedebug import *
 
 class Toto:
     def __init__(self):
