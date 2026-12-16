@@ -1,9 +1,8 @@
-from leekwars.src.py.gamedebug import *
-from leekwars.src.py.engine import *
-
 #############################################################################
 # BasicStrategy
 #############################################################################
+from leekwars.src.py.gamedebug import *
+from leekwars.src.py.engine import *
 class BasicStrategy(Strategy):
     "implementation d'une strategie simple"
 
@@ -11,20 +10,20 @@ class BasicStrategy(Strategy):
     # isValide
     ##
     @classmethod
-    def isValide(cls):
+    def isValide(cls) -> bool:
         "renvoi True si la strategie peut etre utilisee"
         return True
 
     ##
     # __init__
     ##
-    def __init__(self):
+    def __init__(self) -> None:
         "initiation de la strategie"
         
 
     ##
     # apply
     ##
-    def apply(self):
+    def apply(self) -> None:
         "execute la strategy en utilisant le moteur"
 

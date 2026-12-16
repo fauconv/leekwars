@@ -2,31 +2,31 @@
 #############################################################################
 # GameDebug version NO DEBUG !!!!!!!!
 #############################################################################
+from typing import Any
+
 class GameDebug:
     "Simule le vrai gameDebug"
     
     ##
     # add 
-    #
     ##
     @classmethod
-    def add(cls, condition = True, element = None, text = "", depth = 1, limit = [], start = [], revers = [], space = ""):
-        "Simule la fonction add"
+    def add(cls, condition:bool = True, element:Any = None, text:str = "", depth:int = 1, limit:list[int] = [], start:list[int] = [], revers:list[bool] = [], space:str = "") -> None:
+        "Ajoute un element a debugger dans les logs"
 
     ##
     # addOperation
     ##
     @classmethod
-    def addOperation(cls, condition = True, text = "", short = True, previousOpt = None, previousRam = None):
-        "Simule la fonction addOperation"
+    def addOperation(cls, condition:bool = True, text:str = "", short:bool = True, previousOpt:int|None = None, previousRam:int|None = None) -> None:
+        "Calcul les opt et la ram depuis le dernier addOperation et les mets dans les logs"
 
     ##
     # display
     # appeler en fin de script pour afficher le debugage
     ##
     @classmethod
-    def display(cls):
-        "Simule la fonction display et ne fait que la pause"
+    def display(cls) -> None:
+        "A utiliser en fin de script pour afficher les logs"
         Debug.pause()
     
-

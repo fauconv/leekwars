@@ -1,73 +1,74 @@
-
 #############################################################################
 # GameDebug
 #############################################################################
+from typing import Any
+
 class GameDebug:
     "Permet un debugage plus fin en generant des logs detailles en fin de script"
     
-    __str = ""
-    __opt = 0
-    __ram = 0
+    __str:str = ""
+    __opt:int = 0
+    __ram:int = 0
 
     ##
-    # dicoParcour
+    # __iterParcour
     ##
     @classmethod
-    def __iterParcour(cls, element, depth, limit, start, revers, space):
+    def __iterParcour(cls, element:Any, depth:int, limit:list[int], start:list[int], revers:list[bool], space:str) -> None:
         cls.__str += " ["
         if len(element) > 0:
             cls.__str +="\n"
-            space2 = space + " "
+            space2:str = space + " "
             depth -= 1
             # c est mieux "for key in range(len(element))"
             # plutot que "for key, value in enumerate(element)" 
             for key in range(len(element)): 
-                cls.__str += space2+str(key)+": "
+                cls.__str += f"{space2}{key}: "
                 cls.add(True, element[key], "", depth, limit, start, revers, space)
             cls.__str += space
         cls.__str +="]"
 
     ##
-    # dicoParcour
+    # __dicoParcour
     ##
     @classmethod
-    def __dicoParcour(cls, element, depth, limit, start, revers, space):
+    def __dicoParcour(cls, element:Any, depth:int, limit:list[int], start:list[int], revers:list[bool], space:str) -> None:
         cls.__str += " {"
         if len(element) > 0:
             cls.__str +="\n"
-            space2 = space + " "
+            space2:str = space + " "
             depth -= 1
             for key in element:
-                cls.__str += space2+str(key)+": "
+                cls.__str += f"{space2}{key}: "
                 cls.add(True, element[key], "", depth, limit, start, revers, space)
             cls.__str += space
         cls.__str +="}"
 
     ##
-    # dictDebug
+    # __dictDebug
     ##
     @classmethod
-    def __dictDebug(cls, element, depth, limit, start, revers, space):
+    def __dictDebug(cls, element:Any, depth:int, limit:list[int], start:list[int], revers:list[bool], space:str) -> None:
         cls.__str += element.__class__.__name__
         if depth == 0:
             return
         cls.__dicoParcour(element.__dict__, depth, limit, start, revers, space)
 
     ##
-    # slotsDebug
+    # __slotsDebug
     ##
     @classmethod
-    def __slotsDebug(cls, element, depth, limit, start, revers, space):
+    def __slotsDebug(cls, element:Any, depth:int, limit:list[int], start:list[int], revers:list[bool], space:str) -> None:
         cls.__str += element.__class__.__name__
         if depth == 0:
             return
         cls.__dicoParcour(element.__slots__, depth, limit, start, revers, space)    
         
     ##
-    # iterDebug
+    # __iterDebug
     ##
     @classmethod
-    def __iterDebug(cls, element, depth, limit, start, revers, space):
+    def __iterDebug(cls,  element:Any, depth:int, limit:list[int], start:list[int], revers:list[bool], space:str) -> None:
         cls.__str += element.__class__.__name__
         if depth == 0:
             return
@@ -78,10 +79,9 @@ class GameDebug:
 
     ##
     # add 
-    #
     ##
     @classmethod
-    def add(cls, condition = True, element = None, text = "", depth = 1, limit = [], start = [], revers = [], space = ""):
+    def add(cls, condition:bool = True, element:Any = None, text:str = "", depth:int = 1, limit:list[int] = [], start:list[int] = [], revers:list[bool] = [], space:str = "") -> None:
         "Ajoute un element a debugger dans les logs"
 
         if not condition:
@@ -105,14 +105,14 @@ class GameDebug:
     # addOperation
     ##
     @classmethod
-    def addOperation(cls, condition = True, text = "", short = True, previousOpt = None, previousRam = None):
+    def addOperation(cls, condition:bool = True, text:str = "", short:bool = True, previousOpt:int|None = None, previousRam:int|None = None) -> None:
         "Calcul les opt et la ram depuis le dernier addOperation et les mets dans les logs"
 
         if not condition:
             return
         if text != "":
             if previousOpt == None:
-                previousOpt = cls.__opt + 45
+                previousOpt = cls.__opt + 35
             cls.__str += text + " : "
             opt2 = System.operations - previousOpt
             cls.__str += str(opt2)
@@ -122,7 +122,7 @@ class GameDebug:
                 if previousRam == None:
                     previousRam = cls.__ram
                 ram2 = System.usedRAM - previousRam
-                cls.__str += " ("+str(opt2*100.0/System.maxOperations)+"% Ops) / "+str(ram2)+" ("+str(ram2*100.0/System.maxRAM)+"% RAM)\n"
+                cls.__str += f" ({opt2/System.maxOperations:%}% Ops) / {ram2} ({ram2/System.maxRAM:%}% RAM)\n"
         cls.__ram = System.usedRAM
         cls.__opt = System.operations
 
@@ -131,10 +131,10 @@ class GameDebug:
     # appeler en fin de script pour afficher le debugage
     ##
     @classmethod
-    def display(cls):
+    def display(cls) -> None:
         "A utiliser en fin de script pour afficher les logs"
 
-        cls.addOperation(text = "\n( "+str(Fight.me.tp)+" TP / "+str(Fight.me.mp)+" MP left ) total operations", previousOpt=0, previousRam=0, short=False);
+        cls.addOperation(text = f"\n( {Fight.me.tp} TP / {Fight.me.mp} MP left ) total operations", previousOpt=0, previousRam=0, short=False);
         print(cls.__str)
         cls.__str = ""
         Debug.pause()

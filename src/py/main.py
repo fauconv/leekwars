@@ -5,19 +5,14 @@
 from leekwars.src.py.gamedebug import *
 from leekwars.src.py.engine import *
 
+gStrategy:Strategy = Strategy()
+
 ##
 # strategies
 ##
 from leekwars.src.py.strategies.basicstrategy.basicstrategy import BasicStrategy
-
-##
-# initialisation
-##
-gStrategy = None
 if BasicStrategy.isValide():
     gStrategy = BasicStrategy()
-else:
-    gStrategy = Strategy()
 
 ##
 # turn
