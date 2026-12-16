@@ -2,9 +2,11 @@
 #############################################################################
 # Board
 # plateau du jeu / Encapsulation de Field et Fight
-# singleton
+# singleton Board
 #############################################################################
-from typing import Any
+from typing import Any, Final
+from .boardcell import *
+
 class _Board:
 
     firstRound:bool
@@ -14,22 +16,46 @@ class _Board:
     myPlayOrder:int
     currentRound:Any #(RealRound)
     previousRounds:list[Any] # (list[RealRound])
-    centerCell:Any      # (BoardCell)
+    centerCell:BoardCell
     enemies:list[Any]   # (list[Ennemy])
     allies:list[Any]    # (list[Allie])
-    leeks:dict[int,Any] # dict[int,BoardLeek]
-    cells:list[Any]     #list[BoardCell]
+    leeks:dict[int,Any] # (dict[int,BoardLeek])
+    cells:dict[int,dict[int,BoardCell]]
     
-    MAX_DISTANCE = 34 # 2*17
-    NB_CELLS     = 613
+    MAX_DISTANCE:Final[int]   = 35 # 2*17+1
+    MAX_COORD:Final[int]      = 18
+    MIN_COORD:Final[int]      = -17
 
     ##
     # __init__
     ##
     def __init__(self) -> None:
+        
         self.firstRound = True
         self.secondRound = False
         self.maxAOERange = 0
+        self.cells = {}
+        
+        # cells creations
+        interCellNull:InterCellInfo = InterCellInfo() ## il faut creer tous les tools avant de cree les intercell
+        for x in range(_Board.MIN_COORD,_Board.MAX_COORD):
+            self.cells[x] = {}
+            for y in range(_Board.MIN_COORD+abs(x),_Board.MAX_COORD-abs(x)):
+                self.cells[x][y] = BoardCell(x, y, interCellNull)
+        
+        self.centerCell = self.cells[0][0]
+
+        # voisin creations
+        for x in self.cells:
+            for y in self.cells[x]:
+                for direction, xy in BoardCell.XY_DIRECTION.items():
+                    vx = x + xy[0]
+                    vy = y + xy[1]
+                    if vx in self.cells and vy in self.cells[vx]:
+                        setattr(self.cells[x][y], direction, self.cells[vx][vy])
+                    else:
+                        setattr(self.cells[x][y], direction, None)
+                        
 
     ##
     # update()

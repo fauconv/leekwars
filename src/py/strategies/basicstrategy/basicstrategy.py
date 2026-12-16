@@ -2,7 +2,7 @@
 # BasicStrategy
 #############################################################################
 from leekwars.src.py.gamedebug import *
-from leekwars.src.py.engine import *
+from leekwars.src.py.engine.strategy import Strategy
 class BasicStrategy(Strategy):
     "implementation d'une strategie simple"
 

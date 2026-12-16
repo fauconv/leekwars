@@ -3,7 +3,8 @@
 #############################################################################
 
 from leekwars.src.py.gamedebug import *
-from leekwars.src.py.engine import *
+from leekwars.src.py.engine.strategy import Strategy
+from leekwars.src.py.engine.board import Board
 
 gStrategy:Strategy = Strategy()
 

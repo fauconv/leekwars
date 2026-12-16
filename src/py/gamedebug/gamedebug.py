@@ -122,7 +122,7 @@ class GameDebug:
                 if previousRam == None:
                     previousRam = cls.__ram
                 ram2 = System.usedRAM - previousRam
-                cls.__str += f" ({opt2/System.maxOperations:%}% Ops) / {ram2} ({ram2/System.maxRAM:%}% RAM)\n"
+                cls.__str += f" ({opt2/System.maxOperations:%} Ops) / {ram2} ({ram2/System.maxRAM:%} RAM)\n"
         cls.__ram = System.usedRAM
         cls.__opt = System.operations
 
