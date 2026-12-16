@@ -55,7 +55,7 @@ class GameDebug {
       str += "\n"
       string space2 = space + "  ";
       depth--;
-      for(any key:any value in tab) {
+      for(string key:any value in tab) {
         if(cnt >= lim) break;
         if(cnt < star) {
           cnt++;
