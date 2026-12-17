@@ -4,11 +4,26 @@
 from typing import Any
 
 class GameDebug:
-    """Permet un debugage plus fin en generant des logs detailles en fin de script"""
+    """Permet un debugage plus fin en generant des logs detailles en fin de script plutot que d'utiliser print ou Debug.
+
+    Grace au methodes add et addOperation ajoutez les logs que vous desirez. Puis en fin de script (ou ailleurs) faites un appel a la methode display().
+
+    Exemple : 
+        from gamedebug import *
+        GD.add(MaVariable)
+        GD.display()
+    """
     
     __str:str = ""
     __opt:int = 0
     __ram:int = 0
+
+    ##
+    # __new__
+    ##
+    def __new__(cls, *args, **kwargs):
+        """La classe ne peut pas etre instancie. Toutes les methodes sont des methodes de classe."""
+        raise TypeError(f"{cls.__name__} can not be instanciated.")
 
     ##
     # __iterParcour
@@ -46,8 +61,18 @@ class GameDebug:
     # add 
     ##
     @classmethod
-    def add(cls, element:Any = None, text:str = "", condition:bool = True, depth:int = 1, limit:list[int] = [], start:list[int] = [], revers:list[bool] = [], space:str = "") -> None:
-        """Ajoute un element a debugger dans les logs"""
+    def add(cls, element:Any = None, text:str = "", condition:bool = True, depth:int = 1, limit:list[int] = [], start:list[int] = [], revers:list[bool] = [], __space:str = "") -> None:
+        """Ajoute un element a detailler dans les logs.
+        
+            Parameters:
+                element   : l objet a afficher
+                text      : un texte assosier a l element
+                condition : le log ne s affiche pas si la condition est fausse
+                depth     : profondeur de detail souhaite. (default: 1 = pas de sous niveau)
+                limit     : TODO
+                start     : TODO
+                revers    : TODO
+        """
 
         if not condition:
             return
@@ -59,18 +84,18 @@ class GameDebug:
             case _ if hasattr(element, "__slots__") :
                 cls.__str += element.__class__.__name__
                 if depth > 0:
-                    cls.__dicoParcour(element.__slots__, depth, limit, start, revers, space)
+                    cls.__dicoParcour(element.__slots__, depth, limit, start, revers, __space)
             case _ if hasattr(element, "__dict__") :
                 cls.__str += element.__class__.__name__
                 if depth > 0:
-                    cls.__dicoParcour(element.__dict__, depth, limit, start, revers, space)
+                    cls.__dicoParcour(element.__dict__, depth, limit, start, revers, __space)
             case _ if hasattr(element, "__iter__") :
                 cls.__str += element.__class__.__name__
                 if depth > 0:
                     if hasattr(element, "items") and callable(getattr(element, "items")):
-                        cls.__dicoParcour(element, depth, limit, start, revers, space)
+                        cls.__dicoParcour(element, depth, limit, start, revers, __space)
                     else:
-                        cls.__iterParcour(element, depth, limit, start, revers, space)    
+                        cls.__iterParcour(element, depth, limit, start, revers, __space)    
             case _:
                 cls.__str += str(element)
         cls.__str += "\n"
@@ -79,21 +104,39 @@ class GameDebug:
     # addOperation
     ##
     @classmethod
-    def addOperation(cls, text:str = "", short:bool = True, condition:bool = True, previousOpt:int|None = None, previousRam:int|None = None) -> None:
-        """Calcul les opt et la ram depuis le dernier addOperation et les mets dans les logs"""
+    def addOperation(cls, text:str = "", short:bool = True, condition:bool = True, totalCount:bool = False) -> None:
+        """Calcul et affiche le nombre d operation et la ram consomme depuis l appel precedant de addOperation. Tous les parametres sont optionnels
+        
+            Parameters:
+                text      : un texte assosier au compte
+                short     : si faux affiche la operation ET la ram consommee en pourcentage. Par defaut seul le nombre d'operations est afffiche
+                condition : le log ne s affiche pas si la condition est fausse
+                totalCount: si vrai, affiche le nombre d operation depuis le debut du script
+            
+            exemple:
+                GD.addOperation() #je reinitialise le compteur
+                # je ne fais rien
+                GD.addOperation("Combien vaut mon compteur ?") # il vaut toujours 0 je n ai rien fait
+                a = 3 # je fais un truc
+                GD.addOperation("et la ?") # ici il correspond au coup de l affectation de a
+                GD.display() # je n oublie pas d afficher les logs a la fin sinon je ne vois rien. Cela ajoute une pause et affiche aussi le nombre total d'operations consommées depuis le debut du script.
+
+        """
 
         if not condition:
             return
         if text != "":
-            if previousOpt == None:
-                previousOpt = cls.__opt + 35
+            previousOpt = 0
+            if not totalCount:
+                previousOpt = cls.__opt + 35 #nombre d operation consomme par addOperation lui meme
             cls.__str += text + " : "
             opt2 = System.operations - previousOpt
             cls.__str += str(opt2)
             if short:
                 cls.__str += "\n"
             else:
-                if previousRam == None:
+                previousRam = 0
+                if not totalCount:
                     previousRam = cls.__ram
                 ram2 = System.usedRAM - previousRam
                 cls.__str += f" ({opt2/System.maxOperations:%} Ops) / {ram2} ({ram2/System.maxRAM:%} RAM)\n"
@@ -102,13 +145,12 @@ class GameDebug:
 
     ##
     # display
-    # appeler en fin de script pour afficher le debugage
     ##
     @classmethod
     def display(cls) -> None:
-        """A utiliser en fin de script pour afficher les logs"""
+        """A utiliser sans parametre pour afficher l ensemble des logs a la position choisi ainsi que le nombre d operations consommees au total a ce point. display() peut etre utilise plusieurs fois. Il genere une pause a chaque appel."""
 
-        cls.addOperation(text = f"( {Fight.me.tp} TP / {Fight.me.mp} MP left ) total operations", previousOpt=0, previousRam=0, short=False);
+        cls.addOperation(f"( {Fight.me.tp} TP / {Fight.me.mp} MP left ) total operations", False, True, True);
         print(cls.__str)
         cls.__str = ""
         Debug.pause()
