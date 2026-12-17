@@ -16,6 +16,13 @@ if BasicStrategy.isValide():
     gStrategy = BasicStrategy()
 
 ##
+# display deadEnd
+##
+for cell in Board.cells:
+    if cell.isDeadEnd:
+        Debug.mark(cell.cell,Color.BROWN,1) #Color.BROWN est valide c est l editeur qui se plante
+
+##
 # turn
 ##
 def turn():
