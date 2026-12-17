@@ -2,6 +2,8 @@
 # Tool
 #############################################################################
 from abc import ABC, abstractmethod
+from .boardeffect import BoardEffect
+
 class Tool(ABC):
     """ une weapon ou un chip"""
 

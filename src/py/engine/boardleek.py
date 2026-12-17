@@ -3,6 +3,7 @@
 #############################################################################
 from abc import ABC, abstractmethod
 from .tool import WeaponTool, ChipTool, Tool
+
 class BoardLeek(ABC):
     """Encapsule un leek"""
 
