@@ -1,25 +1,32 @@
 
-#############################################################################
-# GameDebug version NO DEBUG !!!!!!!!
-#############################################################################
+"""
+gamenodebug creer tous les elements necessaire a l utilisation de GD mais sans effectuer les operations.
+Cette classe s'active a la racine du module
+"""
 from typing import Any
-
 class GameDebug:
-    """Simule le vrai gameDebug"""
+    """Permet de ne pas executer les debugage qui ont ete demandé avec la commande GD."""
     
+    ##
+    # __new__
+    ##
+    def __new__(cls, *args, **kwargs):
+        """La classe ne peut pas etre instancie."""
+        raise TypeError(f"{cls.__name__} can not be instanciated.")
+
     ##
     # add 
     ##
     @classmethod
     def add(cls, element:Any = None, text:str = "", condition:bool = True, depth:int = 1, limit:list[int] = [], start:list[int] = [], revers:list[bool] = [], space:str = "") -> None:
-        """Ajoute un element a debugger dans les logs"""
+        """Ne fait rien."""
 
     ##
     # addOperation
     ##
     @classmethod
     def addOperation(cls, text:str = "", short:bool = True, condition:bool = True, previousOpt:int|None = None, previousRam:int|None = None) -> None:
-        """Calcul les opt et la ram depuis le dernier addOperation et les mets dans les logs"""
+        """Ne fait rien."""
 
     ##
     # display
@@ -27,6 +34,6 @@ class GameDebug:
     ##
     @classmethod
     def display(cls) -> None:
-        """A utiliser en fin de script pour afficher les logs"""
+        """Ce contente de faire une pause."""
         Debug.pause()
     

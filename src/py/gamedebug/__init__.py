@@ -1,5 +1,18 @@
-#############################################################################
-# Point d'entre du debugueur et config du debugage 
-#############################################################################
+"""
+Fichier de configuration du gamedebug
+
+C'est ici qu'il faut choisir si on active ou pas le debugage en important "gamedebug" ou "gamenodebug".
+
+gamedebug doit etre importer dans vaut fichier en utilisant la syntax: 
+    from gamedebug import *
+Ce qui donne acces a l utilisation de la commande GD.
+
+Exemple :
+    from gamedebug import *
+    GD.add(MaVariable)
+    GD.display()
+
+Pour desactiver les logs sans repasser sur chaque ligne de code, tout en recuperant un maximum d operation il suffit de de changer la ligne en commentaire dans ce fichier.
+"""
 from .gamedebug import GameDebug as GD
-# from debug.gamenodebug import GameDebug as GD
+# from .gamenodebug import GameDebug as GD
