@@ -1,29 +1,12 @@
 
 #############################################################################
 # BoardCell
-# information entre 2 cellules
 #############################################################################
 from __future__ import annotations
-from .intercellinfo import InterCellInfo
 from typing import Final
 
 class BoardCell:
-
-    x:int
-    y:int
-    isDeadEnd:bool
-    isWall:bool
-    cell:Cell
-    interCellInfo:dict[int,dict[int,InterCellInfo]]
-    
-    top:BoardCell | None
-    bottom:BoardCell | None
-    left:BoardCell | None
-    right:BoardCell | None
-    leftTop:BoardCell | None
-    rightTop:BoardCell | None
-    leftBottom:BoardCell | None
-    rightBottom:BoardCell | None
+    """encapsule Cell pour le calcul des voisins"""
 
     XY_DIRECTION:Final[dict[str,tuple[int,int]]] = {
         "top":(0,-1),
@@ -36,23 +19,81 @@ class BoardCell:
         "rightBottom":(1,1)
     }
 
+    LINE_DIRECTION:Final[list[str]] = [
+        "top",
+        "bottom",
+        "left",
+        "right",
+    ]
+
+    DIAG_DIRECTION:Final[list[str]] = [
+        "leftTop",
+        "rightTop",
+        "leftBottom",
+        "rightBottom"
+    ]
+
+    id:int
+    x:int
+    y:int
+    isDeadEnd:bool
+    isWall:bool
+    cell:Cell
+
+    interCellInfo:list[InterCellInfo|None]
+    top:BoardCell | None
+    bottom:BoardCell | None
+    left:BoardCell | None
+    right:BoardCell | None
+    leftTop:BoardCell | None
+    rightTop:BoardCell | None
+    leftBottom:BoardCell | None
+    rightBottom:BoardCell | None
+
     ##
     # __init__
     ##
-    def __init__(self, x:int, y:int, interCellNull:InterCellInfo):
+    def __init__(self, x:int, y:int, id:int):
+        self.id = id
         self.x = x
         self.y = y
         self.cell = Field.cellFromXY(x, y)
         self.isDeadEnd = self.isWall = self.cell.obstacle  # O(10)
-        self.interCellInfo = {}
-        from .board import _Board # lazy import seulement en python >=3.15
-        for x in range(_Board.MIN_COORD,_Board.MAX_COORD):
-            self.interCellInfo[x] = {}
-            for y in range(_Board.MIN_COORD+abs(x),_Board.MAX_COORD-abs(x)):
-                self.interCellInfo[x][y] = interCellNull
-
+        
     ##
     # __str__
     ##
     def __str__(self):
-        return f"{self.__class__.__name__}: "+"{"+f" x:{self.x} y:{self.y} isWall:{self.isWall}"+"}"
+        return f"{self.__class__.__name__}: "+"{"+f"id:{self.id} x:{self.x} y:{self.y} isWall:{self.isWall}"+"}"
+
+#############################################################################
+# InterCellInfo
+#############################################################################
+class InterCellInfo:
+    """Informations entre 2 cellules"""
+
+    distance:int  # distance entre 2 cellule
+    isInline:bool # les 2 cellule sont sur la meme ligne
+    isDiag:bool   # les 2 cellule sont sur la meme diagonale
+    cellTo:BoardCell|None   # destination cell
+    cellFrom:BoardCell|None # source cell
+
+    ##
+    # __init__
+    ##
+    def __init__(self, cellFrom:BoardCell, cellTo:BoardCell, maxAOERange:int) -> None:
+        self.cellFrom = cellFrom
+        self.cellTo   = cellTo
+        self.distance = cellFrom.cell.distance(cellTo.cell) # O(15) mieux que si calcule a la main
+        if self.distance <= maxAOERange:
+            self.isInline = cellFrom.cell.onSameLine(cellTo.cell) # O(15) mieux que si calcule a la main
+            self.isDiag = (abs(cellFrom.x-cellTo.x) == abs(cellFrom.y-cellTo.y))
+        else :
+            self.isInline = False
+            self.isDiag = False
+
+    ##
+    # __str__
+    ##
+    def __str__(self) -> str:
+        return f"{self.__class__.__name__} : ({self.distance})"

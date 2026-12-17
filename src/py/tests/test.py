@@ -1,13 +1,16 @@
 from leekwars.src.py.gamedebug import *
+import math
+import inspect
 
 
+cellFrom = Field.cellFromXY(0,0)
+cellTo = Field.cellFromXY(3,2)
 GD.addOperation()
+d = (cellFrom.x == cellTo.x or cellFrom.y == cellTo.y)
 GD.addOperation(text="init2")
-a = ["toto"] * 100
+d = cellFrom.onSameLine(cellTo)
 GD.addOperation(text="f-string")
-a = ["toto","toto","toto","toto","toto","toto","toto","toto","toto","toto"]
-GD.addOperation(text="str")
-a = ["toto" for _ in range(100)]
-GD.addOperation(text="str2")
+
+GD.add(dir(Fight.me))
 
 GD.display()
