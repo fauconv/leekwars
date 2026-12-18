@@ -27,6 +27,8 @@ class BoardLeek(ABC):
     ##
     def __init__(self, leek:Entity):
         self.turnOrder = leek.turnOrder
+        self.maxAOERange = 10    # TODO: pour le test
+        self.maxWeaponRange = 10 # TODO: pour le test
 
 #############################################################################
 # BoardLeek
