@@ -1,0 +1,7 @@
+// @version:4
+// @strict
+
+integer opts = getOperations()
+include("../utils/objects.leek")
+integer opts2 = getOperations()
+debug((opts2 - opts - 2) + "")

@@ -1,21 +1,21 @@
 // @version:4
 // @strict
-include("effectresult.ls")
-include("const.ls");
-include("intercellinfo.ls")
-include("cell.ls")
-include("board.ls");
-include("leek.ls");
-include("tool.ls");
-include("talk.ls")
-include("effect.ls");
-include("relativecell.ls")
-include("round/round.ls");
-include("round/cellround.ls")
-include("round/leekround.ls");
-include("round/toolround.ls");
-include("round/action.ls");
-include("effectfunctions.ls")
+include("effectresult.leek")
+include("const.leek");
+include("intercellinfo.leek")
+include("cell.leek")
+include("board.leek");
+include("leek.leek");
+include("tool.leek");
+include("talk.leek")
+include("effect.leek");
+include("relativecell.leek")
+include("round/round.leek");
+include("round/cellround.leek")
+include("round/leekround.leek");
+include("round/toolround.leek");
+include("round/action.leek");
+include("effectfunctions.leek")
 /***************************************************************************
  * Strategy
  ***************************************************************************/

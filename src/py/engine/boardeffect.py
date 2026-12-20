@@ -1,116 +1,117 @@
 #############################################################################
 # BoardEffect
 #############################################################################
-from typing import Final
+from __future__ import annotations
+from typing import Final, TYPE_CHECKING, cast
+from enum import StrEnum
+if TYPE_CHECKING:
+    from .tool import Tool
 
 class BoardEffect:
-    """ encapsule Effect"""
+    """ encapsule Feature"""
 
-    CATEGORY_DAMAGE:Final[str]       = "categoryDamage";
-    CATEGORY_PROTECTION:Final[str]   = "categoryProtection";
-    CATEGORY_HEAL:Final[str]         = "categoryHeal";
-    CATEGORY_HEAL_DEFAULT:Final[str] = "categoryHealDefault";
-    CATEGORY_MP_DEBUFF:Final[str]    = "categoryMPBuff";
-    CATEGORY_BUFF:Final[str]         = "categoryBuff";
-    CATEGORY_DEBUFF:Final[str]       = "categoryDeBuff";
-    CATEGORY_DEBUFF_DEFAULT:Final[str] = "categoryDeBuffDefault";
-    CATEGORY_BULB:Final[str]         = "categoryBulb";
-    CATEGORY_OTHER:Final[str]        = "categoryOther";  
-    CATEGORY_MOVE:Final[str]         = "categoryMove";
+    class Category(StrEnum):
+        DAMAGE     = "CategoryDAMAGE"
+        PROTECTION = "CategoryPROTECTION"
+        HEAL       = "CategoryHEAL"
+        MP_DEBUFF  = "CategoryMP_DEBUFF"
+        BUFF       = "CategoryBUFF"
+        DEBUFF     = "CategoryDEBUFF"
+        BULB       = "CategoryBULB"
+        MOVE       = "CategoryMOVE"
+        OTHER      = "CategoryOTHER"
 
-    CATEGORIES:Final[list[str]] = [
-        CATEGORY_DAMAGE,      # un effet qui produit des domage physique calculer par le moteur
-        CATEGORY_PROTECTION,
-        CATEGORY_HEAL,
-        CATEGORY_MP_DEBUFF,
-        CATEGORY_BUFF,
-        CATEGORY_DEBUFF,
-        CATEGORY_BULB,
-        CATEGORY_OTHER,  
-        CATEGORY_MOVE,   
+    __TYPE_TRANSLATOR:list[list[str|BoardEffect.Category]] = [
+        ["Effect.UNKNOWN",Category.OTHER,"effectDefault"],
+        ["Effect.DAMAGE",Category.DAMAGE,"EffectDamage"],
+        ["Effect.HEAL",Category.HEAL,"EffectHeal"],
+        ["Effect.BUFF_STRENGTH",Category.BUFF,"EffectBuffStrength"],
+        ["Effect.RAW_BUFF_AGILITY",Category.BUFF,"EffectRawBuffAgility"],
+        ["Effect.RELATIVE_SHIELD",Category.PROTECTION,"EffectRelativeShield"],
+        ["Effect.ABSOLUTE_SHIELD",Category.PROTECTION,"EffectAbsoluteShield"],
+        ["Effect.BUFF_MP",Category.MP_DEBUFF,"EffectBuffMP"],
+        ["Effect.BUFF_TP",Category.BUFF,"EffectBuffTP"],
+        ["Effect.DEBUFF",Category.OTHER,"EffectDefault"], # TODO: Effect.DEBUFF
+        ["Effect.TELEPORT",Category.MOVE,"EffectDefault"],
+        ["Effect.INVERT",Category.MOVE,"EffectDefault"],
+        ["Effect.BOOST_MAX_LIFE",Category.BUFF,"EffectBoostMaxLife"],
+        ["Effect.POISON",Category.DAMAGE,"EffectPoison"],
+        ["Effect.SUMMON",Category.BULB,"EffectDefault"],
+        ["Effect.RESURRECT",Category.OTHER,"EffectDefault"],
+        ["Effect.KILL",Category.DAMAGE,"EffectKill"],
+        ["Effect.SHACKLE_MP",Category.DEBUFF,"EffectShackleMP"],
+        ["Effect.SHACKLE_TP",Category.DEBUFF,"EffectShackleTP"],
+        ["Effect.SHACKLE_STRENGTH",Category.DEBUFF,"EffectShackleStrength"],
+        ["Effect.DAMAGE_RETURN",Category.BUFF,"EffectDamageReturn"],
+        ["Effect.BUFF_RESISTANCE",Category.BUFF,"EffectBuffResistance"],
+        ["Effect.BUFF_WISDOM",Category.BUFF,"EffectBuffWisdom"],
+        ["Effect.ANTIDOTE",Category.OTHER,"EffectDefault"],
+        ["Effect.SHACKLE_MAGIC",Category.DEBUFF,"EffectShackleMagic"],
+        ["Effect.AFTEREFFECT",Category.DAMAGE,"EffectAfterEffect"],
+        ["Effect.VULNERABILITY",Category.DEBUFF,"EffectVulnerability"],
+        ["Effect.ABSOLUTE_VULNERABILITY",Category.DEBUFF,"EffectAbsoluteVulnerability"],
+        ["Effect.LIFE_DAMAGE",Category.DAMAGE,"EffectLifeDamage"],
+        ["Effect.STEAL_ABSOLUTE_SHIELD",Category.OTHER,"EffectDefault"], # TODO: Effect.STEAL_ABSOLUTE_SHIELD
+        ["Effect.NOVA_DAMAGE",Category.BUFF,"EffectNovaDamage"],
+        ["Effect.RAW_BUFF_MP",Category.MP_DEBUFF,"EffectRawBuffMP"],
+        ["Effect.RAW_BUFF_TP",Category.BUFF,"EffectRawBuffTP"],
+        ["Effect.POISON_TO_SCIENCE",Category.OTHER,"EffectDefault"],
+        ["Effect.DAMAGE_TO_ABSOLUTE_SHIELD",Category.OTHER,"EffectDefault"],
+        ["Effect.DAMAGE_TO_STRENGTH",Category.OTHER,"EffectDefault"],
+        ["Effect.NOVA_DAMAGE_TO_MAGIC",Category.OTHER,"EffectDefault"], 
+        ["Effect.RAW_ABSOLUTE_SHIELD",Category.PROTECTION,"EffectRawAbsoluteShield"],
+        ["Effect.RAW_BUFF_STRENGTH",Category.BUFF,"EffectRawBuffStrength"],
+        ["Effect.RAW_BUFF_MAGIC",Category.BUFF,"EffectRawBuffMagic"],
+        ["Effect.RAW_BUFF_SCIENCE",Category.BUFF,"EffectRawBuffScience"],
+        ["Effect.BUFF_AGILITY",Category.BUFF,"EffectBuffAgility"],
+        ["Effect.RAW_BUFF_RESISTANCE",Category.BUFF,"EffectRawBuffResistance"],
+        ["Effect.PROPAGATION",Category.OTHER,"EffectDefault"],
+        ["Effect.RAW_BUFF_WISDOM",Category.BUFF,"EffectRawBuffWisdom"],
+        ["Effect.NOVA_VITALITY",Category.BUFF,"EffectNovaVitality"],
+        ["Effect.ATTRACT",Category.MOVE,"EffectDefault"],
+        ["Effect.SHACKLE_AGILITY",Category.DEBUFF,"EffectShackleAgility"],
+        ["Effect.SHACKLE_WISDOM",Category.DEBUFF,"EffectShackleWisdom"],
+        ["Effect.REMOVE_SHACKLES",Category.OTHER,"EffectDefault"],
+        ["Effect.MOVED_TO_MP",Category.OTHER,"EffectDefault"],
+        ["Effect.PUSH",Category.MOVE,"EffectDefault"],
+        ["Effect.RAW_BUFF_POWER",Category.BUFF,"EffectRawBuffPower"],
+        ["Effect.REPEL",Category.OTHER,"EffectDefault"],
+        ["Effect.RAW_RELATIVE_SHIELD",Category.PROTECTION,"EffectRawRelativeShield"],
+        ["Effect.ALLY_KILLED_TO_AGILITY",Category.OTHER,"EffectDefault"],
+        ["Effect.KILL_TO_TP",Category.OTHER,"EffectDefault"],
+        ["Effect.RAW_HEAL",Category.HEAL,"EffectRawHeal"],
+        ["Effect.CRITICAL_TO_HEAL",Category.OTHER,"EffectDefault"],
+        ["Effect.ADD_STATE",Category.OTHER,"EffectDefault"],
+        ["Effect.EXASPERATION", Category.OTHER,"EffectDefault"],
+        ["Effect.STEAL_LIFE", Category.OTHER, "EffectDefault"],
+        ["Effect.MULTIPLY_STATS",Category.OTHER,"EffectDefault"],
+        ["Effect.DAMAGE_TO_RESISTANCE",Category.OTHER,"EffectDefault"], # passif
+        ["Effect.SUPERINFECTION",Category.OTHER,"EffectDefault"],
+        ["Effect.RAW_SHACKLE_STRENGTH",Category.OTHER,"EffectDefault"],
     ]
 
-    __CATEGORY_TRANSLATOR:list[list[str]] = [
-        ["Effect.unknown",CATEGORY_OTHER,"effectDefault"],
-        ["Effect.damage",CATEGORY_DAMAGE,"EffectDamage"],
-        ["Effect.heal",CATEGORY_HEAL,"EffectHeal"],
-        ["Effect.buff_strength",CATEGORY_BUFF,"EffectBuffStrength"],
-        ["Effect.raw_buff_agility",CATEGORY_BUFF,"EffectRawBuffAgility"],
-        ["Effect.relative_shield",CATEGORY_PROTECTION,"EffectRelativeShield"],
-        ["Effect.absolute_shield",CATEGORY_PROTECTION,"EffectAbsoluteShield"],
-        ["Effect.buff_mp",CATEGORY_MP_DEBUFF,"EffectBuffMP"],
-        ["Effect.buff_tp",CATEGORY_BUFF,"EffectBuffTP"],
-        ["Effect.debuff",CATEGORY_OTHER,"EffectDefault"], # TODO: Effect.DEBUFF
-        ["Effect.teleport",CATEGORY_MOVE,"EffectDefault"],
-        ["Effect.invert",CATEGORY_MOVE,"EffectDefault"],
-        ["Effect.boost_max_life",CATEGORY_BUFF,"EffectBoostMaxLife"],
-        ["Effect.poison",CATEGORY_DAMAGE,"EffectPoison"],
-        ["Effect.summon",CATEGORY_BULB,"EffectDefault"],
-        ["Effect.resurrect",CATEGORY_OTHER,"EffectDefault"],
-        ["Effect.kill",CATEGORY_DAMAGE,"EffectKill"],
-        ["Effect.shackle_mp",CATEGORY_DEBUFF,"EffectShackleMP"],
-        ["Effect.shackle_tp",CATEGORY_DEBUFF,"EffectShackleTP"],
-        ["Effect.shackle_strength",CATEGORY_DEBUFF,"EffectShackleStrength"],
-        ["Effect.damage_return",CATEGORY_BUFF,"EffectDamageReturn"],
-        ["Effect.buff_resistance",CATEGORY_BUFF,"EffectBuffResistance"],
-        ["Effect.buff_wisdom",CATEGORY_BUFF,"EffectBuffWisdom"],
-        ["Effect.antidote",CATEGORY_OTHER,"EffectDefault"],
-        ["Effect.shackle_magic",CATEGORY_DEBUFF,"EffectShackleMagic"],
-        ["Effect.aftereffect",CATEGORY_DAMAGE,"EffectAfterEffect"],
-        ["Effect.vulnerability",CATEGORY_DEBUFF,"EffectVulnerability"],
-        ["Effect.absolute_vulnerability",CATEGORY_DEBUFF,"EffectAbsoluteVulnerability"],
-        ["Effect.life_damage",CATEGORY_DAMAGE,"EffectLifeDamage"],
-        ["Effect.steal_absolute_shield",CATEGORY_OTHER,"EffectDefault"], # TODO: Effect.STEAL_ABSOLUTE_SHIELD
-        ["Effect.nova_damage",CATEGORY_BUFF,"EffectNovaDamage"],
-        ["Effect.raw_buff_mp",CATEGORY_MP_DEBUFF,"EffectRawBuffMP"],
-        ["Effect.raw_buff_tp",CATEGORY_BUFF,"EffectRawBuffTP"],
-        ["Effect.poison_to_science",CATEGORY_OTHER,"EffectDefault"],
-        ["Effect.damage_to_absolute_shield",CATEGORY_OTHER,"EffectDefault"],
-        ["Effect.damage_to_strength",CATEGORY_OTHER,"EffectDefault"],
-        ["Effect.nova_damage_to_magic",CATEGORY_OTHER,"EffectDefault"], 
-        ["Effect.raw_absolute_shield",CATEGORY_PROTECTION,"EffectRawAbsoluteShield"],
-        ["Effect.raw_buff_strength",CATEGORY_BUFF,"EffectRawBuffStrength"],
-        ["Effect.raw_buff_magic",CATEGORY_BUFF,"EffectRawBuffMagic"],
-        ["Effect.raw_buff_science",CATEGORY_BUFF,"EffectRawBuffScience"],
-        ["Effect.buff_agility",CATEGORY_BUFF,"EffectBuffAgility"],
-        ["Effect.raw_buff_resistance",CATEGORY_BUFF,"EffectRawBuffResistance"],
-        ["Effect.propagation",CATEGORY_OTHER,"EffectDefault"],
-        ["Effect.raw_buff_wisdom",CATEGORY_BUFF,"EffectRawBuffWisdom"],
-        ["Effect.nova_vitality",CATEGORY_BUFF,"EffectNovaVitality"],
-        ["Effect.attract",CATEGORY_MOVE,"EffectDefault"],
-        ["Effect.shackle_agility",CATEGORY_DEBUFF,"EffectShackleAgility"],
-        ["Effect.shackle_wisdom",CATEGORY_DEBUFF,"EffectShackleWisdom"],
-        ["Effect.remove_shackles",CATEGORY_OTHER,"EffectDefault"],
-        ["Effect.moved_to_mp",CATEGORY_OTHER,"EffectDefault"],
-        ["Effect.push",CATEGORY_MOVE,"EffectDefault"],
-        ["Effect.raw_buff_power",CATEGORY_BUFF,"EffectRawBuffPower"],
-        ["Effect.repel",CATEGORY_OTHER,"EffectDefault"],
-        ["Effect.raw_relative_shield",CATEGORY_PROTECTION,"EffectRawRelativeShield"],
-        ["Effect.ally_killed_to_agility",CATEGORY_OTHER,"EffectDefault"],
-        ["Effect.kill_to_tp",CATEGORY_OTHER,"EffectDefault"],
-        ["Effect.raw_heal",CATEGORY_HEAL,"EffectRawHeal"],
-        ["Effect.critical_to_heal",CATEGORY_OTHER,"EffectDefault"],
-        ["Effect.add_state",CATEGORY_OTHER,"EffectDefault"],
-        ["Effect.exasperation", CATEGORY_OTHER,"EffectDefault"],
-        ["Effect.steal_life", CATEGORY_OTHER, "EffectDefault"],
-        ["Effect.multiply_stats",CATEGORY_OTHER,"EffectDefault"],
-        ["Effect.damage_to_resistance",CATEGORY_OTHER,"EffectDefault"], # passif
-        ["Effect.superinfection",CATEGORY_OTHER,"EffectDefault"],
-        ["Effect.raw_shackle_strength",CATEGORY_OTHER,"EffectDefault"],
-    ]
+    category:BoardEffect.Category
+    effectType:int
+    minEffect:int
+    maxEffect:int
+    midEffect:int
+    turns:int
+    targetAllie:bool
+    targetCaster:bool
+    targetSummon:bool
+    targetNonSummon:bool
+    targetEnemy:bool
+    modMulti:bool
+    modNoRep:bool
+    modOnCast:bool
+    modStack:bool
+    modIred:bool
+    feature:Feature
 
-    ##
-    # getEffectsInfo
-    ##
-    @classmethod
-    def getEffectsInfo(cls, effectType: int) -> list[str]:
-        """Permet l acces a la list BoardEffect.__CATEGORY_TRANSLATOR sans erreur"""
-        if effectType >= len(cls.__CATEGORY_TRANSLATOR):
-            Debug.log(f"BoardEffect.getEffectsInfo: type ({effectType}) inconnu",Color.RED)
-            Registers.set(f"({effectType}) BoardEffect.getEffectsInfo", f"type ({effectType}) inconnu");
-            return cls.__CATEGORY_TRANSLATOR[0]
-        return cls.__CATEGORY_TRANSLATOR[effectType]
-    
+    simulateUseFunction:str
+
+    owner:"Tool"
+
     ##
     # checkData
     ##
@@ -119,5 +120,39 @@ class BoardEffect:
         """Verifie si tous les effets du jeu sont bien coder dans le moteur"""
         effectList:list[int] = Effect.getAll()
         for effectType in effectList:
-            print(cls.getEffectsInfo(effectType)[0])
-    
+            if effectType >= len(cls.__TYPE_TRANSLATOR):
+                Debug.log(f"BoardEffect.checkData: type ({effectType}) inconnu",Color.RED)
+                Registers.set(f"({effectType}) BoardEffect.checkData", f"type ({effectType}) inconnu")
+            else:
+                Debug.log(cls.__TYPE_TRANSLATOR[effectType][0])
+
+    ##
+    # __init__
+    # effectArray : [0:type, 1:min, 2:max, 3:turns, 4:targets, 5:modifiers]
+    ##
+    def __init__(self, effectArray:Feature, owner:"Tool") -> None:
+        self.owner = owner
+        (self.effectType, self.minEffect, self.maxEffect, self.turns, targets, modifiers) = effectArray.raw
+        if self.effectType >= len(self.__TYPE_TRANSLATOR):
+            Debug.log(f"BoardEffect.__init__: type ({self.effectType}) inconnu",Color.RED)
+            Registers.set(f"({self.effectType}) BoardEffect.__init__", f"type ({self.effectType}) inconnu")
+            self.effectType = 0
+        self.category = cast(BoardEffect.Category,self.__TYPE_TRANSLATOR[self.effectType][1])
+        self.simulateUseFunction = self.__TYPE_TRANSLATOR[self.effectType][2]
+        self.midEffect = round((self.minEffect+self.maxEffect)/2)
+        self.targetAllie     = (targets & Effect.Target.ALLIES) > 0;
+        self.targetCaster    = (targets & Effect.Target.CASTER) > 0;
+        self.targetEnemy     = (targets & Effect.Target.ENEMIES) > 0;
+        self.targetNonSummon = (targets & Effect.Target.NON_SUMMONS) > 0;
+        self.targetSummon    = (targets & Effect.Target.SUMMONS) > 0;
+        modIred   = (modifiers & Effect.Modifier.IRREDUCTIBLE) > 0;
+        modMulti  = (modifiers & Effect.Modifier.MULTIPLIED_BY_TARGETS) > 0;
+        modNoRep  = (modifiers & Effect.Modifier.NOT_REPLACEABLE) > 0;
+        modOnCast = (modifiers & Effect.Modifier.ON_CASTER) > 0;
+        modStack  = (modifiers & Effect.Modifier.STACKABLE) > 0;
+
+    ##
+    # __str__
+    ##
+    def __str__(self) -> str:
+        return f"{self.__TYPE_TRANSLATOR[self.effectType][0]}: {self.category} min:{self.minEffect} max:{self.maxEffect} mid:{self.midEffect}"

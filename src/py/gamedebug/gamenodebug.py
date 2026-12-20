@@ -22,6 +22,13 @@ class GameDebug:
         """Ne fait rien."""
 
     ##
+    # displayMethods
+    ##
+    @classmethod
+    def displayMethods(cls, element:Any = None, text:str = "", condition:bool = True) -> None:
+        """Ne fait rien."""
+        
+    ##
     # addOperation
     ##
     @classmethod

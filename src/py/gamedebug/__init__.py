@@ -3,12 +3,12 @@ Fichier de configuration du gamedebug
 
 C'est ici qu'il faut choisir si on active ou pas le debugage en important "gamedebug" ou "gamenodebug".
 
-gamedebug doit etre importer dans vaut fichier en utilisant la syntax: 
-    from gamedebug import *
+gamedebug doit etre importer dans vos fichiers en utilisant la syntax: 
+    from gamedebug import GD
 Ce qui donne acces a l utilisation de la commande GD.
 
 Exemple :
-    from gamedebug import *
+    from gamedebug import GD
     GD.add(MaVariable)
     GD.display()
 
