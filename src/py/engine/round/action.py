@@ -49,7 +49,8 @@ class SetWeaponAction(Action):
     # simulate
     ##
     def simulate(self) -> None:
-        self.__shooterLeek.simulateSetWeapon(self.__weapon)
+        pass
+        # self.__shooterLeek.simulateSetWeapon(self.__weapon)
     
     ##
     # __str__
@@ -83,7 +84,8 @@ class MoveAction(Action):
     # simulate
     ##
     def simulate(self) -> None:
-        self.__shooterLeek.simulateMoveToward(self.__cell)
+        pass
+        # self.__shooterLeek.simulateMoveToward(self.__cell)
     
     ##
     # __str__
@@ -111,13 +113,15 @@ class ToolAction(Action):
     # execute
     ##
     def execute(self) -> None:
-        self.__shooterLeek.roundTools[self.__toolId].useOnCell(self.__targetCell)
+        pass
+        # self.__shooterLeek.roundTools[self.__toolId].useOnCell(self.__targetCell)
 
     ##
     # simulate
     ##
     def simulate(self) -> None:
-        self.__shooterLeek.roundTools[self.__toolId].simulateUseOnCell(self.__targetCell)
+        pass
+        # self.__shooterLeek.roundTools[self.__toolId].simulateUseOnCell(self.__targetCell)
     
     ##
     # __str__
