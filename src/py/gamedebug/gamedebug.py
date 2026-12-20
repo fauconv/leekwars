@@ -2,6 +2,7 @@
 # GameDebug
 #############################################################################
 from typing import Any
+from enum import Enum
 
 class GameDebug:
     """Permet un debugage plus fin en generant des logs detailles en fin de script plutot que d'utiliser print ou Debug.
@@ -9,7 +10,7 @@ class GameDebug:
     Grace au methodes add et addOperation ajoutez les logs que vous desirez. Puis en fin de script (ou ailleurs) faites un appel a la methode display().
 
     Exemple : 
-        from gamedebug import *
+        from gamedebug import GD
         GD.add(MaVariable)
         GD.display()
     """
@@ -58,6 +59,23 @@ class GameDebug:
         cls.__str +="}"
 
     ##
+    # __objectParcour
+    ##
+    @classmethod
+    def __objectParcour(cls, element:Any, depth:int, limit:list[int], start:list[int], revers:list[bool], space:str) -> None:
+        cls.__str += " {"
+        listProp:list[str] = [attr for attr in dir(element) if not attr.startswith('__') and not callable(getattr(element,attr))]
+        if len(listProp) > 0:
+            cls.__str +="\n"
+            depth -= 1
+            space2:str = space + " "
+            for key in listProp:
+                cls.__str += f"{space2}{key}: "
+                cls.add(getattr(element,key), "", True, depth, limit, start, revers, space2)
+            cls.__str += space
+        cls.__str +="}"
+
+    ##
     # add 
     ##
     @classmethod
@@ -88,17 +106,45 @@ class GameDebug:
             case _ if hasattr(element, "__dict__") :
                 cls.__str += element.__class__.__name__
                 if depth > 0:
-                    cls.__dicoParcour(element.__dict__, depth, limit, start, revers, __space)
+                    if isinstance(element, Enum):
+                        cls.__dicoParcour(element.__dict__, depth, limit, start, revers, __space) # type = Enum
+                    else:
+                        cls.__objectParcour(element, depth, limit, start, revers, __space) # type = Object
             case _ if hasattr(element, "__iter__") :
                 cls.__str += element.__class__.__name__
                 if depth > 0:
                     if hasattr(element, "items") and callable(getattr(element, "items")):
-                        cls.__dicoParcour(element, depth, limit, start, revers, __space)
+                        cls.__dicoParcour(element, depth, limit, start, revers, __space) # type = dict
                     else:
-                        cls.__iterParcour(element, depth, limit, start, revers, __space)    
+                        cls.__iterParcour(element, depth, limit, start, revers, __space) # type = list   
             case _:
                 cls.__str += str(element)
         cls.__str += "\n"
+
+    ##
+    # displayMethods
+    ##
+    @classmethod
+    def displayMethods(cls, element:Any = None, text:str = "", condition:bool = True) -> None:
+        """Affiche la liste des fonctions appelables de l'objet ou de la classe
+        
+            Parameters:
+                element   : l objet ou la classe a analyser
+                text      : un texte assosier a l element
+                condition : le log ne s affiche pas si la condition est fausse
+        """
+        if not condition:
+            return
+        if text != "":
+            cls.__str += text + " => "
+        cls.__str += element.__class__.__name__
+        cls.__str += " {"
+        listProp:list[str] = [attr for attr in dir(element) if not attr.startswith('__') and callable(getattr(element,attr))]
+        if len(listProp) > 0:
+            cls.__str +="\n"
+            for key in listProp:
+                cls.__str += f"  {key}\n"
+        cls.__str +="}\n"
 
     ##
     # addOperation

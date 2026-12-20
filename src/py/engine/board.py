@@ -4,9 +4,8 @@
 # singleton Board
 #############################################################################
 from typing import Any, Final
-from .boardcell import BoardCell, InterCellInfo
-from .boardleek import BoardMe, BoardLeek
-from leekwars.src.py.gamedebug import *
+from .boardcell import BoardCell
+from .boardleek import BoardMe, BoardLeek, BoardEnemy, BoardAllie
 
 class _Board:
     """Plateau du jeu"""
@@ -26,12 +25,12 @@ class _Board:
     me:BoardMe
     myTurnOrder:int
     leeks:list[BoardLeek]
+    enemies:list[BoardEnemy]
+    allies:list[BoardAllie]
 
     """
     currentRound:Any #(RealRound)
     previousRounds:list[Any] # (list[RealRound])
-    enemies:list[Any]   # (list[Ennemy])
-    allies:list[Any]    # (list[Allie])
     """
 
     ##
@@ -45,38 +44,47 @@ class _Board:
         self.cellFromXY = {}
 
         # creation de me
+        # attention me.id = 0 != me.entity.id
         self.me    = BoardMe()
         self.myTurnOrder = self.me.turnOrder
         self.leeks = [self.me]
         self.maxAOERange = self.me.maxAOERange
 
+        # creation des Ennemies
+        # attention BoardEnemy.id = 0 != BoardEnemy.entity.id
+        ens:list[Entity] = Fight.getAliveEnemies()
+        self.enemies = []
+        for en in ens:
+            leek:BoardEnemy = BoardEnemy(en,len(self.leeks),self.myTurnOrder)
+            self.leeks.append(leek)
+            self.enemies.append(leek)
+            if leek.maxAOERange > self.maxAOERange:
+                self.maxAOERange = leek.maxAOERange
+        
+        # creation des Allies
+        # attention BoardAllie.id = 0 != BoardAllie.entity.id
+        ens:list[Entity] = Fight.getAliveAllies()
+        self.allies = []
+        for en in ens:
+            allie:BoardAllie = BoardAllie(en,len(self.leeks),self.myTurnOrder)
+            self.leeks.append(allie)
+            self.allies.append(allie)
+
         # creation des cells
+        # attention BoardCell.id != BoardCell.cell.id
         compteur:int = 0
         for x in range(self.MIN_COORD,self.MAX_COORD):
             self.cellFromXY[x] = {}
-            for y in range(self.MIN_COORD+abs(x),self.MAX_COORD-abs(x)):
+            for y in range(self.MIN_COORD+abs(x),self.MAX_COORD-abs(x)): #faire 2 fois abs(x) coute moins cher
                 self.cells.append(BoardCell(x, y, compteur))
                 self.cellFromXY[x][y] = self.cells[compteur]
                 compteur+=1
-        
+
+         # calcul des voisins et des interCell
+        for cellFrom in self.cells:
+            cellFrom.init2(self.cellFromXY,self.cells,_Board.NB_CELLS,self.maxAOERange)           
+
         self.centerCell = self.cellFromXY[0][0]
-
-        for cellFromId, cellFrom in enumerate(self.cells):
-
-            #calcul des voisins     
-            for direction, xy in BoardCell.XY_DIRECTION.items():
-                vx:int = cellFrom.x + xy[0]
-                vy:int = cellFrom.y + xy[1]
-                if vx in self.cellFromXY and vy in self.cellFromXY[vx]:
-                    setattr(cellFrom, direction, self.cellFromXY[vx][vy])
-                else:
-                    setattr(cellFrom, direction, None)
-
-            #creation des interCell
-            cellFrom.interCellInfo = [None] * self.NB_CELLS
-            for cellToId in range(cellFromId+1):
-                cellTo:BoardCell = self.cells[cellToId]
-                cellFrom.interCellInfo[cellToId] = cellTo.interCellInfo[cellFromId] = InterCellInfo(cellFrom, cellTo, self.maxAOERange)
 
         ## calcul des deadEnd
         deadEndLoop:bool = True

@@ -33,14 +33,15 @@ class BoardCell:
         "rightBottom"
     ]
 
-    id:int
+    id:int # attention self.id != Cell.id
     x:int
     y:int
     isDeadEnd:bool
     isWall:bool
-    cell:Cell
 
+    cell:Cell
     interCellInfo:list[InterCellInfo|None]
+
     top:BoardCell | None
     bottom:BoardCell | None
     left:BoardCell | None
@@ -54,12 +55,32 @@ class BoardCell:
     # __init__
     ##
     def __init__(self, x:int, y:int, id:int):
+        """Attention on n initialise pas les neighbors ici, ni les interCellInfo. Il faut appeler init2 droit derriere"""
         self.id = id
         self.x = x
         self.y = y
         self.cell = Field.cellFromXY(x, y)
         self.isDeadEnd = self.isWall = self.cell.obstacle  # O(10)
         
+    
+    ##
+    # init2
+    ##
+    def init2(self, cellFromXY:dict[int,dict[int,BoardCell]], cells:list[BoardCell], nbCells:int, maxAOERange:int):
+        # creation des voisins
+        for direction, xy in BoardCell.XY_DIRECTION.items():
+            vx:int = self.x + xy[0]
+            vy:int = self.y + xy[1]
+            if vx in cellFromXY and vy in cellFromXY[vx]:
+                setattr(self, direction, cellFromXY[vx][vy])
+            else:
+                setattr(self, direction, None)
+        #creation des intercells
+        self.interCellInfo = [None] * nbCells
+        for cellToId in range(self.id+1):
+            cellTo:BoardCell = cells[cellToId]
+            self.interCellInfo[cellToId] = cellTo.interCellInfo[self.id] = InterCellInfo(self, cellTo, maxAOERange)
+
     ##
     # __str__
     ##
@@ -85,7 +106,7 @@ class InterCellInfo:
         self.cellFrom = cellFrom
         self.cellTo   = cellTo
         self.distance = cellFrom.cell.distance(cellTo.cell) # O(15) mieux que si calcule a la main
-        if self.distance <= maxAOERange:
+        if self.distance <= maxAOERange and not cellFrom.isWall and not cellTo.isWall:
             self.isInline = cellFrom.cell.onSameLine(cellTo.cell) # O(15) mieux que si calcule a la main
             self.isDiag = (abs(cellFrom.x-cellTo.x) == abs(cellFrom.y-cellTo.y))
         else :

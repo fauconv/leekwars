@@ -2,10 +2,10 @@
 # Script python qui initialise le moteur et choisi la strategie
 #############################################################################
 
-from leekwars.src.py.gamedebug import *
-from leekwars.src.py.engine.strategy import Strategy
-from leekwars.src.py.engine.board import Board
-from leekwars.src.py.engine.boardeffect import BoardEffect
+from leekwars.src.py.gamedebug import GD
+from leekwars.src.py.engine import Strategy, Board
+
+# BoardEffect.checkData() # test l integrite du code par rapport au nouveaute du jeu
 
 gStrategy:Strategy = Strategy()
 
@@ -19,18 +19,12 @@ if BasicStrategy.isValide():
 ##
 # display deadEnd
 ##
-for cell in Board.cells:
-    if cell.isDeadEnd:
-        Debug.mark(cell.cell,Color.BROWN,1)
-
-ennemies = Fight.getAliveEnemies()
+Debug.mark([cell.cell.id for cell in Board.cells if cell.isDeadEnd],Color.BROWN,1)
 
 ##
 # turn
 ##
 def turn():
-    BoardEffect.checkData() #test l integrite du code par rapport au nouveaute du jeu
-
     if not Board.firstRound:
         Board.update()
     gStrategy.apply()
