@@ -6,10 +6,11 @@ from typing import TYPE_CHECKING
 from enum import IntFlag
 from .roundtool import RoundWeapon, RoundChip, RoundTool
 from .action import Action
+from ..boardleek import BoardLeek, BoardAllie, BoardEnemy, BoardMe
+from ..boardcell import InterCellInfo
 if TYPE_CHECKING:
     from .round import Round
     from .roundcell import RoundCell
-    from ..boardleek import BoardLeek
 
 class RoundLeek:
     
@@ -101,8 +102,51 @@ class RoundLeek:
     ##
     # __init__
     ##
-    def __init__(self):
+    def __init__(self, roundObj:"Round", leek:BoardLeek|RoundLeek):
+        """constructeur
+            @param roundObj : le round auquel appartient le leekRound
+            @param leek :
+                - si c est un leek : cree le leekround correspondant
+                - si c est un leekround : clone le leekround
+        """
         pass
-        
+
+#############################################################################
+# RoundAllie
+#############################################################################
+class RoundAllie(RoundLeek):
+
+    ##
+    # __init__
+    ##
+    def __init__(self, roundObj:"Round", leek:BoardAllie|RoundAllie):
+        super().__init__(roundObj, leek)
+
+#############################################################################
+# RoundEnemy
+#############################################################################
+class RoundEnemy(RoundLeek):
+
+    ##
+    # __init__
+    ##
+    def __init__(self, roundObj:"Round", leek:BoardEnemy|RoundEnemy, myInter:list[InterCellInfo]|None = None, previousRoundEnemy:RoundEnemy|None = None):
+        pass
+
+#############################################################################
+# RoundMe
+#############################################################################
+class RoundMe(RoundLeek):
+
+    relativeCenterCell:Cell|None
+    pathToCenter:list[Cell]
+
+    ##
+    # __init__
+    ##
+    def __init__(self, roundObj:"Round", leek:BoardMe|RoundMe, previousRoundMe:RoundMe|None = None):
+        super().__init__(roundObj, leek)
+        pass
+
 
 
