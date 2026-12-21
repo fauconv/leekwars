@@ -2,7 +2,23 @@
 # BoardLeek
 #############################################################################
 from abc import ABC, abstractmethod
-from .tool import WeaponTool, ChipTool, Tool, BoardEffect
+from .tool import WeaponTool, ChipTool, Tool
+from .boardeffect import BoardEffect
+from typing import TYPE_CHECKING, Any
+if TYPE_CHECKING:
+    System: Any
+    Fight: Any
+    Debug: Any
+    Cell: Any
+    Field: Any
+    Feature: Any
+    Effect: Any
+    Color: Any
+    Registers: Any
+    Item: Any
+    Weapon: Any
+    Chip: Any
+    Entity: Any
 
 class BoardLeek(ABC):
     """Encapsule un leek"""
@@ -73,7 +89,7 @@ class BoardMe(BoardLeek):
     ##
     # __init__
     ##
-    def __init__(self):
+    def __init__(self) -> None:
         self.isMe     = True
         self.isAllie  = True
         self.isEnemy  = False
@@ -90,7 +106,7 @@ class BoardEnemy(BoardLeek):
     ##
     # __init__
     ##
-    def __init__(self, leek:Entity, id:int, myTurnOrder:int):
+    def __init__(self, leek:Entity, id:int, myTurnOrder:int) -> None:
         self.isMe     = False
         self.isAllie  = False
         self.isEnemy  = True
@@ -107,7 +123,7 @@ class BoardAllie(BoardLeek):
     ##
     # __init__
     ##
-    def __init__(self, leek:Entity, id:int, myTurnOrder:int):
+    def __init__(self, leek:Entity, id:int, myTurnOrder:int) -> None:
         self.isMe     = False
         self.isAllie  = True
         self.isEnemy  = False
