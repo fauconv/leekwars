@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 class RoundCell:
     
     cell:"BoardCell"
-    leekOnCell:"RoundLeek"|None
+    leekOnCell:"RoundLeek|None"
 
     roundObj:"Round"
 

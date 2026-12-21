@@ -1,8 +1,8 @@
 #############################################################################
 # BoardLeek
 #############################################################################
-from abc import ABC, abstractmethod
-from .tool import WeaponTool, ChipTool, Tool, BoardEffect
+from abc import ABC
+from .tool import WeaponTool, ChipTool, BoardEffect
 
 class BoardLeek(ABC):
     """Encapsule un leek"""

@@ -1,7 +1,7 @@
 #############################################################################
 # Tool
 #############################################################################
-from abc import ABC, abstractmethod
+from abc import ABC
 from .boardeffect import BoardEffect
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
@@ -60,6 +60,7 @@ class Tool(ABC):
         effects:list[Feature] = item.features
         for effect in effects:
             boardEffect:BoardEffect = BoardEffect(effect, self)
+            self.effects.append(boardEffect)
             self.categories[boardEffect.category] = boardEffect.category
             self.targetAllie     = self.targetAllie     or boardEffect.targetAllie
             self.targetCaster    = self.targetCaster    or boardEffect.targetCaster

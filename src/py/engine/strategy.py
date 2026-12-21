@@ -1,6 +1,7 @@
 #############################################################################
 # Strategy
 #############################################################################
+from typing import Self
 
 class Strategy:
     """classe par defaut pour une strategie"""
@@ -9,7 +10,7 @@ class Strategy:
     # isValide
     ##
     @classmethod
-    def isValide(cls)  -> bool:
+    def isValide(cls: type[Self])  -> bool:
         """renvoi True la strategie est toujours utilisable"""
         return True
 

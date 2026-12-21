@@ -2,7 +2,7 @@
 # RoundTool
 #############################################################################
 from __future__ import annotations
-from abc import ABC, abstractmethod
+from abc import ABC
 from typing import TYPE_CHECKING, cast
 from ..tool import Tool, ChipTool, WeaponTool
 if TYPE_CHECKING:

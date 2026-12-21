@@ -2,6 +2,8 @@
 # BasicStrategy
 #############################################################################
 from leekwars.src.py.engine.strategy import Strategy
+from typing import Self
+
 class BasicStrategy(Strategy):
     """implementation d'une strategie simple"""
 
@@ -9,7 +11,7 @@ class BasicStrategy(Strategy):
     # isValide
     ##
     @classmethod
-    def isValide(cls) -> bool:
+    def isValide(cls: type[Self]) -> bool:
         """renvoi True si la strategie peut etre utilisee"""
         return True
 

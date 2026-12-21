@@ -1,5 +1,8 @@
-[tool.mypy]
-mypy_path = [
-  "../../..",
-  "typings"
-explicit_package_bases = true
+[tool.pyright]
+pythonVersion = "3.12"
+stubPath = "typings"
+typeCheckingMode = "strict"
+
+executionEnvironments = [
+    { root = "../../../" }
+]
