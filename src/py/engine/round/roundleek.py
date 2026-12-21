@@ -4,6 +4,7 @@
 from __future__ import annotations
 from typing import TYPE_CHECKING
 from enum import IntFlag
+from abc import ABC
 from .roundtool import RoundWeapon, RoundChip, RoundTool
 from .action import Action
 from ..boardleek import BoardLeek, BoardAllie, BoardEnemy, BoardMe
@@ -12,7 +13,7 @@ if TYPE_CHECKING:
     from .round import Round
     from .roundcell import RoundCell
 
-class RoundLeek:
+class RoundLeek(ABC):
     
     class MoveState(IntFlag):
         UNKNOWN = 0
