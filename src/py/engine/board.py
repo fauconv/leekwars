@@ -16,7 +16,7 @@ class _Board:
     MIN_COORD:Final[int]      = -17
     NB_CELLS:Final[int]       = 613 # 35*35/2+0.5
 
-    cellFromXY:dict[int,dict[int,BoardCell]]
+    cellFromXY:dict[tuple[int, int], BoardCell]
     firstRound:bool
     secondRound:bool
     maxAOERange:int
@@ -75,17 +75,16 @@ class _Board:
         # attention BoardCell.id != BoardCell.cell.id
         compteur:int = 0
         for x in range(self.MIN_COORD,self.MAX_COORD):
-            self.cellFromXY[x] = {}
             for y in range(self.MIN_COORD+abs(x),self.MAX_COORD-abs(x)): #faire 2 fois abs(x) coute moins cher
-                self.cells.append(BoardCell(x, y, compteur))
-                self.cellFromXY[x][y] = self.cells[compteur]
+                self.cells.append(BoardCell(x, y, compteur, _Board.NB_CELLS))
+                self.cellFromXY[x,y] = self.cells[compteur]
                 compteur+=1
 
          # calcul des voisins et des interCell
         for cellFrom in self.cells:
-            cellFrom.init2(self.cellFromXY,self.cells,_Board.NB_CELLS,self.maxAOERange)           
+            cellFrom.init2(self.cellFromXY,self.cells,self.maxAOERange)           
 
-        self.centerCell = self.cellFromXY[0][0]
+        self.centerCell = self.cellFromXY[0,0]
 
         ## calcul des deadEnd
         deadEndLoop:bool = True
@@ -96,8 +95,7 @@ class _Board:
                     continue
                 deadCount:int = 0
                 for direction in BoardCell.LINE_DIRECTION:
-                    voisin = getattr(cell,direction)
-                    if not voisin or voisin.isDeadEnd:
+                    if direction not in cell.neighbors or cell.neighbors[direction].isDeadEnd:
                         deadCount +=1
                 if deadCount >= 3:
                     cell.isDeadEnd = True

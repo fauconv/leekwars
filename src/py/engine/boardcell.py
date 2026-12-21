@@ -43,44 +43,39 @@ class BoardCell:
     cell:Cell
     interCellInfo:list[InterCellInfo|None]
 
-    top:BoardCell | None
-    bottom:BoardCell | None
-    left:BoardCell | None
-    right:BoardCell | None
-    leftTop:BoardCell | None
-    rightTop:BoardCell | None
-    leftBottom:BoardCell | None
-    rightBottom:BoardCell | None
+    neighbors:dict[str,BoardCell]
 
     ##
     # __init__
     ##
-    def __init__(self, x:int, y:int, id:int) -> None:
+    def __init__(self, x:int, y:int, id:int, nbCells:int) -> None:
         """Attention on n initialise pas les neighbors ici, ni les interCellInfo. Il faut appeler init2 droit derriere"""
         self.id = id
         self.x = x
         self.y = y
         self.cell = Field.cellFromXY(x, y)
         self.isDeadEnd = self.isWall = self.cell.obstacle  # O(10)
+        self.neighbors = {}
+        self.interCellInfo = [None] * nbCells
+
         
     
     ##
     # init2
     ##
-    def init2(self, cellFromXY:dict[int,dict[int,BoardCell]], cells:list[BoardCell], nbCells:int, maxAOERange:int) -> None:
+    def init2(self, cellFromXY:dict[tuple[int, int], BoardCell], cells:list[BoardCell], maxAOERange:int) -> None:
         # creation des voisins
         for direction, xy in BoardCell.XY_DIRECTION.items():
             vx:int = self.x + xy[0]
             vy:int = self.y + xy[1]
-            if vx in cellFromXY and vy in cellFromXY[vx]:
-                setattr(self, direction, cellFromXY[vx][vy])
-            else:
-                setattr(self, direction, None)
+            if (vx,vy) in cellFromXY:
+                self.neighbors[direction] = cellFromXY[vx,vy]
         #creation des intercells
-        self.interCellInfo = [None] * nbCells
-        for cellToId in range(self.id+1):
-            cellTo:BoardCell = cells[cellToId]
-            self.interCellInfo[cellToId] = cellTo.interCellInfo[self.id] = InterCellInfo(self, cellTo, maxAOERange)
+        if not self.isWall:
+            for cellToId in range(self.id+1):
+                cellTo:BoardCell = cells[cellToId]
+                if not cellTo.isWall:
+                    self.interCellInfo[cellToId] = cellTo.interCellInfo[self.id] = InterCellInfo(self, cellTo, maxAOERange)
 
     ##
     # __str__
@@ -97,17 +92,13 @@ class InterCellInfo:
     distance:int  # distance entre 2 cellule
     isInline:bool # les 2 cellule sont sur la meme ligne
     isDiag:bool   # les 2 cellule sont sur la meme diagonale
-    cellTo:BoardCell|None   # destination cell
-    cellFrom:BoardCell|None # source cell
 
     ##
     # __init__
     ##
     def __init__(self, cellFrom:BoardCell, cellTo:BoardCell, maxAOERange:int) -> None:
-        self.cellFrom = cellFrom
-        self.cellTo   = cellTo
         self.distance = cellFrom.cell.distance(cellTo.cell) # O(15) mieux que si calcule a la main
-        if self.distance <= maxAOERange and not cellFrom.isWall and not cellTo.isWall:
+        if self.distance <= maxAOERange:
             self.isInline = cellFrom.cell.onSameLine(cellTo.cell) # O(15) mieux que si calcule a la main
             self.isDiag = (abs(cellFrom.x-cellTo.x) == abs(cellFrom.y-cellTo.y))
         else :

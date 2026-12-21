@@ -6,7 +6,6 @@ from .boardeffect import BoardEffect
 from .strategy import Strategy
 from .round.action import Action, MoveAction, SetWeaponAction, ToolAction
 from .round.round import RealRound, SimulatedRound, Round
-from .round.roundcell import RoundCell
 from .round.roundleek import RoundAllie, RoundEnemy, RoundLeek
 from .round.roundtool import RoundChip, RoundWeapon, RoundTool
 

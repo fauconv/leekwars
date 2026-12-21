@@ -2,7 +2,7 @@
 # BoardLeek
 #############################################################################
 from abc import ABC
-from .tool import WeaponTool, ChipTool, BoardEffect
+from .tool import WeaponTool, ChipTool, Tool, BoardEffect
 
 class BoardLeek(ABC):
     """Encapsule un leek"""
@@ -23,7 +23,7 @@ class BoardLeek(ABC):
     weapons:dict[int,WeaponTool]
     chips:dict[int,ChipTool]
 
-    # ici il y a toutes les categories dynamiquement
+    categories:dict[BoardEffect.Category,list[Tool]]
 
     ##
     # __init__
@@ -37,15 +37,14 @@ class BoardLeek(ABC):
         self.weapons = {}
         self.chips = {}
         self.needsLos = True
-        for category in BoardEffect.Category:
-            setattr(self, category, [])
+        self.categories = {category: [] for category in BoardEffect.Category}
     
         weapons:list[Weapon] = leek.weapons
         for weapon in weapons:
             weaponTool:WeaponTool = WeaponTool(weapon, self)
             self.weapons[weaponTool.id] = weaponTool
             for category in weaponTool.categories:
-                getattr(self,category).append(weaponTool)
+                self.categories[category].append(weaponTool)
             if BoardEffect.Category.DAMAGE in weaponTool.categories and weaponTool.maxAOERange > self.maxAOERange:
                 self.maxWeaponRange = self.maxAOERange = weaponTool.maxAOERange
             self.needsLos = weaponTool.needsLos and self.needsLos
@@ -54,7 +53,7 @@ class BoardLeek(ABC):
             chipTool:ChipTool = ChipTool(chip, self)
             self.chips[chipTool.id] = chipTool
             for category in chipTool.categories:
-                getattr(self,category).append(chipTool)
+                self.categories[category].append(chipTool)
             if BoardEffect.Category.DAMAGE in chipTool.categories and chipTool.maxAOERange > self.maxAOERange:
                 self.maxAOERange = chipTool.maxAOERange
             self.needsLos = chipTool.needsLos and self.needsLos
