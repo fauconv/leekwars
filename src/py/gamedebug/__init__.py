@@ -16,3 +16,4 @@ Pour desactiver les logs sans repasser sur chaque ligne de code, tout en recuper
 """
 from .gamedebug import GameDebug as GD
 # from .gamenodebug import GameDebug as GD
+__all__ = ["GD"]
