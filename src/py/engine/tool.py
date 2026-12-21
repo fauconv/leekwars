@@ -9,7 +9,7 @@ if TYPE_CHECKING:
 
 class Tool(ABC):
     """une weapon ou un chip"""
-    LAUNCH_TYPE_SQUARE = 8 # va a la suite des Item.LaunchType
+    LAUNCH_TYPE_SQUARE = -1 # va a la suite des Item.LaunchType
 
     id:int
     cost:int

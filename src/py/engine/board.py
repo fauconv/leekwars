@@ -23,8 +23,9 @@ class _Board:
     centerCell:BoardCell
 
     me:BoardMe
+    myId:int
     myTurnOrder:int
-    leeks:list[BoardLeek]
+    leeks:dict[int,BoardLeek]
     enemies:list[BoardEnemy]
     allies:list[BoardAllie]
 
@@ -46,8 +47,9 @@ class _Board:
         # creation de me
         # attention me.id = 0 != me.entity.id
         self.me    = BoardMe()
+        self.myId  = self.me.id
         self.myTurnOrder = self.me.turnOrder
-        self.leeks = [self.me]
+        self.leeks = {self.myId:self.me}
         self.maxAOERange = self.me.maxAOERange
 
         # creation des Ennemies
@@ -55,8 +57,8 @@ class _Board:
         ens:list[Entity] = Fight.getAliveEnemies()
         self.enemies = []
         for en in ens:
-            leek:BoardEnemy = BoardEnemy(en,len(self.leeks),self.myTurnOrder)
-            self.leeks.append(leek)
+            leek:BoardEnemy = BoardEnemy(en,self.myTurnOrder)
+            self.leeks[leek.id] = leek
             self.enemies.append(leek)
             if leek.maxAOERange > self.maxAOERange:
                 self.maxAOERange = leek.maxAOERange
@@ -66,8 +68,8 @@ class _Board:
         ens:list[Entity] = Fight.getAliveAllies()
         self.allies = []
         for en in ens:
-            allie:BoardAllie = BoardAllie(en,len(self.leeks),self.myTurnOrder)
-            self.leeks.append(allie)
+            allie:BoardAllie = BoardAllie(en,self.myTurnOrder)
+            self.leeks[allie.id] = allie
             self.allies.append(allie)
 
         # creation des cells
