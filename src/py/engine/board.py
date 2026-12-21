@@ -6,7 +6,7 @@
 from typing import Final
 from .boardcell import BoardCell
 from .boardleek import BoardMe, BoardLeek, BoardEnemy, BoardAllie
-from .round.round import RealRound, SimulatedRound
+from .round.round import RealRound, SimulatedRound, Round
     
 class _Board:
     """Plateau du jeu"""
@@ -31,7 +31,7 @@ class _Board:
     allies:list[BoardAllie]
 
     currentRound:RealRound
-    previousRounds:list[RealRound]
+    previousRounds:list[Round]
 
     ##
     # __init__
@@ -103,7 +103,7 @@ class _Board:
         
         # RealRound
         self.currentRound = RealRound(self)
-        self.previousRound = SimulatedRound(self, self.currentRound)
+        self.previousRounds = [SimulatedRound(self, self.currentRound)]
           
 
     ##
