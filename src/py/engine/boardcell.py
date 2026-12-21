@@ -3,7 +3,18 @@
 # BoardCell
 #############################################################################
 from __future__ import annotations
-from typing import Final
+from typing import Final, TYPE_CHECKING, Any
+if TYPE_CHECKING:
+    System: Any
+    Fight: Any
+    Debug: Any
+    Cell: Any
+    Field: Any
+    Feature: Any
+    Effect: Any
+    Color: Any
+    Registers: Any
+    
 
 class BoardCell:
     """encapsule Cell pour le calcul des voisins"""
@@ -54,7 +65,7 @@ class BoardCell:
     ##
     # __init__
     ##
-    def __init__(self, x:int, y:int, id:int):
+    def __init__(self, x:int, y:int, id:int) -> None:
         """Attention on n initialise pas les neighbors ici, ni les interCellInfo. Il faut appeler init2 droit derriere"""
         self.id = id
         self.x = x
@@ -66,7 +77,7 @@ class BoardCell:
     ##
     # init2
     ##
-    def init2(self, cellFromXY:dict[int,dict[int,BoardCell]], cells:list[BoardCell], nbCells:int, maxAOERange:int):
+    def init2(self, cellFromXY:dict[int,dict[int,BoardCell]], cells:list[BoardCell], nbCells:int, maxAOERange:int) -> None:
         # creation des voisins
         for direction, xy in BoardCell.XY_DIRECTION.items():
             vx:int = self.x + xy[0]
@@ -84,7 +95,7 @@ class BoardCell:
     ##
     # __str__
     ##
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.__class__.__name__}: "+"{"+f"id:{self.id} x:{self.x} y:{self.y} isWall:{self.isWall}"+"}"
 
 #############################################################################
