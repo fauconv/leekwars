@@ -6,6 +6,7 @@
 from typing import Final
 from .boardcell import BoardCell
 from .boardleek import BoardMe, BoardLeek, BoardEnemy, BoardAllie
+from .round.round import RealRound, SimulatedRound
     
 class _Board:
     """Plateau du jeu"""
@@ -29,10 +30,8 @@ class _Board:
     enemies:list[BoardEnemy]
     allies:list[BoardAllie]
 
-    """
-    currentRound:Any #(RealRound)
-    previousRounds:list[Any] # (list[RealRound])
-    """
+    currentRound:RealRound
+    previousRounds:list[RealRound]
 
     ##
     # __init__
@@ -103,6 +102,10 @@ class _Board:
                 if deadCount >= 3:
                     cell.isDeadEnd = True
                     deadEndLoop = True
+        
+        # RealRound
+        self.currentRound = RealRound(self)
+        self.previousRound = SimulatedRound(self, self.currentRound)
           
 
     ##
