@@ -3,23 +3,9 @@
 #############################################################################
 from abc import ABC, abstractmethod
 from .boardeffect import BoardEffect
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 if TYPE_CHECKING:
-    from .boardleek import BoardLeek
-    System: Any
-    Fight: Any
-    Debug: Any
-    Cell: Any
-    Field: Any
-    Feature: Any
-    Effect: Any
-    Color: Any
-    Registers: Any
-    Item: Any
-    Weapon: Any
-    Chip: Any
-    Entity: Any
-    
+    from .boardleek import BoardLeek 
 
 class Tool(ABC):
     """une weapon ou un chip"""

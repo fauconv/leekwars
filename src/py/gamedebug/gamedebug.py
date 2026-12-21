@@ -1,12 +1,8 @@
 #############################################################################
 # GameDebug
 #############################################################################
-from typing import TYPE_CHECKING, Any, Self
+from typing import Any, Self
 from enum import Enum
-if TYPE_CHECKING:
-    System: Any
-    Fight: Any
-    Debug: Any
 
 
 class GameDebug:

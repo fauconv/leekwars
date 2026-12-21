@@ -2,27 +2,12 @@
 # BoardLeek
 #############################################################################
 from abc import ABC, abstractmethod
-from .tool import WeaponTool, ChipTool, Tool
-from .boardeffect import BoardEffect
-from typing import TYPE_CHECKING, Any
-if TYPE_CHECKING:
-    System: Any
-    Fight: Any
-    Debug: Any
-    Cell: Any
-    Field: Any
-    Feature: Any
-    Effect: Any
-    Color: Any
-    Registers: Any
-    Item: Any
-    Weapon: Any
-    Chip: Any
-    Entity: Any
+from .tool import WeaponTool, ChipTool, Tool, BoardEffect
 
 class BoardLeek(ABC):
     """Encapsule un leek"""
 
+    id:int
     name:str
     turnOrder:int
     maxAOERange:int
@@ -43,10 +28,10 @@ class BoardLeek(ABC):
     ##
     # __init__
     ##
-    def __init__(self, leek:Entity, id:int):
+    def __init__(self, leek:Entity):
         self.turnOrder = leek.turnOrder
         self.name = leek.name
-        self.id   = id # attention Entity.id != self.id
+        self.id   = leek.id
         self.entity = leek
         self.maxAOERange = 0
         self.weapons = {}
@@ -89,12 +74,12 @@ class BoardMe(BoardLeek):
     ##
     # __init__
     ##
-    def __init__(self) -> None:
+    def __init__(self):
         self.isMe     = True
         self.isAllie  = True
         self.isEnemy  = False
         self.isSummon = False
-        super().__init__(Fight.me, 0)
+        super().__init__(Fight.me)
         self.playBeforeMe = False
 
 #############################################################################
@@ -106,12 +91,12 @@ class BoardEnemy(BoardLeek):
     ##
     # __init__
     ##
-    def __init__(self, leek:Entity, id:int, myTurnOrder:int) -> None:
+    def __init__(self, leek:Entity, myTurnOrder:int):
         self.isMe     = False
         self.isAllie  = False
         self.isEnemy  = True
         self.isSummon = False
-        super().__init__(leek, id)
+        super().__init__(leek)
         self.playBeforeMe = self.turnOrder < myTurnOrder
 
 #############################################################################
@@ -123,10 +108,10 @@ class BoardAllie(BoardLeek):
     ##
     # __init__
     ##
-    def __init__(self, leek:Entity, id:int, myTurnOrder:int) -> None:
+    def __init__(self, leek:Entity, myTurnOrder:int):
         self.isMe     = False
         self.isAllie  = True
         self.isEnemy  = False
         self.isSummon = False
-        super().__init__(leek, id)
+        super().__init__(leek)
         self.playBeforeMe = self.turnOrder < myTurnOrder
