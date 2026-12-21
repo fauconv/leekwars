@@ -1,5 +1,4 @@
 from leekwars.src.py.gamedebug import GD
-from leekwars.src.py.engine.category import Category
 
 GD.addOperation()
 from typing import Final
