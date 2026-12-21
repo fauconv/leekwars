@@ -1,8 +1,13 @@
 #############################################################################
 # GameDebug
 #############################################################################
-from typing import Any
+from typing import TYPE_CHECKING, Any, Self
 from enum import Enum
+if TYPE_CHECKING:
+    System: Any
+    Fight: Any
+    Debug: Any
+
 
 class GameDebug:
     """Permet un debugage plus fin en generant des logs detailles en fin de script plutot que d'utiliser print ou Debug.
@@ -22,7 +27,7 @@ class GameDebug:
     ##
     # __new__
     ##
-    def __new__(cls, *args, **kwargs):
+    def __new__(cls: type[Self], *args: Any, **kwargs: Any) -> Self:
         """La classe ne peut pas etre instancie. Toutes les methodes sont des methodes de classe."""
         raise TypeError(f"{cls.__name__} can not be instanciated.")
 
@@ -30,7 +35,7 @@ class GameDebug:
     # __iterParcour
     ##
     @classmethod
-    def __iterParcour(cls, element:Any, depth:int, limit:list[int], start:list[int], revers:list[bool], space:str) -> None:
+    def __iterParcour(cls: type[Self], element:Any, depth:int, limit:list[int], start:list[int], revers:list[bool], space:str) -> None:
         cls.__str += " ["
         if len(element) > 0:
             cls.__str +="\n"
@@ -46,7 +51,7 @@ class GameDebug:
     # __dicoParcour
     ##
     @classmethod
-    def __dicoParcour(cls, element:Any, depth:int, limit:list[int], start:list[int], revers:list[bool], space:str) -> None:
+    def __dicoParcour(cls: type[Self], element:Any, depth:int, limit:list[int], start:list[int], revers:list[bool], space:str) -> None:
         cls.__str += " {"
         if len(element) > 0:
             cls.__str +="\n"
@@ -62,7 +67,7 @@ class GameDebug:
     # __objectParcour
     ##
     @classmethod
-    def __objectParcour(cls, element:Any, depth:int, limit:list[int], start:list[int], revers:list[bool], space:str) -> None:
+    def __objectParcour(cls: type[Self], element:Any, depth:int, limit:list[int], start:list[int], revers:list[bool], space:str) -> None:
         cls.__str += " {"
         listProp:list[str] = [attr for attr in dir(element) if not attr.startswith('__') and not callable(getattr(element,attr))]
         if len(listProp) > 0:
@@ -79,7 +84,7 @@ class GameDebug:
     # add 
     ##
     @classmethod
-    def add(cls, element:Any = None, text:str = "", condition:bool = True, depth:int = 1, limit:list[int] = [], start:list[int] = [], revers:list[bool] = [], __space:str = "") -> None:
+    def add(cls: type[Self], element:Any = None, text:str = "", condition:bool = True, depth:int = 1, limit:list[int] = [], start:list[int] = [], revers:list[bool] = [], __space:str = "") -> None:
         """Ajoute un element a detailler dans les logs.
         
             Parameters:
@@ -125,7 +130,7 @@ class GameDebug:
     # displayMethods
     ##
     @classmethod
-    def displayMethods(cls, element:Any = None, text:str = "", condition:bool = True) -> None:
+    def displayMethods(cls: type[Self], element:Any = None, text:str = "", condition:bool = True) -> None:
         """Affiche la liste des fonctions appelables de l'objet ou de la classe
         
             Parameters:
@@ -150,7 +155,7 @@ class GameDebug:
     # addOperation
     ##
     @classmethod
-    def addOperation(cls, text:str = "", short:bool = True, condition:bool = True, totalCount:bool = False) -> None:
+    def addOperation(cls: type[Self], text:str = "", short:bool = True, condition:bool = True, totalCount:bool = False) -> None:
         """Calcul et affiche le nombre d operation et la ram consomme depuis l appel precedant de addOperation. Tous les parametres sont optionnels
         
             Parameters:
@@ -193,7 +198,7 @@ class GameDebug:
     # display
     ##
     @classmethod
-    def display(cls) -> None:
+    def display(cls: type[Self]) -> None:
         """A utiliser sans parametre pour afficher l ensemble des logs a la position choisi ainsi que le nombre d operations consommees au total a ce point. display() peut etre utilise plusieurs fois. Il genere une pause a chaque appel."""
 
         cls.addOperation(f"( {Fight.me.tp} TP / {Fight.me.mp} MP left ) total operations", False, True, True);
