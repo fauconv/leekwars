@@ -8,7 +8,7 @@ if TYPE_CHECKING:
 
 class Action(ABC):
     """Action que doit realiser un leek en simulation en ou vrai """
-    __shooterLeek:"RoundLeek"
+    _shooterLeek:"RoundLeek"
 
     ##
     # execute
@@ -36,20 +36,20 @@ class SetWeaponAction(Action):
     ##
     def __init__(self, shooterLeek:RoundLeek, weapon:Weapon) -> None:
         self.__weapon = weapon
-        self.__shooterLeek = shooterLeek
+        self._shooterLeek = shooterLeek
 
     ##
     # execute
     ##
     def execute(self) -> None:
-        Fight.me.setWeapon(self.__weapon) # on ne peut pas faire self.__shooterLeek.leek.entity.setWeapon mais on peut faire self.__shooterLeek.setWeapon
+        Fight.me.setWeapon(self.__weapon) # on ne peut pas faire self._shooterLeek.leek.entity.setWeapon mais on peut faire self._shooterLeek.setWeapon
 
     ##
     # simulate
     ##
     def simulate(self) -> None:
         pass
-        # self.__shooterLeek.simulateSetWeapon(self.__weapon)
+        # self._shooterLeek.simulateSetWeapon(self.__weapon)
     
     ##
     # __str__
@@ -71,20 +71,20 @@ class MoveAction(Action):
     def __init__(self, shooterLeek:RoundLeek, cell:Cell, usedMP:int) -> None:
         self.__cell = cell
         self.__usedMP = usedMP
-        self.__shooterLeek = shooterLeek
+        self._shooterLeek = shooterLeek
 
     ##
     # execute
     ##
     def execute(self) -> None:
-        Fight.me.moveToward(self.__cell) # on ne peut pas faire self.__shooterLeek.leek.entity.moveToward mais on peut faire self.__shooterLeek.moveToward
+        Fight.me.moveToward(self.__cell) # on ne peut pas faire self._shooterLeek.leek.entity.moveToward mais on peut faire self._shooterLeek.moveToward
 
     ##
     # simulate
     ##
     def simulate(self) -> None:
         pass
-        # self.__shooterLeek.simulateMoveToward(self.__cell)
+        # self._shooterLeek.simulateMoveToward(self.__cell)
     
     ##
     # __str__
@@ -106,27 +106,27 @@ class ToolAction(Action):
     def __init__(self, shooterLeek:RoundLeek, toolId:int, targetCell:Cell, usedMP:int) -> None:
         self.__targetCell = targetCell
         self.__toolId = toolId
-        self.__shooterLeek = shooterLeek
+        self._shooterLeek = shooterLeek
 
     ##
     # execute
     ##
     def execute(self) -> None:
         pass
-        # self.__shooterLeek.roundTools[self.__toolId].useOnCell(self.__targetCell)
+        # self._shooterLeek.roundTools[self.__toolId].useOnCell(self.__targetCell)
 
     ##
     # simulate
     ##
     def simulate(self) -> None:
         pass
-        # self.__shooterLeek.roundTools[self.__toolId].simulateUseOnCell(self.__targetCell)
+        # self._shooterLeek.roundTools[self.__toolId].simulateUseOnCell(self.__targetCell)
     
     ##
     # __str__
     ##
     def __str__(self) -> str:
-        return f"{self.__class__.__name__}: use {self.__shooterLeek.roundTools[self.__toolId].tool.item.name} on {self.__targetCell.id}"
+        return f"{self.__class__.__name__}: use {self._shooterLeek.roundTools[self.__toolId].tool.item.name} on {self.__targetCell.id}"
 
 
 

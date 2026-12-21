@@ -80,7 +80,7 @@ class GameDebug:
     # add 
     ##
     @classmethod
-    def add(cls: type[Self], element:Any = None, text:str = "", condition:bool = True, depth:int = 1, limit:list[int] = [], start:list[int] = [], revers:list[bool] = [], __space:str = "") -> None:
+    def add(cls: type[Self], element:Any = None, text:str = "", condition:bool = True, depth:int = 1, limit:list[int] = [], start:list[int] = [], revers:list[bool] = [], _space:str = "") -> None:
         """Ajoute un element a detailler dans les logs.
         
             Parameters:
@@ -103,21 +103,21 @@ class GameDebug:
             case _ if hasattr(element, "__slots__") :
                 cls.__str += element.__class__.__name__
                 if depth > 0:
-                    cls.__dicoParcour(element.__slots__, depth, limit, start, revers, __space)
+                    cls.__dicoParcour(element.__slots__, depth, limit, start, revers, _space)
             case _ if hasattr(element, "__dict__") :
                 cls.__str += element.__class__.__name__
                 if depth > 0:
                     if isinstance(element, Enum):
-                        cls.__dicoParcour(element.__dict__, depth, limit, start, revers, __space) # type = Enum
+                        cls.__dicoParcour(element.__dict__, depth, limit, start, revers, _space) # type = Enum
                     else:
-                        cls.__objectParcour(element, depth, limit, start, revers, __space) # type = Object
+                        cls.__objectParcour(element, depth, limit, start, revers, _space) # type = Object
             case _ if hasattr(element, "__iter__") :
                 cls.__str += element.__class__.__name__
                 if depth > 0:
                     if hasattr(element, "items") and callable(getattr(element, "items")):
-                        cls.__dicoParcour(element, depth, limit, start, revers, __space) # type = dict
+                        cls.__dicoParcour(element, depth, limit, start, revers, _space) # type = dict
                     else:
-                        cls.__iterParcour(element, depth, limit, start, revers, __space) # type = list   
+                        cls.__iterParcour(element, depth, limit, start, revers, _space) # type = list   
             case _:
                 cls.__str += str(element)
         cls.__str += "\n"

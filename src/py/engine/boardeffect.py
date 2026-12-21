@@ -2,7 +2,7 @@
 # BoardEffect
 #############################################################################
 from __future__ import annotations
-from typing import Final, TYPE_CHECKING, cast
+from typing import TYPE_CHECKING, cast
 from enum import StrEnum
 if TYPE_CHECKING:
     from .tool import Tool
