@@ -2,7 +2,7 @@
 # Round
 #############################################################################
 from abc import ABC
-from enum import StrEnum
+from enum import Enum
 from .roundcell import RoundCell
 from .roundleek import RoundLeek, RoundAllie, RoundEnemy, RoundMe
 from typing import TYPE_CHECKING
@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 class Round(ABC):
     
-    class Who(StrEnum):
+    class Who(Enum):
         ME = "ME"
         BOTH = "BOTH"
         HIM = "HIM"
@@ -22,7 +22,7 @@ class Round(ABC):
     
     roundEnemies:list[RoundEnemy]
     roundAllies:list[RoundAllie]
-    roundLeeks:list[RoundLeek]
+    roundLeeks:dict[int,RoundLeek]
   
     maxAOERange:int
     whoHasMaxAOERange:Who
