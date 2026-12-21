@@ -56,6 +56,7 @@ class Tool(ABC):
         self.targetEnemy = False
         self.targetCaster = False
         self.categories = {}
+        self.effects = []
 
         effects:list[Feature] = item.features
         for effect in effects:
@@ -68,7 +69,7 @@ class Tool(ABC):
             self.targetSummon    = self.targetSummon    or boardEffect.targetSummon
             self.targetNonSummon = self.targetNonSummon or boardEffect.targetNonSummon
         
-        isLaser = False
+        self.isLaser = False
         match self.areaType:
             case Item.Area.POINT | Item.Area.ALLIES | Item.Area.ENEMIES | Item.Area.FIRST_INLINE:
                 self.isAOE = False
@@ -81,7 +82,7 @@ class Tool(ABC):
                 self.maxAOERange = self.maxRange
                 self.minAOERange = self.minRange
                 self.AOERange = 0
-                isLaser = True
+                self.isLaser = True
                 self.AOELaunchType = Item.LaunchType.LINE
             case Item.Area.X_3:
                 self.isAOE = True

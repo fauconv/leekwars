@@ -18,7 +18,7 @@ class BoardLeek(ABC):
     isSummon:bool
     playBeforeMe:bool
     needsLos:bool
-    leek:Entity
+    entity:Entity
 
     weapons:dict[int,WeaponTool]
     chips:dict[int,ChipTool]

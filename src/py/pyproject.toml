@@ -6,3 +6,6 @@ typeCheckingMode = "strict"
 executionEnvironments = [
     { root = "../../../" }
 ]
+
+[tool.pytest.ini_options]
+addopts = "-q --tb=line"
