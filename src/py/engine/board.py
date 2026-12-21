@@ -3,23 +3,9 @@
 # Board
 # singleton Board
 #############################################################################
-from typing import TYPE_CHECKING, Any, Final
+from typing import Final
 from .boardcell import BoardCell
 from .boardleek import BoardMe, BoardLeek, BoardEnemy, BoardAllie
-if TYPE_CHECKING:
-    System: Any
-    Fight: Any
-    Debug: Any
-    Cell: Any
-    Field: Any
-    Feature: Any
-    Effect: Any
-    Color: Any
-    Registers: Any
-    Item: Any
-    Weapon: Any
-    Chip: Any
-    Entity: Any
     
 class _Board:
     """Plateau du jeu"""

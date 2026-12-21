@@ -1,9 +1,10 @@
 
-"""
-gamenodebug creer tous les elements necessaire a l utilisation de GD mais sans effectuer les operations.
-Cette classe s'active a la racine du module
-"""
+#############################################################################
+# gamenodebug creer tous les elements necessaire a l utilisation de GD mais sans effectuer les operations.
+# Cette classe s'active a la racine du module
+#############################################################################
 from typing import Any, Self
+
 class GameDebug:
     """Permet de ne pas executer les debugage qui ont ete demandé avec la commande GD."""
     

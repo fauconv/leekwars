@@ -4,21 +4,6 @@
 
 from leekwars.src.py.gamedebug import GD
 from leekwars.src.py.engine import Strategy, Board
-from typing import TYPE_CHECKING, Any
-if TYPE_CHECKING:
-    System: Any
-    Fight: Any
-    Debug: Any
-    Cell: Any
-    Field: Any
-    Feature: Any
-    Effect: Any
-    Color: Any
-    Registers: Any
-    Item: Any
-    Weapon: Any
-    Chip: Any
-    Entity: Any
 
 # BoardEffect.checkData() # test l integrite du code par rapport au nouveaute du jeu
 

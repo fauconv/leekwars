@@ -1,11 +1,6 @@
 #############################################################################
 # Strategy
 #############################################################################
-from typing import TYPE_CHECKING, Any
-if TYPE_CHECKING:
-    System: Any
-    Fight: Any
-    Debug: Any
 
 class Strategy:
     """classe par defaut pour une strategie"""

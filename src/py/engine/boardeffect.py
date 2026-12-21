@@ -2,19 +2,10 @@
 # BoardEffect
 #############################################################################
 from __future__ import annotations
-from typing import Final, TYPE_CHECKING, cast, Any
+from typing import Final, TYPE_CHECKING, cast
 from enum import StrEnum
 if TYPE_CHECKING:
     from .tool import Tool
-    System: Any
-    Fight: Any
-    Debug: Any
-    Cell: Any
-    Field: Any
-    Feature: Any
-    Effect: Any
-    Color: Any
-    Registers: Any
 
 class BoardEffect:
     """ encapsule Feature"""

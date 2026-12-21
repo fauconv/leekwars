@@ -3,17 +3,7 @@
 # BoardCell
 #############################################################################
 from __future__ import annotations
-from typing import Final, TYPE_CHECKING, Any
-if TYPE_CHECKING:
-    System: Any
-    Fight: Any
-    Debug: Any
-    Cell: Any
-    Field: Any
-    Feature: Any
-    Effect: Any
-    Color: Any
-    Registers: Any
+from typing import Final
     
 
 class BoardCell:
