@@ -46,5 +46,5 @@ class SimulatedRound(Round):
     ##
     # __init__
     ##
-    def __init__(self, board:_Board, clone:Round):
+    def __init__(self, board:"_Board", clone:Round):
         pass

@@ -34,7 +34,7 @@ class SetWeaponAction(Action):
     ##
     # __init__
     ##
-    def __init__(self, shooterLeek:RoundLeek, weapon:Weapon) -> None:
+    def __init__(self, shooterLeek:"RoundLeek", weapon:Weapon) -> None:
         self.__weapon = weapon
         self._shooterLeek = shooterLeek
 
@@ -68,7 +68,7 @@ class MoveAction(Action):
     ##
     # __init__
     ##
-    def __init__(self, shooterLeek:RoundLeek, cell:Cell, usedMP:int) -> None:
+    def __init__(self, shooterLeek:"RoundLeek", cell:Cell, usedMP:int) -> None:
         self.__cell = cell
         self.__usedMP = usedMP
         self._shooterLeek = shooterLeek
@@ -103,7 +103,7 @@ class ToolAction(Action):
     ##
     # __init__
     ##
-    def __init__(self, shooterLeek:RoundLeek, toolId:int, targetCell:Cell, usedMP:int) -> None:
+    def __init__(self, shooterLeek:"RoundLeek", toolId:int, targetCell:Cell, usedMP:int) -> None:
         self.__targetCell = targetCell
         self.__toolId = toolId
         self._shooterLeek = shooterLeek
