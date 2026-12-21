@@ -137,7 +137,7 @@ class BoardEffect:
             Debug.log(f"BoardEffect.__init__: type ({self.effectType}) inconnu",Color.RED)
             Registers.set(f"({self.effectType}) BoardEffect.__init__", f"type ({self.effectType}) inconnu")
             self.effectType = 0
-        self.category = cast(BoardEffect.Category,self.__TYPE_TRANSLATOR[self.effectType][1])
+        self.category = self.__TYPE_TRANSLATOR[self.effectType][1]
         self.simulateUseFunction = self.__TYPE_TRANSLATOR[self.effectType][2]
         self.midEffect = round((self.minEffect+self.maxEffect)/2)
         self.targetAllie     = (targets & Effect.Target.ALLIES) > 0;

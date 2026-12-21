@@ -37,7 +37,7 @@ class RealRound(Round):
     def __init__(self, board:"_Board", previousRound:Round|None = None):
         
         # cells creation
-        leeksOnCells = [None] * 613
+        self.leeksOnCells = [None] * 613
 
 #############################################################################
 # SimulatedRound
