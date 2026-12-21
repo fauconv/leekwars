@@ -145,11 +145,12 @@ class BoardEffect:
         self.targetEnemy     = (targets & Effect.Target.ENEMIES) > 0;
         self.targetNonSummon = (targets & Effect.Target.NON_SUMMONS) > 0;
         self.targetSummon    = (targets & Effect.Target.SUMMONS) > 0;
-        modIred   = (modifiers & Effect.Modifier.IRREDUCTIBLE) > 0;
-        modMulti  = (modifiers & Effect.Modifier.MULTIPLIED_BY_TARGETS) > 0;
-        modNoRep  = (modifiers & Effect.Modifier.NOT_REPLACEABLE) > 0;
-        modOnCast = (modifiers & Effect.Modifier.ON_CASTER) > 0;
-        modStack  = (modifiers & Effect.Modifier.STACKABLE) > 0;
+        self.modIred   = (modifiers & Effect.Modifier.IRREDUCTIBLE) > 0;
+        self.modMulti  = (modifiers & Effect.Modifier.MULTIPLIED_BY_TARGETS) > 0;
+        self.modNoRep  = (modifiers & Effect.Modifier.NOT_REPLACEABLE) > 0;
+        self.modOnCast = (modifiers & Effect.Modifier.ON_CASTER) > 0;
+        self.modStack  = (modifiers & Effect.Modifier.STACKABLE) > 0;
+        self.feature = effectArray
 
     ##
     # __str__
