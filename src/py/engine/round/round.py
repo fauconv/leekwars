@@ -7,6 +7,7 @@ from .roundleek import RoundLeek, RoundAllie, RoundEnemy, RoundMe
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from ..board import _Board
+    from ..boardcell import InterCellInfo
 
 class Round(ABC):
     
@@ -37,7 +38,19 @@ class RealRound(Round):
     def __init__(self, board:"_Board", previousRound:Round|None = None):
         
         # cells creation
-        self.leeksOnCells = [None] * 613
+        self.leeksOnCells = [None] * board.NB_CELLS
+        self.id = Fight.turn
+
+        if previousRound is not None:
+            # add me et enemies
+            self.roundMe = RoundMe(self, board.me, previousRound.roundMe)
+            self.roundLeeks[self.roundMe.id] = self.roundMe
+            self.maxAOERange = self.roundMe.maxAOERange
+            myInter:list[InterCellInfo|None] = board.cells[self.roundMe.currentCellId].interCellInfo
+            pass
+        else:
+            pass
+
 
 #############################################################################
 # SimulatedRound
