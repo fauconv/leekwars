@@ -11,7 +11,6 @@ from ..boardleek import BoardLeek, BoardAllie, BoardEnemy, BoardMe
 from ..boardcell import InterCellInfo
 if TYPE_CHECKING:
     from .round import Round
-    from .roundcell import RoundCell
 
 class RoundLeek(ABC):
     
@@ -33,7 +32,7 @@ class RoundLeek(ABC):
 
     roundObj:"Round"
     leek:"BoardLeek"
-    currentCell:"RoundCell"
+    currentCell:Cell
     roundWeapon:RoundWeapon
     roundWeapons:list[RoundWeapon]
     roundChips:list[RoundChip]

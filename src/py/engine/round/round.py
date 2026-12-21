@@ -3,7 +3,6 @@
 #############################################################################
 from abc import ABC
 from enum import Enum
-from .roundcell import RoundCell
 from .roundleek import RoundLeek, RoundAllie, RoundEnemy, RoundMe
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
@@ -18,7 +17,7 @@ class Round(ABC):
     
     roundMe:RoundMe
     id:int
-    roundCells:list[RoundCell]
+    leeksOnCells: list[RoundLeek | None]
     
     roundEnemies:list[RoundEnemy]
     roundAllies:list[RoundAllie]
@@ -38,7 +37,7 @@ class RealRound(Round):
     def __init__(self, board:"_Board", previousRound:Round|None = None):
         
         # cells creation
-        self.roundCells = [RoundCell(self, cell) for cell in board.cells]
+        leeksOnCells = [None] * 613
 
 #############################################################################
 # SimulatedRound

@@ -1,12 +1,39 @@
 from leekwars.src.py.gamedebug import GD
 
-class Toto:
-  titi:int
-  tutu:int
-  
-  def __init__(self):
-    self.titi = 2
-    self.tata = 2
-  
+l:list[str] = []
+l2:str = ""
+
+GD.addOperation()
+l2 += "mon test"
+l2 += "\n"
+l2 += "mon test"
+l2 += "\n"
+l2 += "mon test"
+l2 += "\n"
+l2 += "mon test"
+l2 += "\n"
+l2 += "mon test"
+l2 += "\n"
+l2 += "mon test"
+l2 += "\n"
+l2 += "mon test"
+l2 += "\n"
+GD.addOperation("str")
+l.append("mon test")
+l.append("\n")
+l.append("mon test")
+l.append("\n")
+l.append("mon test")
+l.append("\n")
+l.append("mon test")
+l.append("\n")
+l.append("mon test")
+l.append("\n")
+l.append("mon test")
+l.append("\n")
+l.append("mon test")
+l.append("\n")
+"".join(l)
+GD.addOperation("list")
 
 GD.display()
