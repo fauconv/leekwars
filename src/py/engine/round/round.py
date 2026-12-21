@@ -17,7 +17,7 @@ class Round(ABC):
         HIM = "HIM"
     
     roundMe:RoundMe
-    
+    id:int
     roundCells:list[RoundCell]
     
     roundEnemies:list[RoundEnemy]
@@ -36,7 +36,9 @@ class RealRound(Round):
     # __init__
     ##
     def __init__(self, board:"_Board", previousRound:Round|None = None):
-        pass
+        
+        # cells creation
+        self.roundCells = [RoundCell(self, cell) for cell in board.cells]
 
 #############################################################################
 # SimulatedRound
