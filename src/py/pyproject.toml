@@ -9,3 +9,68 @@ executionEnvironments = [
 
 [tool.pytest.ini_options]
 addopts = "-q --tb=line"
+
+[tool.ruff]
+src = ["../../../"]
+line-length = 88
+target-version = "py312" 
+output-format = "concise"
+output-prefer-rule-codes = true
+builtins = [
+    "Debug",
+    "Fight",
+    "Field",
+    "System",
+    "Color",
+    "Registers",
+    "Entity",
+    "Leek",
+    "Turret",
+    "Bulb",
+    "Chest",
+    "Mob",
+    "Me",
+    "Cell",
+    "Item",
+    "Weapon",
+    "Chip",
+    "Effect",
+    "Feature",
+]
+
+[tool.ruff.lint]
+# Active absolument toutes les règles disponibles dans Ruff
+select = ["ALL"]
+
+# Nécessaire si CPY001 est utilisé en tant que règle preview
+preview = true
+
+# Ignore uniquement les règles incompatibles avec `ruff format` ou mutuellement exclusives
+ignore = [
+    "D203",   # Conflit avec D211 (ligne vide avant docstring de classe)
+    "D213",   # Conflit avec D212 (docstring multi-ligne sur la 2e ligne)
+    "COM812", # Conflit avec le formateur Ruff (virgule finale)
+    "ISC001", # Conflit avec le formateur Ruff (concaténation implicite)
+    "ERA001", # j en veux pas
+    "N802", # Autorise le camelCase pour les noms de fonctions/méthodes (ex: isValide, checkData)
+    "N803", # Autorise le camelCase pour les arguments (ex: shooterLeek, roundObj)
+    "N806", # Autorise le camelCase pour les variables locales dans une fonction (ex: weaponTool)
+    "N815", # Autorise le camelCase pour les attributs de classe (ex: maxAOERange, roundMe)
+    "N816", # Autorise le camelCase pour les variables globales (ex: gStrategy)
+]
+
+# Règles strictes pour les tests (autorise `assert` et les valeurs magiques dans tests/)
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["S101", "PLR2004", "ANN", "D"]
+
+[tool.ruff.lint.pydocstyle]
+# Choisit une convention unique de docstrings ("google", "numpy" ou "pep257")
+convention = "google"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.ruff.lint.flake8-copyright]
+# Vérifie que le fichier commence par l'en-tête SPDX GPL-2.0 et votre copyright
+notice-rgx = "(?i)# SPDX-License-Identifier: GPL-2\\.0-only\\r?\\n# Copyright \\(c\\) 20\\d{2} .+"
