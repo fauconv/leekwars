@@ -7,26 +7,28 @@ from leekwars.src.py.engine import Strategy, Board
 
 # BoardEffect.checkData() # test l integrite du code par rapport au nouveaute du jeu
 
-gStrategy:Strategy = Strategy()
+strategy:Strategy = Strategy()
 
 ##
 # strategies
 ##
 from leekwars.src.py.strategies.basicstrategy.basicstrategy import BasicStrategy
+
 if BasicStrategy.isValide():
-    gStrategy = BasicStrategy()
+    strategy = BasicStrategy()
 
 ##
 # display deadEnd
 ##
-Debug.mark([cell.cell.id for cell in Board.cells if cell.isDeadEnd],Color.BROWN,1)
+Debug.mark([cell.id for cell in Board.cells if cell.isDeadEnd],Color.BROWN,1)
 
 ##
 # turn
 ##
 def turn() -> None:
+    """Pour chaque tour"""
     if not Board.firstRound:
         Board.update()
-    gStrategy.apply()
+    strategy.apply()
     Board.clean()
     GD.display()

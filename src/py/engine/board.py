@@ -72,16 +72,16 @@ class _Board:
             self.allies.append(allie)
 
         # creation des cells
-        # attention BoardCell.id != BoardCell.cell.id
-        compteur:int = 0
         interCellNone:InterCellInfo = InterCellInfo(_Board.MAX_DISTANCE)
-        for x in range(self.MIN_COORD,self.MAX_COORD):
-            for y in range(self.MIN_COORD+abs(x),self.MAX_COORD-abs(x)): #faire 2 fois abs(x) coute moins cher
-                self.cells.append(BoardCell(x, y, compteur, _Board.NB_CELLS, interCellNone))
-                self.cellFromXY[x,y] = self.cells[compteur]
-                compteur+=1
+        for cellId in range(_Board.NB_CELLS):
+            mod18:int = (cellId % _Board.MAX_DISTANCE) % _Board.MAX_COORD
+            x:int = mod18 - (_Board.NB_CELLS + 1 - cellId) // _Board.MAX_DISTANCE
+            y:int = cellId // _Board.MAX_DISTANCE - mod18
+            boardCell:BoardCell = BoardCell(x, y, cellId, _Board.NB_CELLS, interCellNone)
+            self.cells.append(boardCell)
+            self.cellFromXY[x, y] = boardCell
 
-         # calcul des voisins et des interCell
+        # calcul des voisins et des interCell
         for cellFrom in self.cells:
             cellFrom.init2(self.cellFromXY,self.cells,self.maxAOERange)           
 

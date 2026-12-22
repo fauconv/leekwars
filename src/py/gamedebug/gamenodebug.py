@@ -1,4 +1,6 @@
 
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (c) 2026 FauconV
 #############################################################################
 # gamenodebug creer tous les elements necessaire a l utilisation de GD mais sans effectuer les operations.
 # Cette classe s'active a la racine du module
@@ -19,7 +21,8 @@ class GameDebug:
     # add 
     ##
     @classmethod
-    def add(cls: type[Self], element:Any = None, text:str = "", condition:bool = True, depth:int = 1, limit:list[int] = [], start:list[int] = [], revers:list[bool] = [], space:str = "") -> None:
+    def add(cls: type[Self], element:Any = None, text:str = "", condition:bool = True, depth:int = 1, 
+            limit:list[int] = [], start:list[int] = [], revers:list[bool] = [], space:str = "") -> None:
         """Ne fait rien."""
 
     ##
@@ -44,4 +47,3 @@ class GameDebug:
     def display(cls: type[Self]) -> None:
         """Ce contente de faire une pause."""
         Debug.pause()
-    

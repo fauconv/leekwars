@@ -34,8 +34,7 @@ class BoardCell:
         "rightBottom"
     ]
 
-    id:int # attention self.id != Cell.id
-    realId:int # realId = Cell.id
+    id:int
     x:int
     y:int
     isDeadEnd:bool
@@ -55,7 +54,6 @@ class BoardCell:
         self.x = x
         self.y = y
         self.cell = Field.cellFromXY(x, y)
-        self.realId = self.cell.id
         self.isDeadEnd = self.isWall = self.cell.obstacle  # O(10)
         self.neighbors = {}
         self.interCellInfo = [interCellNone] * nbCells
