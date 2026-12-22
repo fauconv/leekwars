@@ -3,7 +3,7 @@
 # BoardCell
 #############################################################################
 from __future__ import annotations
-from typing import Final
+from typing import Final, overload
     
 
 class BoardCell:
@@ -35,28 +35,30 @@ class BoardCell:
     ]
 
     id:int # attention self.id != Cell.id
+    realId:int # realId = Cell.id
     x:int
     y:int
     isDeadEnd:bool
     isWall:bool
 
     cell:Cell
-    interCellInfo:list[InterCellInfo|None]
+    interCellInfo:list[InterCellInfo]
 
     neighbors:dict[str,BoardCell]
 
     ##
     # __init__
     ##
-    def __init__(self, x:int, y:int, id:int, nbCells:int) -> None:
+    def __init__(self, x:int, y:int, id:int, nbCells:int, interCellNone:InterCellInfo) -> None:
         """Attention on n initialise pas les neighbors ici, ni les interCellInfo. Il faut appeler init2 droit derriere"""
         self.id = id
         self.x = x
         self.y = y
         self.cell = Field.cellFromXY(x, y)
+        self.realId = self.cell.id
         self.isDeadEnd = self.isWall = self.cell.obstacle  # O(10)
         self.neighbors = {}
-        self.interCellInfo = [None] * nbCells
+        self.interCellInfo = [interCellNone] * nbCells
 
         
     
@@ -75,7 +77,7 @@ class BoardCell:
             for cellToId in range(self.id+1):
                 cellTo:BoardCell = cells[cellToId]
                 if not cellTo.isWall:
-                    self.interCellInfo[cellToId] = cellTo.interCellInfo[self.id] = InterCellInfo(self, cellTo, maxAOERange)
+                    self.interCellInfo[cellToId] = cellTo.interCellInfo[self.id] = InterCellInfo(maxAOERange, self, cellTo)
 
     ##
     # __str__
@@ -96,14 +98,24 @@ class InterCellInfo:
     ##
     # __init__
     ##
-    def __init__(self, cellFrom:BoardCell, cellTo:BoardCell, maxAOERange:int) -> None:
-        self.distance = cellFrom.cell.distance(cellTo.cell) # O(15) mieux que si calcule a la main
-        if self.distance <= maxAOERange:
-            self.isInline = cellFrom.cell.onSameLine(cellTo.cell) # O(15) mieux que si calcule a la main
-            self.isDiag = (abs(cellFrom.x-cellTo.x) == abs(cellFrom.y-cellTo.y))
-        else :
-            self.isInline = False
+    @overload
+    def __init__(self, maxAOERange: int) -> None: ...
+    @overload
+    def __init__(self, maxAOERange: int, cellFrom: BoardCell, cellTo: BoardCell) -> None: ...
+
+    def __init__(self, maxAOERange:int, cellFrom:BoardCell|None = None, cellTo:BoardCell|None = None) -> None:
+        if cellFrom is None or cellTo is None:
+            self.distance = maxAOERange # = MAX_DISTANCE
             self.isDiag = False
+            self.isInline = False
+        else:
+            self.distance = cellFrom.cell.distance(cellTo.cell) # O(15) mieux que si calcule a la main
+            if self.distance <= maxAOERange:
+                self.isInline = cellFrom.cell.onSameLine(cellTo.cell) # O(15) mieux que si calcule a la main
+                self.isDiag = (abs(cellFrom.x-cellTo.x) == abs(cellFrom.y-cellTo.y))
+            else :
+                self.isInline = False
+                self.isDiag = False
 
     ##
     # __str__
