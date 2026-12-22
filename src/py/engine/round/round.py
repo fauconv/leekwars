@@ -78,10 +78,9 @@ class RealRound(Round):
         if en.maxAOERange == self.maxAOERange:
             if self.whoHasMaxAOERange == Round.Who.ME:
                 self.whoHasMaxAOERange = Round.Who.BOTH
-            else:
-                if en.maxAOERange > self.maxAOERange:
-                    self.maxAOERange = en.maxAOERange
-                    self.whoHasMaxAOERange = Round.Who.HIM 
+            elif en.maxAOERange > self.maxAOERange:
+                self.maxAOERange = en.maxAOERange
+                self.whoHasMaxAOERange = Round.Who.HIM 
 
 
 #############################################################################
@@ -93,4 +92,29 @@ class SimulatedRound(Round):
     # __init__
     ##
     def __init__(self, board:"_Board", clone:Round):
-        pass
+
+        # cells creation
+        self.leeksOnCells = [None] * board.NB_CELLS
+        self.roundEnemies = []
+        self.roundAllies = []
+        self.roundLeeks = {}
+
+        self.id = clone.id
+        self.maxAOERange = clone.maxAOERange
+        self.whoHasMaxAOERange = clone.whoHasMaxAOERange
+
+        # add me
+        self.roundMe = RoundMe(self, clone.roundMe)
+        self.roundLeeks[self.roundMe.id] = self.roundMe
+
+        # add enemies
+        for enemy in clone.roundEnemies:
+            en = RoundEnemy(self, enemy)
+            self.roundEnemies.append(en)
+            self.roundLeeks[en.id] = en
+        
+        # add allies
+        for enemy in clone.roundAllies:
+            en = RoundAllie(self, enemy)
+            self.roundAllies.append(en)
+            self.roundLeeks[en.id] = en

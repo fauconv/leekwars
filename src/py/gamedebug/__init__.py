@@ -1,9 +1,10 @@
-"""
-Fichier de configuration du gamedebug
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (c) 2026 FauconV
+"""Fichier de configuration du gamedebug.
 
 C'est ici qu'il faut choisir si on active ou pas le debugage en important "gamedebug" ou "gamenodebug".
 
-gamedebug doit etre importer dans vos fichiers en utilisant la syntax: 
+gamedebug doit etre importer dans vos fichiers en utilisant la syntax:
     from gamedebug import GD
 Ce qui donne acces a l utilisation de la commande GD.
 

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (c) 2026 FauconV
 #############################################################################
 # GameDebug
 #############################################################################
@@ -114,7 +116,7 @@ class GameDebug:
             case _ if hasattr(element, "__iter__") :
                 cls.__str += element.__class__.__name__
                 if depth > 0:
-                    if hasattr(element, "items") and callable(getattr(element, "items")):
+                    if hasattr(element, "items") and callable(element.items):
                         cls.__dicoParcour(element, depth, limit, start, revers, _space) # type = dict
                     else:
                         cls.__iterParcour(element, depth, limit, start, revers, _space) # type = list   

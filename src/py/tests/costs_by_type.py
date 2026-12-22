@@ -1,4 +1,5 @@
 from types import SimpleNamespace as SN
+from enum import Enum
 from leekwars.src.py.gamedebug import *
 
 ## creation
@@ -131,5 +132,36 @@ b = c[:] # O(5) WTF !!!!!
 GD.addOperation("via slicing de list")
 b = d # O(3)
 GD.addOperation("via tupple")
+
+#divers
+class Toto:
+    class Tutu(Enum):
+        A = 1
+        B = 2
+    def __init__(self):
+        pass
+    def sansParam(self):
+        self.cell = Field.cellFromXY(0,0)
+        self.id = self.cell.id
+    def avecParam(self, id):
+        self.cell = Field.cellFromXY(0,0)
+        self.id = id
+class Tutu2(Enum):
+    A = 1
+    B = 2
+a = Toto()
+GD.addOperation("reinit")
+a.sansParam() #O(21)
+GD.addOperation("sans param")
+a.avecParam(306) #O(20)
+GD.addOperation("avec param")
+b = isinstance(a, Toto) # O(6)
+GD.addOperation("isinstance")
+b = a.__class__.__name__ == "Toto"
+GD.addOperation("classe name") # O(7)
+b = Toto.Tutu.A # O(5)
+GD.addOperation("constante sous classe") # O(7)
+b = Tutu2.A # O(4)
+GD.addOperation("constante direct") # O(7)
 
 GD.display()
