@@ -30,9 +30,10 @@ class RoundLeek(ABC):
         ATTACKED = 8
         DAMAGED = 16
 
+    id:int
     roundObj:"Round"
     leek:"BoardLeek"
-    currentCell:Cell
+    currentCellId:int #cellid dans le sens de boardCell
     roundWeapon:RoundWeapon
     roundWeapons:list[RoundWeapon]
     roundChips:list[RoundChip]

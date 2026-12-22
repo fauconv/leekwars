@@ -4,9 +4,9 @@
 # singleton Board
 #############################################################################
 from typing import Final
-from .boardcell import BoardCell
+from .boardcell import BoardCell, InterCellInfo
 from .boardleek import BoardMe, BoardLeek, BoardEnemy, BoardAllie
-from .round.round import RealRound, SimulatedRound
+from .round.round import RealRound, SimulatedRound, Round
     
 class _Board:
     """Plateau du jeu"""
@@ -31,7 +31,7 @@ class _Board:
     allies:list[BoardAllie]
 
     currentRound:RealRound
-    previousRounds:list[RealRound]
+    previousRounds:list[Round]
 
     ##
     # __init__
@@ -74,9 +74,10 @@ class _Board:
         # creation des cells
         # attention BoardCell.id != BoardCell.cell.id
         compteur:int = 0
+        interCellNone:InterCellInfo = InterCellInfo(_Board.MAX_DISTANCE)
         for x in range(self.MIN_COORD,self.MAX_COORD):
             for y in range(self.MIN_COORD+abs(x),self.MAX_COORD-abs(x)): #faire 2 fois abs(x) coute moins cher
-                self.cells.append(BoardCell(x, y, compteur, _Board.NB_CELLS))
+                self.cells.append(BoardCell(x, y, compteur, _Board.NB_CELLS, interCellNone))
                 self.cellFromXY[x,y] = self.cells[compteur]
                 compteur+=1
 
@@ -103,7 +104,7 @@ class _Board:
         
         # RealRound
         self.currentRound = RealRound(self)
-        self.previousRound = SimulatedRound(self, self.currentRound)
+        self.previousRounds = [SimulatedRound(self, self.currentRound)]
           
 
     ##

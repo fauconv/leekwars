@@ -1,7 +1,6 @@
-###################################################################################
-# script pour pytest detection des propriété non initialisé et des propriété non
-# déclaré mais initialisé
-###################################################################################
+################################################################################### Script pour pytest. Detection des propriétés non initialisées et 
+# des propriétés non déclarées mais initialisées
+##################################################################################
 import ast
 from dataclasses import dataclass, field
 from pathlib import Path

@@ -2,18 +2,19 @@
 # Round
 #############################################################################
 from abc import ABC
-from enum import Enum
+from enum import IntEnum
 from .roundleek import RoundLeek, RoundAllie, RoundEnemy, RoundMe
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 if TYPE_CHECKING:
     from ..board import _Board
+    from ..boardcell import InterCellInfo
 
 class Round(ABC):
     
-    class Who(Enum):
-        ME = "ME"
-        BOTH = "BOTH"
-        HIM = "HIM"
+    class Who(IntEnum):
+        ME = -1
+        BOTH = 0
+        HIM = 1
     
     roundMe:RoundMe
     id:int
@@ -34,10 +35,54 @@ class RealRound(Round):
     ##
     # __init__
     ##
-    def __init__(self, board:"_Board", previousRound:Round|None = None):
+    def __init__(self, board:"_Board", previousRound:Round|None = None) -> None:
         
         # cells creation
-        self.leeksOnCells = [None] * 613
+        self.leeksOnCells = [None] * board.NB_CELLS
+        self.id = Fight.turn
+        self.whoHasMaxAOERange = Round.Who.ME
+        self.roundEnemies = []
+        self.roundAllies = []
+        self.roundLeeks = {}
+
+        # add me et enemies
+        if previousRound is not None:
+            self.roundMe = RoundMe(self, board.me, previousRound.roundMe)
+            self.roundLeeks[self.roundMe.id] = self.roundMe
+            self.maxAOERange = self.roundMe.maxAOERange
+            myInter:list[InterCellInfo] = board.cells[self.roundMe.currentCellId].interCellInfo
+            for enemy in board.enemies:
+                if not enemy.entity.alive: continue
+                self.appendEnemy(RoundEnemy(self,enemy,myInter,cast(RoundEnemy,previousRound.roundLeeks[enemy.id])))
+        else:
+            self.roundMe = RoundMe(self, board.me)
+            self.roundLeeks[self.roundMe.id] = self.roundMe
+            self.maxAOERange = self.roundMe.maxAOERange
+            for enemy in board.enemies:
+                if not enemy.entity.alive: continue
+                self.appendEnemy(RoundEnemy(self,enemy))
+        
+        # add allies
+        for allie in board.allies:
+            if not allie.entity.alive: continue
+            en:RoundAllie = RoundAllie(self,allie)
+            self.roundAllies.append(en)
+            self.roundLeeks[en.id] = en
+
+    ##
+    # appendEnemy
+    ##
+    def appendEnemy(self, en:RoundEnemy) -> None:
+        self.roundEnemies.append(en)
+        self.roundLeeks[en.id] = en
+        if en.maxAOERange == self.maxAOERange:
+            if self.whoHasMaxAOERange == Round.Who.ME:
+                self.whoHasMaxAOERange = Round.Who.BOTH
+            else:
+                if en.maxAOERange > self.maxAOERange:
+                    self.maxAOERange = en.maxAOERange
+                    self.whoHasMaxAOERange = Round.Who.HIM 
+
 
 #############################################################################
 # SimulatedRound
