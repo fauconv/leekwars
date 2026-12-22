@@ -2,134 +2,134 @@ from types import SimpleNamespace as SN
 from leekwars.src.py.gamedebug import *
 
 ## creation
-GD.addOperation(text="\nCreation", short=True)
-array = [] # ordonne
-GD.addOperation(text="list", short=True)
-map = {} # dans l ordre d insertion mais pas triable
-GD.addOperation(text="dict", short=True)
-obj = SN() # surement dans l ordre d insertion -> a tester
-GD.addOperation(text="object anonyme", short=True)
-tup = () # ordonne / non modifiable / immuable
-GD.addOperation(text="tuple", short=True)
+GD.addOperation("\nCreation")
+GD.addOperation("Null")
+array = [] # ordonne O(3)
+GD.addOperation("list")
+map = {} # dans l ordre d insertion mais pas triable O(3)
+GD.addOperation("dict")
+obj = SN() # surement dans l ordre d insertion -> a tester O(4)
+GD.addOperation("object anonyme")
+tup = () # ordonne / non modifiable / immuable O(3)
+GD.addOperation("tuple")
 
 ## creation de 5 elements
-GD.addOperation(text="\nCreation x5", short=True)
+GD.addOperation("\nCreation x5")
 array = [1,2,3,4,5] # O(3)
-GD.addOperation(text="list", short=True)
+GD.addOperation("list")
 map = {"un":1,"deux":2,"trois":3,"quatre":4,"cinq":5} # O(n)
-GD.addOperation(text="dict", short=True)
+GD.addOperation("dict")
 obj = SN(un=1,deux=2,trois=3,quatre=4,cinq=5) # O(n)
-GD.addOperation(text="object anonyme", short=True)
+GD.addOperation("object anonyme")
 tup = (1,2,3,4,5) # O(3)
-GD.addOperation(text="tuple", short=True)
+GD.addOperation("tuple")
 
 ## ajout d un element
 tup2 = (6,)
-GD.addOperation(text="\nAjout", short=True)
+GD.addOperation("\nAjout")
 array.append(6) # O(4)
-GD.addOperation(text="append at end in list", short=True)
+GD.addOperation("append at end in list")
 array.insert(0,0) # O(5)
-GD.addOperation(text="insert at start in list", short=True)
+GD.addOperation("insert at start in list")
 array.insert(4,7) # O(5)
-GD.addOperation(text="insert at middle in list", short=True)
+GD.addOperation("insert at middle in list")
 map["six"] = 6 # O(5)
-GD.addOperation(text="dict", short=True)
+GD.addOperation("dict")
 obj.six = 6 # O(4)
-GD.addOperation(text="Object anonyme", short=True)
+GD.addOperation("Object anonyme")
 tup += tup2 # O(3)
-GD.addOperation(text="tuple", short=True)
+GD.addOperation("tuple")
 
 ## ajout de 6 elements
 tup2 = (7,8,9,10,11,12)
 array2 = [7,8,9,10,11,12]
 array3 = array4 = array
-GD.addOperation(text="\nAjout de 6 elements", short=True)
+GD.addOperation("\nAjout de 6 elements")
 array += array2 # O(3)
-GD.addOperation(text="append at end in list (add)", short=True)
+GD.addOperation("append at end in list (add)")
 array.extend(array2) # O(4)
-GD.addOperation(text="append at end in list (extend)", short=True)
+GD.addOperation("append at end in list (extend)")
 array3 = array3[:3] + array2 + array3[3:] # O(n) (13)
-GD.addOperation(text="insert at middle in list (concat)", short=True)
+GD.addOperation("insert at middle in list (concat)")
 for el in reversed(array2): # O(n) (40)
     array4.insert(3, el)
-GD.addOperation(text="insert at middle in list (for)", short=True)
+GD.addOperation("insert at middle in list (for)")
 tup += tup2 # O(3)
-GD.addOperation(text="tuple", short=True)
+GD.addOperation("tuple")
 
 ## modification d un element
-GD.addOperation(text="\nModification d'un element", short=True)
+GD.addOperation("\nModification d'un element")
 array[4] = 77 # O(5)
-GD.addOperation(text="list", short=True)
+GD.addOperation("list")
 map["quatre"] = 77 # O(5)
-GD.addOperation(text="dict", short=True)
+GD.addOperation("dict")
 obj.un = 7 # O(4)
-GD.addOperation(text="Object", short=True)
+GD.addOperation("Object")
 
 ## acces a un element
-GD.addOperation(text="\nAcces index 2", short=True)
+GD.addOperation("\nAcces index 2")
 a = array[2] # O(5)
-GD.addOperation(text="list", short=True)
+GD.addOperation("list")
 a = map["trois"] # O(5)
-GD.addOperation(text="dict", short=True)
+GD.addOperation("dict")
 a = obj.trois # O(4)
-GD.addOperation(text="Object", short=True)
+GD.addOperation("Object")
 a = tup[2] # O(5)
-GD.addOperation(text="tuple", short=True)
+GD.addOperation("tuple")
 
 ## acces a un element
-GD.addOperation(text="\nAcces index 0", short=True)
+GD.addOperation("\nAcces index 0")
 a = array[0] # O(5)
-GD.addOperation(text="list", short=True)
+GD.addOperation("list")
 a = map["un"] # O(5)
-GD.addOperation(text="dict", short=True)
-a = obj.un # O(6) WTF !!!!!!!
-GD.addOperation(text="Object", short=True)
+GD.addOperation("dict")
+a = obj.un # O(4)
+GD.addOperation("Object")
 a = tup[0] # O(5)
-GD.addOperation(text="tuple", short=True)
+GD.addOperation("tuple")
 
 ## supression d un element a la fin
 
 ## supression d un element au milieu
 
 ## count
-GD.addOperation(text="\nCount", short=True)
+GD.addOperation("\nCount")
 a = len(array) # O(5)
-GD.addOperation(text="list", short=True)
+GD.addOperation("list")
 a = len(map) # O(5)
-GD.addOperation(text="dict", short=True)
+GD.addOperation("dict")
 a = len(obj.__dict__) # O(6)
-GD.addOperation(text="Object", short=True)
+GD.addOperation("Object")
 a = len(tup) # O(5)
-GD.addOperation(text="tuple", short=True)
+GD.addOperation("tuple")
 
 ## iteration sur un dictionnaire
 a = {"un":1,"deux":2,"trois":3,"quatre":4,"quatr":4,"quat":4,"qua":4,"qu":4,"q":4,"uatre":4,"atre":4,"tre":4,"re":4,"e":4,"qutre":4,"qure":4,"que":4,"qre":4,"qe":4,"quare":4,"quae":4,"qtre":4,"qre":4,"kjj":6}
 cnt = 0
-GD.addOperation(text="\nComment iterer sur un dict", short=True)
-for key, value in a.items():
+GD.addOperation("\nComment iterer sur un dict")
+for key, value in a.items(): #O(n)
     z = key+str(value)
-GD.addOperation(text="items", short=True)
-for key in a:
+GD.addOperation("items")
+for key in a:              #O(n)-1
     z = key+str(a[key])
-GD.addOperation(text="key", short=True)
+GD.addOperation("key")
 
 ## test de copie
 a = {"un":1,"deux":2,"trois":3,"quatre":4,"quatr":4,"quat":4,"qua":4,"qu":4,"q":4,"uatre":4,"atre":4,"tre":4,"re":4,"e":4,"qutre":4,"qure":4,"que":4,"qre":4,"qe":4,"quare":4,"quae":4,"qtre":4,"qre":4,"kjj":6}
 c = [1,2,3,4,5,6,7,8,9,1,1,2,3,4,56,7,8,9,1,2,3,4,5,6,7,8,9,10]
 d = (1,2,3,4,5,6,7,8,9,10,11,12,13)
-GD.addOperation(text="\nvitesse de copie", short=True)
+GD.addOperation("\nvitesse de copie")
 b = a.copy() # O(4) WTF !!!!!
-GD.addOperation(text="via copie de dict", short=True)
+GD.addOperation("via copie de dict")
 b = dict(a) # O(n)
-GD.addOperation(text="via constructuer de dict", short=True)
+GD.addOperation("via constructuer de dict")
 b = c.copy() # O(4) WTF !!!!!
-GD.addOperation(text="via copie de list", short=True)
+GD.addOperation("via copie de list")
 b = list(c) # O(5) WTF !!!!!
-GD.addOperation(text="via constructuer de list", short=True)
+GD.addOperation("via constructuer de list")
 b = c[:] # O(5) WTF !!!!!
-GD.addOperation(text="via slicing de list", short=True)
+GD.addOperation("via slicing de list")
 b = d # O(3)
-print(b)
-GD.addOperation(text="via tupple", short=True)
+GD.addOperation("via tupple")
 
 GD.display()
