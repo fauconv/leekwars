@@ -1,5 +1,4 @@
 from leekwars.src.py.gamedebug import GD
-from typing import cast
 import copy
 
 class Toto:
