@@ -32,10 +32,14 @@ class GameDebug:
     # __new__
     ##
     def __new__(cls:type[Self], *_args:object, **_kwargs:object) -> Self:
-        """La classe ne peut pas etre instancie. Toutes les methodes sont des methodes de classe.
+        """Bloque l'instantiation.
         
-            Raises:
-                TypeError: A chaque tentative d'instanciation de la classe."""
+        La classe ne peut pas etre instancie. Toutes les methodes sont des
+        methodes de classe.
+
+        Raises:
+            TypeError: A chaque tentative d'instanciation de la classe.
+        """
         msg:str = f"{cls.__name__} can not be instanciated." #pour ruff
         raise TypeError(msg)
 
