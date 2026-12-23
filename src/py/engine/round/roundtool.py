@@ -3,7 +3,7 @@
 #############################################################################
 from __future__ import annotations
 from abc import ABC
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING
 from ..tool import Tool, ChipTool, WeaponTool
 if TYPE_CHECKING:
     from .round import Round
@@ -47,7 +47,7 @@ class RoundChip(RoundTool):
     def __init__(self, owner:"RoundLeek", tool:ChipTool|RoundTool):
         super().__init__(owner, tool);
         if isinstance(tool, ChipTool):
-            self.cooldown = cast(Chip, tool.item).currentCooldown
+            self.cooldown = tool.item.currentCooldown
             if self.owner.leek.isMe and self.cooldown > 0:
                 self.cooldown -= 1 # on veut le cooldown du PROCHAIN tour des autres joueurs pas son cooldown courant
 
