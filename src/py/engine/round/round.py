@@ -54,7 +54,7 @@ class RealRound(Round):
             myInter:list[InterCellInfo] = board.cells[self.roundMe.currentCellId].interCellInfo
             for enemy in board.enemies:
                 if not enemy.entity.alive: continue
-                self.appendEnemy(RoundEnemy(self, enemy, myInter, centerInter, cast(RoundEnemy,previousRound.roundLeeks[enemy.id])))  # pyright: ignore[reportArgumentType]
+                self.appendEnemy(RoundEnemy(self, enemy, myInter, centerInter, cast(RoundEnemy,previousRound.roundLeeks[enemy.id])))
         else:
             self.roundMe = RoundMe(self, board.me)
             self.roundLeeks[self.roundMe.id] = self.roundMe
