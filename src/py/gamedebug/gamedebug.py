@@ -57,7 +57,7 @@ class GameDebug:
             depth -= 1
             space2:str = space + " "
             for key, value in element.items():
-                if not str(key).startswith('__'):
+                if not str(key).startswith('_'):
                     cls.__str += f"{space2}{key}: "
                     cls.add(value, "", True, depth, limit, start, revers, space2)
             cls.__str += space
@@ -87,6 +87,8 @@ class GameDebug:
         match element:
             case str():
                 cls.__str += element
+            case Enum():
+                cls.__str += str(element)
             case _ if hasattr(element, "__dict__") :
                 cls.__str += element.__class__.__name__
                 if depth > 0:
