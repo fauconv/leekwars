@@ -5,7 +5,7 @@
 # gamenodebug creer tous les elements necessaire a l utilisation de GD mais sans effectuer les operations.
 # Cette classe s'active a la racine du module
 #############################################################################
-from typing import Any, Self
+from typing import Self
 
 class GameDebug:
     """Permet de ne pas executer les debugage qui ont ete demandé avec la commande GD."""
@@ -13,30 +13,29 @@ class GameDebug:
     ##
     # __new__
     ##
-    def __new__(cls: type[Self], *args: Any, **kwargs: Any) -> Self:
-        """La classe ne peut pas etre instancie."""
+    def __new__(cls:type[Self], *_args:object, **_kwargs:object) -> Self:
+        """La classe ne peut pas etre instancie. Toutes les methodes sont des methodes de classe."""
         raise TypeError(f"{cls.__name__} can not be instanciated.")
 
     ##
     # add 
     ##
     @classmethod
-    def add(cls: type[Self], element:Any = None, text:str = "", condition:bool = True, depth:int = 1, 
-            limit:list[int] = [], start:list[int] = [], revers:list[bool] = [], space:str = "") -> None:
+    def add(cls: type[Self], element:object = None, text:str = "", condition:bool = True, depth:int = 1, limit:list[int] = [], start:list[int] = [], revers:list[bool] = [], _space:str = "") -> None:
         """Ne fait rien."""
 
     ##
     # displayMethods
     ##
     @classmethod
-    def displayMethods(cls: type[Self], element:Any = None, text:str = "", condition:bool = True) -> None:
+    def displayMethods(cls: type[Self], element:object = None, text:str = "", condition:bool = True) -> None:
         """Ne fait rien."""
         
     ##
     # addOperation
     ##
     @classmethod
-    def addOperation(cls: type[Self], text:str = "", short:bool = True, condition:bool = True, previousOpt:int|None = None, previousRam:int|None = None) -> None:
+    def addOperation(cls: type[Self], text:str = "", short:bool = True, condition:bool = True, totalCount:bool = False) -> None:
         """Ne fait rien."""
 
     ##

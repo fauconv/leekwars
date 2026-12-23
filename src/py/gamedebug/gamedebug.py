@@ -175,6 +175,7 @@ class GameDebug:
 
     ##
     # display
+    # appeler en fin de script pour afficher le debugage
     ##
     @classmethod
     def display(cls: type[Self]) -> None:
