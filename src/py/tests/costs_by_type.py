@@ -1,6 +1,6 @@
 from types import SimpleNamespace as SN
 from enum import Enum
-from leekwars.src.py.gamedebug import *
+from leekwars.src.py.gamedebug import GD
 
 ## creation
 GD.addOperation("\nCreation")
