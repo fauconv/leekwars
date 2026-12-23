@@ -82,9 +82,9 @@ class GameDebug:
         *,  # <-- Tout ce qui suit est obligatoire en argument nommé
         condition:bool = True, 
         depth:int = 1, 
-        limit:list[int] = [], 
-        start:list[int] = [], 
-        revers:list[bool] = [], 
+        limit:list[int] = [],   # noqa: B006
+        start:list[int] = [],   # noqa: B006
+        revers:list[bool] = [], # noqa: B006
         _space:str = ""
     ) -> None:
         """Ajoute un element a detailler dans les logs.
@@ -128,7 +128,12 @@ class GameDebug:
     # displayMethods
     ##
     @classmethod
-    def displayMethods(cls: type[Self], element:object = None, text:str = "", condition:bool = True) -> None:
+    def displayMethods(cls: type[Self],
+        element:object = None,
+        text:str = "",
+        *,
+        condition:bool = True
+    ) -> None:
         """Affiche la liste des fonctions appelables de l'objet ou de la classe
         
             Parameters:
