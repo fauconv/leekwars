@@ -49,6 +49,7 @@ class RealRound(Round):
         if previousRound is not None and prevPreviousRound is not None:
             centerInter:list[InterCellInfo] = board.centerCell.interCellInfo
             self.roundMe = RoundMe(self, board.me, centerInter, previousRound.roundMe, prevPreviousRound.roundMe)
+            self.leeksOnCells[self.roundMe.currentCellId] = self.roundMe
             self.roundLeeks[self.roundMe.id] = self.roundMe
             self.maxAOERange = self.roundMe.maxAOERange
             myInter:list[InterCellInfo] = board.cells[self.roundMe.currentCellId].interCellInfo
@@ -76,12 +77,13 @@ class RealRound(Round):
     def appendEnemy(self, en:RoundEnemy) -> None:
         self.roundEnemies.append(en)
         self.roundLeeks[en.id] = en
+        self.leeksOnCells[en.currentCellId] = en
         if en.maxAOERange == self.maxAOERange:
             if self.whoHasMaxAOERange == Round.Who.ME:
                 self.whoHasMaxAOERange = Round.Who.BOTH
-            elif en.maxAOERange > self.maxAOERange:
-                self.maxAOERange = en.maxAOERange
-                self.whoHasMaxAOERange = Round.Who.HIM 
+        elif en.maxAOERange > self.maxAOERange:
+            self.maxAOERange = en.maxAOERange
+            self.whoHasMaxAOERange = Round.Who.HIM 
 
 
 #############################################################################

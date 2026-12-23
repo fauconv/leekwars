@@ -34,6 +34,7 @@ class BoardLeek(ABC):
         self.id   = leek.id
         self.entity = leek
         self.maxAOERange = 0
+        self.maxWeaponRange = 0
         self.weapons = {}
         self.chips = {}
         self.needsLos = True

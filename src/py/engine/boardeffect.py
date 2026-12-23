@@ -14,7 +14,7 @@ class BoardEffect:
         DAMAGE     = "CategoryDAMAGE"
         PROTECTION = "CategoryPROTECTION"
         HEAL       = "CategoryHEAL"
-        MP_DEBUFF  = "CategoryMP_DEBUFF"
+        MP_BUFF    = "CategoryMP_BUFF"
         BUFF       = "CategoryBUFF"
         DEBUFF     = "CategoryDEBUFF"
         BULB       = "CategoryBULB"
@@ -29,7 +29,7 @@ class BoardEffect:
         ("Effect.RAW_BUFF_AGILITY",Category.BUFF,"EffectRawBuffAgility"),
         ("Effect.RELATIVE_SHIELD",Category.PROTECTION,"EffectRelativeShield"),
         ("Effect.ABSOLUTE_SHIELD",Category.PROTECTION,"EffectAbsoluteShield"),
-        ("Effect.BUFF_MP",Category.MP_DEBUFF,"EffectBuffMP"),
+        ("Effect.BUFF_MP",Category.MP_BUFF,"EffectBuffMP"),
         ("Effect.BUFF_TP",Category.BUFF,"EffectBuffTP"),
         ("Effect.DEBUFF",Category.OTHER,"EffectDefault"), # TODO: Effect.DEBUFF
         ("Effect.TELEPORT",Category.MOVE,"EffectDefault"),
@@ -53,7 +53,7 @@ class BoardEffect:
         ("Effect.LIFE_DAMAGE",Category.DAMAGE,"EffectLifeDamage"),
         ("Effect.STEAL_ABSOLUTE_SHIELD",Category.OTHER,"EffectDefault"), # TODO: Effect.STEAL_ABSOLUTE_SHIELD
         ("Effect.NOVA_DAMAGE",Category.BUFF,"EffectNovaDamage"),
-        ("Effect.RAW_BUFF_MP",Category.MP_DEBUFF,"EffectRawBuffMP"),
+        ("Effect.RAW_BUFF_MP",Category.MP_BUFF,"EffectRawBuffMP"),
         ("Effect.RAW_BUFF_TP",Category.BUFF,"EffectRawBuffTP"),
         ("Effect.POISON_TO_SCIENCE",Category.OTHER,"EffectDefault"),
         ("Effect.DAMAGE_TO_ABSOLUTE_SHIELD",Category.OTHER,"EffectDefault"),
