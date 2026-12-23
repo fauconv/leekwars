@@ -2,7 +2,8 @@
 # Copyright (c) 2026 FauconV
 """Fichier de configuration du gamedebug.
 
-C'est ici qu'il faut choisir si on active ou pas le debugage en important "gamedebug" ou "gamenodebug".
+C'est ici qu'il faut choisir si on active ou pas le debugage en important 
+"gamedebug" ou "gamenodebug".
 
 gamedebug doit etre importer dans vos fichiers en utilisant la syntax:
     from gamedebug import GD
@@ -13,8 +14,10 @@ Exemple :
     GD.add(MaVariable)
     GD.display()
 
-Pour desactiver les logs sans repasser sur chaque ligne de code, tout en recuperant un maximum d operation il suffit de de changer la ligne en commentaire dans ce fichier.
+Pour desactiver les logs sans repasser sur chaque ligne de code, 
+tout en recuperant un maximum d operation il suffit de de changer la ligne 
+en commentaire dans ce fichier.
 """
-from .gamedebug import GameDebug as GD
-# from .gamenodebug import GameDebug as GD
+from .gamedebug import GameDebug as GD # mode actif
+# from .gamenodebug import GameDebug as GD # mode inactif
 __all__ = ["GD"]
