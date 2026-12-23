@@ -135,6 +135,8 @@ GD.addOperation("via tupple")
 
 #divers
 class Toto:
+    id:int
+    cell:Cell
     class Tutu(Enum):
         A = 1
         B = 2
@@ -143,7 +145,7 @@ class Toto:
     def sansParam(self):
         self.cell = Field.cellFromXY(0,0)
         self.id = self.cell.id
-    def avecParam(self, id):
+    def avecParam(self, id:int):
         self.cell = Field.cellFromXY(0,0)
         self.id = id
 class Tutu2(Enum):
