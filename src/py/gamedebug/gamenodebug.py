@@ -7,10 +7,10 @@ from typing import Self
 
 
 #############################################################################
-# gamenodebug
+# GameNoDebug
 #############################################################################
-class GameDebug:
-    """GameDebug, version NO debug.
+class GameNoDebug:
+    """GameNoDebug, version NO debug.
 
     Permet de ne pas executer les debugages qui ont ete demandés avec la
     commande GD.

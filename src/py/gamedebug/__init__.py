@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-only
 # Copyright (c) 2026 FauconV
+
 """Fichier de configuration du gamedebug.
 
 C'est ici qu'il faut choisir si on active ou pas le debugage en important
@@ -21,6 +22,6 @@ en commentaire dans ce fichier.
 
 from .gamedebug import GameDebug as GD  # mode actif  # ruff: ignore[N817]
 
-# from .gamenodebug import GameDebug as GD  # mode inactif
+# from .gamenodebug import GameNoDebug as GD  # mode inactif
 
 __all__ = ["GD"]

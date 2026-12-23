@@ -2,6 +2,10 @@ from types import SimpleNamespace as SN
 from enum import Enum
 from leekwars.src.py.gamedebug import GD
 
+
+################################################################################### 
+# test de gamedebug
+##################################################################################
 def test_gamedbug() -> None:
     a:int = 1
     GD.add(a,"int")
