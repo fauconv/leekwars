@@ -157,7 +157,7 @@ a.sansParam() #O(21)
 GD.addOperation("sans param")
 a.avecParam(306) #O(20)
 GD.addOperation("avec param")
-b = isinstance(a, Toto) # O(6)
+b = isinstance(a, Toto) # O(6)  # pyright: ignore[reportUnnecessaryIsInstance]
 GD.addOperation("isinstance")
 b = a.__class__.__name__ == "Toto"
 GD.addOperation("classe name") # O(7)
