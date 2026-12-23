@@ -6,6 +6,7 @@ class Entity:
   id:int
   weapons:list[Weapon]
   chips:list[Chip]
+  alive:bool
 
 class Leek(Entity):
   pass
