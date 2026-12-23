@@ -1,13 +1,15 @@
 # SPDX-License-Identifier: GPL-2.0-only
 # Copyright (c) 2026 FauconV
-#############################################################################
-# GameDebug
-#############################################################################
+
+"""Mode 'actif' de gamedebug."""
+
 from collections.abc import Collection, Mapping
 from typing import Self
 from enum import Enum
 
-
+#############################################################################
+# GameDebug
+#############################################################################
 class GameDebug:
     """Permet un debugage plus fin en generant des logs detailles en fin de script plutot que d'utiliser print ou Debug.
 
@@ -15,7 +17,9 @@ class GameDebug:
 
     Exemple : 
         from gamedebug import GD
+        ...
         GD.add(MaVariable)
+        ...
         GD.display()
     """
     
