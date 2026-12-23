@@ -199,4 +199,5 @@ def test_toutes_les_classes_sont_strictement_typees_et_initialisees() -> None:
                     f"{info.fichier}:{info.ligne} -> Classe '{info.nom}' : attributs d'instance typés mais non initialisés dans __init__ : {sorted(non_initialises)}"
                 )
 
-    assert not toutes_les_erreurs, "\n" + "\n".join(toutes_les_erreurs)
+    msg:str = "\n" + "\n".join(toutes_les_erreurs)
+    assert not toutes_les_erreurs, msg

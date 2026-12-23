@@ -32,8 +32,12 @@ class GameDebug:
     # __new__
     ##
     def __new__(cls:type[Self], *_args:object, **_kwargs:object) -> Self:
-        """La classe ne peut pas etre instancie. Toutes les methodes sont des methodes de classe."""
-        raise TypeError(f"{cls.__name__} can not be instanciated.")
+        """La classe ne peut pas etre instancie. Toutes les methodes sont des methodes de classe.
+        
+            Raises:
+                TypeError: A chaque tentative d'instanciation de la classe."""
+        msg:str = f"{cls.__name__} can not be instanciated." #pour ruff
+        raise TypeError(msg)
 
     ##
     # __iterParcour
@@ -47,7 +51,7 @@ class GameDebug:
             space2:str = space + " " 
             for key, value in enumerate(element): 
                 cls.__str += f"{space2}{key}: "
-                cls.add(value, "", True, depth, limit, start, revers, space2)
+                cls.add(value, "", condition=True, depth=depth, limit=limit, start=start, revers=revers, _space=space2)
             cls.__str += space
         cls.__str +="]"
 
@@ -64,7 +68,7 @@ class GameDebug:
             for key, value in element.items():
                 if not str(key).startswith('_'):
                     cls.__str += f"{space2}{key}: "
-                    cls.add(value, "", True, depth, limit, start, revers, space2)
+                    cls.add(value, "", condition=True, depth=depth, limit=limit, start=start, revers=revers, _space=space2)
             cls.__str += space
         cls.__str +="}"
 
@@ -72,7 +76,17 @@ class GameDebug:
     # add 
     ##
     @classmethod
-    def add(cls: type[Self], element:object = None, text:str = "", condition:bool = True, depth:int = 1, limit:list[int] = [], start:list[int] = [], revers:list[bool] = [], _space:str = "") -> None:
+    def add(cls: type[Self], 
+        element:object = None, 
+        text:str = "", 
+        *,  # <-- Tout ce qui suit est obligatoire en argument nommé
+        condition:bool = True, 
+        depth:int = 1, 
+        limit:list[int] = [], 
+        start:list[int] = [], 
+        revers:list[bool] = [], 
+        _space:str = ""
+    ) -> None:
         """Ajoute un element a detailler dans les logs.
         
             Parameters:
@@ -139,7 +153,13 @@ class GameDebug:
     # addOperation
     ##
     @classmethod
-    def addOperation(cls: type[Self], text:str = "", short:bool = True, condition:bool = True, totalCount:bool = False) -> None:
+    def addOperation(cls: type[Self], 
+        text:str = "", 
+        *,
+        short:bool = True, 
+        condition:bool = True, 
+        totalCount:bool = False
+    ) -> None:
         """Calcul et affiche le nombre d operation et la ram consomme depuis l appel precedant de addOperation. Tous les parametres sont optionnels
         
             Parameters:
@@ -186,7 +206,7 @@ class GameDebug:
     def display(cls: type[Self]) -> None:
         """A utiliser sans parametre pour afficher l ensemble des logs a la position choisi ainsi que le nombre d operations consommees au total a ce point. display() peut etre utilise plusieurs fois. Il genere une pause a chaque appel."""
 
-        cls.addOperation(f"( {Fight.me.tp} TP / {Fight.me.mp} MP left ) total operations", False, True, True);
+        cls.addOperation(f"( {Fight.me.tp} TP / {Fight.me.mp} MP left ) total operations", short=False, totalCount=True);
         print(cls.__str)
         cls.__str = ""
         Debug.pause()
