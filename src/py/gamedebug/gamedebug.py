@@ -50,7 +50,7 @@ class GameDebug:
     # __dicoParcour
     ##
     @classmethod
-    def __dicoParcour(cls: type[Self], element:dict[object, object], depth:int, limit:list[int], start:list[int], revers:list[bool], space:str) -> None:
+    def __dicoParcour(cls: type[Self], element:Mapping[object, object], depth:int, limit:list[int], start:list[int], revers:list[bool], space:str) -> None:
         cls.__str += " {"
         if len(element) > 0:
             cls.__str +="\n"
