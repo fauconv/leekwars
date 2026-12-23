@@ -11,6 +11,7 @@ if TYPE_CHECKING:
 
 class RoundTool(ABC):
     
+    id:int
     tool:Tool
     roundObj:"Round"
     owner:"RoundLeek"
