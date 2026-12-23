@@ -1,0 +1,29 @@
+@startuml packages_LeekWars
+set namespaceSeparator none
+package "engine" as engine {
+}
+package "engine.board" as engine.board {
+}
+package "engine.boardcell" as engine.boardcell {
+}
+package "engine.boardeffect" as engine.boardeffect {
+}
+package "engine.boardleek" as engine.boardleek {
+}
+package "engine.strategy" as engine.strategy {
+}
+package "engine.tool" as engine.tool {
+}
+engine --> engine.board
+engine --> engine.boardcell
+engine --> engine.boardeffect
+engine --> engine.boardleek
+engine --> engine.strategy
+engine --> engine.tool
+engine.board --> engine.boardcell
+engine.board --> engine.boardleek
+engine.boardleek --> engine.tool
+engine.tool --> engine.boardeffect
+engine.boardeffect ..> engine.tool
+engine.tool ..> engine.boardleek
+@enduml
