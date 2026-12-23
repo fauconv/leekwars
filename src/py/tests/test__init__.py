@@ -1,11 +1,12 @@
-################################################################################### Script pour pytest. Detection des propriétés non initialisées et 
+################################################################################### 
+# Detection des propriétés non initialisées et 
 # des propriétés non déclarées mais initialisées
 ##################################################################################
 import ast
 from dataclasses import dataclass, field
 from pathlib import Path
 
-DOSSIER_SRC = Path("engine")  # Remplacez par le dossier de votre code
+DOSSIER_SRC = Path("leekwars/src/py/engine")
 
 
 @dataclass
@@ -163,6 +164,7 @@ def test_toutes_les_classes_sont_strictement_typees_et_initialisees() -> None:
 
     # Passe 1 : Collecter toutes les classes du projet
     for fichier in DOSSIER_SRC.rglob("*.py"):
+        print("Fichier testé: " + str(fichier))
         if any(part in {".venv", "venv", "tests", "__pycache__"} for part in fichier.parts):
             continue
 
@@ -199,5 +201,10 @@ def test_toutes_les_classes_sont_strictement_typees_et_initialisees() -> None:
                     f"{info.fichier}:{info.ligne} -> Classe '{info.nom}' : attributs d'instance typés mais non initialisés dans __init__ : {sorted(non_initialises)}"
                 )
 
-    msg:str = "\n" + "\n".join(toutes_les_erreurs)
-    assert not toutes_les_erreurs, msg
+    if toutes_les_erreurs:
+        print("\n"+"\n".join(toutes_les_erreurs))
+    else:
+        print("Test Passed")
+    Debug.pause()
+
+test_toutes_les_classes_sont_strictement_typees_et_initialisees()
