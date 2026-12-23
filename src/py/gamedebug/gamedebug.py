@@ -4,7 +4,7 @@
 # GameDebug
 #############################################################################
 from collections.abc import Collection, Mapping
-from typing import Self, cast
+from typing import Self
 from enum import Enum
 
 
@@ -94,14 +94,13 @@ class GameDebug:
                 if depth > 0:
                     cls.__dicoParcour(getattr(element, "__dict__"), depth, limit, start, revers, _space)
             case Mapping():
-                cls.__str += element.__class__.__name__
+                cls.__str += element.__class__.__name__ # erreur de cast en mode pyright strict
                 if depth > 0:
-                    mapping_el = cast(Mapping[object, object], element)
-                    cls.__dicoParcour(mapping_el, depth, limit, start, revers, _space) # type = dict
+                    cls.__dicoParcour(element, depth, limit, start, revers, _space)  # erreur de cast en mode pyright strict
             case Collection():
-                cls.__str += element.__class__.__name__
+                cls.__str += element.__class__.__name__  # erreur de cast en mode pyright strict
                 if depth > 0:
-                    cls.__iterParcour(element, depth, limit, start, revers, _space) # type = list   
+                    cls.__iterParcour(element, depth, limit, start, revers, _space)  # erreur de cast en mode pyright strict   
             case _:
                 cls.__str += str(element)
         cls.__str += "\n"
