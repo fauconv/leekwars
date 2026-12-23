@@ -1,0 +1,155 @@
+@startuml classes_LeekWars
+set namespaceSeparator none
+class "BoardAllie" as engine.boardleek.BoardAllie {
+  isAllie : bool
+  isEnemy : bool
+  isMe : bool
+  isSummon : bool
+  playBeforeMe
+}
+class "BoardCell" as engine.boardcell.BoardCell {
+  DIAG_DIRECTION : Final[list[str]]
+  LINE_DIRECTION : Final[list[str]]
+  XY_DIRECTION : Final[dict[str, tuple[int, int]]]
+  cell : Cell
+  id : int
+  interCellInfo : list[InterCellInfo]
+  isDeadEnd : bool
+  isWall : bool
+  neighbors : dict[str, BoardCell]
+  x : int
+  y : int
+  init2(cellFromXY: dict[tuple[int, int], BoardCell], cells: list[BoardCell], maxAOERange: int) -> None
+}
+class "BoardEffect" as engine.boardeffect.BoardEffect {
+  category
+  effectType : int
+  feature : Feature
+  maxEffect : int
+  midEffect : int
+  minEffect : int
+  modIred : bool
+  modMulti : bool
+  modNoRep : bool
+  modOnCast : bool
+  modStack : bool
+  owner : str
+  simulateUseFunction : str
+  targetAllie : bool
+  targetCaster : bool
+  targetEnemy : bool
+  targetNonSummon : bool
+  targetSummon : bool
+  turns : int
+  checkData() -> None
+}
+class "BoardEnemy" as engine.boardleek.BoardEnemy {
+  isAllie : bool
+  isEnemy : bool
+  isMe : bool
+  isSummon : bool
+  playBeforeMe
+}
+class "BoardLeek" as engine.boardleek.BoardLeek {
+  categories : dict[BoardEffect.Category, list[Tool]]
+  chips : dict[int, ChipTool]
+  entity : Entity
+  id : int
+  isAllie : bool
+  isEnemy : bool
+  isMe : bool
+  isSummon : bool
+  maxAOERange : int
+  maxWeaponRange : int
+  name : str
+  needsLos : bool
+  playBeforeMe : bool
+  turnOrder : int
+  weapons : dict[int, WeaponTool]
+}
+class "BoardMe" as engine.boardleek.BoardMe {
+  isAllie : bool
+  isEnemy : bool
+  isMe : bool
+  isSummon : bool
+  playBeforeMe : bool
+}
+class "Category" as engine.boardeffect.BoardEffect.Category {
+  name
+}
+class "ChipTool" as engine.tool.ChipTool {
+  cooldown
+  isChip : bool
+  item : Chip
+}
+class "InterCellInfo" as engine.boardcell.InterCellInfo {
+  distance : int
+  isDiag : bool
+  isInline : bool
+}
+class "Strategy" as engine.strategy.Strategy {
+  apply() -> None
+  isValide() -> bool
+}
+class "Tool" as engine.tool.Tool {
+  AOELaunchType : int
+  AOERange : int
+  LAUNCH_TYPE_SQUARE : int
+  areaType : int
+  categories : dict[BoardEffect.Category, BoardEffect.Category]
+  cooldown : int
+  cost : int
+  effects : list[BoardEffect]
+  id : int
+  isAOE : bool
+  isChip : bool
+  isLaser : bool
+  item : Item
+  launchType : int
+  maxAOERange : int
+  maxRange : int
+  maxUses : int
+  minAOERange : int
+  minRange : int
+  needsLos : bool
+  owner : str
+  targetAllie : bool
+  targetCaster : bool
+  targetEnemy : bool
+  targetNonSummon : bool
+  targetSummon : bool
+}
+class "WeaponTool" as engine.tool.WeaponTool {
+  cooldown : int
+  isChip : bool
+  item : Weapon
+}
+class "_Board" as engine.board._Board {
+  MAX_COORD : Final[int]
+  MAX_DISTANCE : Final[int]
+  MIN_COORD : Final[int]
+  NB_CELLS : Final[int]
+  allies : list[BoardAllie]
+  cellFromXY : dict[tuple[int, int], BoardCell]
+  cells : list[BoardCell]
+  centerCell
+  currentRound : RealRound
+  enemies : list[BoardEnemy]
+  firstRound : bool
+  leeks : dict[int, BoardLeek]
+  maxAOERange : int
+  me
+  myId : int
+  myTurnOrder : int
+  previousRounds : list[Round]
+  secondRound : bool
+  clean() -> None
+  {abstract}update() -> None
+}
+engine.boardleek.BoardAllie --|> engine.boardleek.BoardLeek
+engine.boardleek.BoardEnemy --|> engine.boardleek.BoardLeek
+engine.boardleek.BoardMe --|> engine.boardleek.BoardLeek
+engine.tool.ChipTool --|> engine.tool.Tool
+engine.tool.WeaponTool --|> engine.tool.Tool
+engine.boardleek.BoardMe --* engine.board._Board : me
+@enduml

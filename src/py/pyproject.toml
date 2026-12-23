@@ -81,3 +81,6 @@ notice-rgx = "(?i)# SPDX-License-Identifier: GPL-2\\.0-only\\r?\\n# Copyright \\
 
 [tool.ruff.lint.mccabe]
 max-complexity = 15
+
+[tool.ruff.analyze]
+type-checking-imports = false
