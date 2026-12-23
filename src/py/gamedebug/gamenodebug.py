@@ -10,20 +10,36 @@ from typing import Self
 # gamenodebug
 #############################################################################
 class GameDebug:
-    """Permet de ne pas executer les debugages qui ont ete demandés avec la commande GD."""
-    
+    """Permet de ne pas executer les debugages qui ont ete demandés avec la 
+    commande GD."""
+
     ##
     # __new__
     ##
     def __new__(cls:type[Self], *_args:object, **_kwargs:object) -> Self:
-        """La classe ne peut pas etre instancie. Toutes les methodes sont des methodes de classe."""
-        raise TypeError(f"{cls.__name__} can not be instanciated.")
+        """La classe ne peut pas etre instancie. Toutes les methodes sont des 
+        methodes de classe.
+        
+            Raises:
+                TypeError: A chaque tentative d'instanciation de la classe."""
+        msg:str = f"{cls.__name__} can not be instanciated." #pour ruff
+        raise TypeError(msg)
 
     ##
     # add 
     ##
     @classmethod
-    def add(cls: type[Self], element:object = None, text:str = "", condition:bool = True, depth:int = 1, limit:list[int] = [], start:list[int] = [], revers:list[bool] = [], _space:str = "") -> None:
+    def add(cls: type[Self], 
+        element:object = None, 
+        text:str = "", 
+        *,  # <-- Tout ce qui suit est obligatoire en argument nommé
+        condition:bool = True, 
+        depth:int = 1, 
+        limit:list[int] = [], 
+        start:list[int] = [], 
+        revers:list[bool] = [], 
+        _space:str = ""
+    ) -> None:
         """Ne fait rien."""
 
     ##
@@ -37,7 +53,13 @@ class GameDebug:
     # addOperation
     ##
     @classmethod
-    def addOperation(cls: type[Self], text:str = "", short:bool = True, condition:bool = True, totalCount:bool = False) -> None:
+    def addOperation(cls: type[Self], 
+        text:str = "", 
+        *,
+        short:bool = True, 
+        condition:bool = True, 
+        totalCount:bool = False
+    ) -> None:
         """Ne fait rien."""
 
     ##
