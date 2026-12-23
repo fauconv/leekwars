@@ -4,7 +4,7 @@
 from abc import ABC
 from enum import IntEnum
 from .roundleek import RoundLeek, RoundAllie, RoundEnemy, RoundMe
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from ..board import _Board
     from ..boardcell import InterCellInfo
@@ -54,7 +54,7 @@ class RealRound(Round):
             myInter:list[InterCellInfo] = board.cells[self.roundMe.currentCellId].interCellInfo
             for enemy in board.enemies:
                 if not enemy.entity.alive: continue
-                self.appendEnemy(RoundEnemy(self, enemy, myInter, centerInter, cast(RoundEnemy, previousRound.roundLeeks[enemy.id])))  # TODO: comment eviter le cast qui coute des operations
+                self.appendEnemy(RoundEnemy(self, enemy, myInter, centerInter, previousRound.roundLeeks[enemy.id]))
         else:
             self.roundMe = RoundMe(self, board.me)
             self.roundLeeks[self.roundMe.id] = self.roundMe
