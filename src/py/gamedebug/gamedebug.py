@@ -206,7 +206,7 @@ class GameDebug:
         if text:
             previousOpt = 0
             if not totalCount:
-                previousOpt = cls.__opt + 35  # operation consomme par addOperation
+                previousOpt = cls.__opt + 33  # operation consomme par addOperation
             cls.__str += text + " : "
             opt2 = System.operations - previousOpt
             cls.__str += str(opt2)

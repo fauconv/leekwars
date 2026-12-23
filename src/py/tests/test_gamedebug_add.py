@@ -4,9 +4,9 @@ from leekwars.src.py.gamedebug import GD
 
 
 ################################################################################### 
-# test de gamedebug
+# test de GD.add()
 ##################################################################################
-def test_gamedbug() -> None:
+def test_gamedbug_add() -> None:
     a:int = 1
     GD.add(a,"int")
     b:str = "ma chaine"
@@ -47,7 +47,7 @@ def test_gamedbug() -> None:
 
     GD.display()
 
-test_gamedbug()
+test_gamedbug_add()
     
     
 
