@@ -21,6 +21,6 @@ en commentaire dans ce fichier.
 
 from .gamedebug import GameDebug as GD  # mode actif  # ruff: ignore[N817]
 
-# from .gamenodebug import GameDebug as GD  # mode inactif  # ruff: ignore[N817]
+# from .gamenodebug import GameDebug as GD  # mode inactif
 
 __all__ = ["GD"]

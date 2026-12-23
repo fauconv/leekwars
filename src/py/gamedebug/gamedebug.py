@@ -4,8 +4,8 @@
 """Mode 'actif' de gamedebug."""
 
 from collections.abc import Collection, Mapping
-from typing import Self
 from enum import Enum
+from typing import Self
 
 
 #############################################################################
@@ -19,14 +19,14 @@ class GameDebug:
     Grace au methodes add et addOperation ajoutez les logs que vous desirez.
     Puis en fin de script (ou ailleurs) faites un appel a la methode display().
 
-    Exemple : 
+    Exemple :
         from gamedebug import GD
         ...
         GD.add(MaVariable)
         ...
         GD.display()
     """
-    
+
     __str:str = ""
     __opt:int = 0
     __ram:int = 0
@@ -43,7 +43,7 @@ class GameDebug:
         Raises:
             TypeError: A chaque tentative d'instanciation de la classe.
         """
-        msg:str = f"{cls.__name__} can not be instanciated." #pour ruff
+        msg:str = f"{cls.__name__} can not be instanciated."  # pour ruff
         raise TypeError(msg)
 
     ##
@@ -55,14 +55,15 @@ class GameDebug:
     space:str) -> None:
         cls.__str += " ["
         if len(element) > 0:
-            cls.__str +="\n"
+            cls.__str += "\n"
             depth -= 1
-            space2:str = space + " " 
-            for key, value in enumerate(element): 
+            space2:str = space + " "
+            for key, value in enumerate(element):
                 cls.__str += f"{space2}{key}: "
-                cls.add(value, "", condition=True, depth=depth, limit=limit, start=start, revers=revers, _space=space2)
+                cls.add(value, "", condition=True, depth=depth,
+                limit=limit, start=start, revers=revers, _space=space2)
             cls.__str += space
-        cls.__str +="]"
+        cls.__str += "]"
 
     ##
     # __dicoParcour
@@ -73,27 +74,27 @@ class GameDebug:
     space:str) -> None:
         cls.__str += " {"
         if len(element) > 0:
-            cls.__str +="\n"
+            cls.__str += "\n"
             depth -= 1
             space2:str = space + " "
             for key, value in element.items():
-                if not str(key).startswith('_'):
+                if not str(key).startswith("_"):
                     cls.__str += f"{space2}{key}: "
                     cls.add(value, "", condition=True, depth=depth,
                     limit=limit, start=start, revers=revers, _space=space2)
             cls.__str += space
-        cls.__str +="}"
+        cls.__str += "}"
 
     ##
-    # add 
+    # add
     ##
     @classmethod
-    def add(cls: type[Self], 
-        element:object = None, 
-        text:str = "", 
+    def add(cls: type[Self],
+        element:object = None,
+        text:str = "",
         *,  # <-- Tout ce qui suit est obligatoire en argument nommé
-        condition:bool = True, 
-        depth:int = 1, 
+        condition:bool = True,
+        depth:int = 1,
         limit:list[int] = [],    # ruff: ignore[B006]
         start:list[int] = [],    # ruff: ignore[B006]
         revers:list[bool] = [],  # ruff: ignore[B006]
@@ -110,21 +111,21 @@ class GameDebug:
             start     : TODO
             revers    : TODO
         """
-        name:str = element.__class__.__name__  #corrige une erreur pyright en le declarant avant
         if not condition:
             return
-        if text != "":
+        name:str = element.__class__.__name__  # corrige une erreur pyright
+        if text:
             cls.__str += text + " => "
         match element:
             case str():
                 cls.__str += element
             case Enum():
                 cls.__str += str(element)
-            case _ if hasattr(element, "__dict__") :
+            case _ if hasattr(element, "__dict__"):
                 cls.__str += name
                 if depth > 0:
-                    cls.__dicoParcour(getattr(element, "__dict__"),
-                    depth, limit, start, revers, _space)
+                    cls.__dicoParcour(getattr(element, "__dict__"),  # ruff: ignore[B009]
+                        depth, limit, start, revers, _space)
             case Mapping():
                 cls.__str += name
                 if depth > 0:
@@ -148,7 +149,7 @@ class GameDebug:
         condition:bool = True
     ) -> None:
         """Affiche la liste des fonctions appelables de l'objet ou de la classe.
-        
+
         Parameters:
             element   : l objet ou la classe a analyser
             text      : un texte assosier a l element
@@ -156,55 +157,56 @@ class GameDebug:
         """
         if not condition:
             return
-        if text != "":
+        if text:
             cls.__str += text + " => "
         cls.__str += element.__class__.__name__
         cls.__str += " {"
-        listProp:list[str] = [attr for attr in dir(element) if not attr.startswith('__') and callable(getattr(element,attr))]
+        listProp:list[str] = [attr for attr in dir(element)
+            if not attr.startswith("__") and callable(getattr(element,attr))]
         if len(listProp) > 0:
-            cls.__str +="\n"
+            cls.__str += "\n"
             for key in listProp:
                 cls.__str += f"  {key}\n"
-        cls.__str +="}\n"
+        cls.__str += "}\n"
 
     ##
     # addOperation
     ##
     @classmethod
-    def addOperation(cls: type[Self], 
-        text:str = "", 
+    def addOperation(cls: type[Self],
+        text:str = "",
         *,
-        short:bool = True, 
-        condition:bool = True, 
+        short:bool = True,
+        condition:bool = True,
         totalCount:bool = False
     ) -> None:
-        """Calcul et affiche le nombre d operation et la ram consomme 
-        depuis l appel precedant de addOperation.
+        """Calcul et affiche le nombre d operation et la ram consomme.
+
+        Depuis l appel precedant de addOperation ou depuis le début.
 
         Parameters:
             text      : un texte assosier au compte
-            short     : si faux affiche la operation ET la ram consommee en pourcentage. 
+            short     : si faux affiche la operation ET la ram consommee en pourcentage.
             Par defaut seul le nombre d'operations est afffiche
             condition : le log ne s affiche pas si la condition est fausse
             totalCount: si vrai, affiche le nombre d operation depuis le debut du script
 
         Exemple:
             GD.addOperation()  # je reinitialise le compteur
-            # je ne fais rien
+                               # je ne fais rien
             GD.addOperation("Combien vaut mon compteur ?")  # affiche 0
             a = 3  # je fais un truc
-            GD.addOperation("et la ?")  # ici il correspond au coup de l affectation de a
-            GD.display() # je n oublie pas d afficher les logs a la fin sinon je ne vois rien. 
-            Cela ajoute une pause et affiche aussi le nombre total d'operations consommées depuis le debut du script.
-
+            GD.addOperation("et la ?")  # ici il correspond au coup de l affectation
+            GD.display()  # je n oublie pas d afficher les logs a la fin.
+                          # Cela ajoute une pause et affiche aussi le nombre total
+                          # d'operations consommées depuis le debut du script.
         """
-
         if not condition:
             return
-        if text != "":
+        if text:
             previousOpt = 0
             if not totalCount:
-                previousOpt = cls.__opt + 35 #nombre d operation consomme par addOperation lui meme
+                previousOpt = cls.__opt + 35  # operation consomme par addOperation
             cls.__str += text + " : "
             opt2 = System.operations - previousOpt
             cls.__str += str(opt2)
@@ -215,23 +217,22 @@ class GameDebug:
                 if not totalCount:
                     previousRam = cls.__ram
                 ram2 = System.usedRAM - previousRam
-                cls.__str += f" ({opt2/System.maxOperations:%} Ops) / {ram2} ({ram2/System.maxRAM:%} RAM)\n"
+                cls.__str += f" ({opt2 / System.maxOperations:%} Ops) / {ram2} ({ram2 / System.maxRAM:%} RAM)\n"  # ruff: ignore[E501]
         cls.__ram = System.usedRAM
         cls.__opt = System.operations
 
     ##
     # display
-    # appeler en fin de script pour afficher le debugage
     ##
     @classmethod
     def display(cls: type[Self]) -> None:
         """Affiche l'ensemble des logs, et genere une pause a chaque appel.
-        
-        Il est conseillé de le mettre en fin de script."""
 
-        cls.addOperation(f"( {Fight.me.tp} TP / {Fight.me.mp} MP left ) total operations", short=False, totalCount=True);
-        print(cls.__str)
+        Il est conseillé de le mettre en fin de script.
+        """
+        cls.addOperation(
+            f"( {Fight.me.tp} TP / {Fight.me.mp} MP left ) total operations",
+            short=False, totalCount=True)
+        print(cls.__str)  # ruff: ignore[T201]
         cls.__str = ""
         Debug.pause()
-    
-
