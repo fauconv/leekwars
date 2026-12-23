@@ -94,13 +94,13 @@ class GameDebug:
                 if depth > 0:
                     cls.__dicoParcour(getattr(element, "__dict__"), depth, limit, start, revers, _space)
             case Mapping():
-                cls.__str += element.__class__.__name__ # erreur de cast en mode pyright strict
+                cls.__str += element.__class__.__name__ # type: ignore[arg-type]
                 if depth > 0:
-                    cls.__dicoParcour(element, depth, limit, start, revers, _space)  # erreur de cast en mode pyright strict
+                    cls.__dicoParcour(element, depth, limit, start, revers, _space)  # type: ignore[arg-type]
             case Collection():
-                cls.__str += element.__class__.__name__  # erreur de cast en mode pyright strict
+                cls.__str += element.__class__.__name__  # type: ignore[arg-type]
                 if depth > 0:
-                    cls.__iterParcour(element, depth, limit, start, revers, _space)  # erreur de cast en mode pyright strict   
+                    cls.__iterParcour(element, depth, limit, start, revers, _space)  # type: ignore[arg-type]
             case _:
                 cls.__str += str(element)
         cls.__str += "\n"
