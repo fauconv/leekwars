@@ -79,7 +79,7 @@ class GameDebug:
                 start     : TODO
                 revers    : TODO
         """
-
+        name:str = element.__class__.__name__ #corrige une erreur pyright en le declarant avant
         if not condition:
             return
         if text != "":
@@ -90,17 +90,17 @@ class GameDebug:
             case Enum():
                 cls.__str += str(element)
             case _ if hasattr(element, "__dict__") :
-                cls.__str += element.__class__.__name__
+                cls.__str += name
                 if depth > 0:
                     cls.__dicoParcour(getattr(element, "__dict__"), depth, limit, start, revers, _space)
             case Mapping():
-                cls.__str += element.__class__.__name__ # type: ignore[arg-type]
+                cls.__str += name
                 if depth > 0:
-                    cls.__dicoParcour(element, depth, limit, start, revers, _space)  # type: ignore[arg-type]
+                    cls.__dicoParcour(element, depth, limit, start, revers, _space)  # pyright: ignore[reportUnknownArgumentType]
             case Collection():
-                cls.__str += element.__class__.__name__  # type: ignore[arg-type]
+                cls.__str += name
                 if depth > 0:
-                    cls.__iterParcour(element, depth, limit, start, revers, _space)  # type: ignore[arg-type]
+                    cls.__iterParcour(element, depth, limit, start, revers, _space)  # pyright: ignore[reportUnknownArgumentType]
             case _:
                 cls.__str += str(element)
         cls.__str += "\n"
