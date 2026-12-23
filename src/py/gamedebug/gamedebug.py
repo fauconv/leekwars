@@ -4,7 +4,7 @@
 # GameDebug
 #############################################################################
 from collections.abc import Collection, Mapping
-from typing import Self
+from typing import Self, cast
 from enum import Enum
 
 
@@ -96,7 +96,8 @@ class GameDebug:
             case Mapping():
                 cls.__str += element.__class__.__name__
                 if depth > 0:
-                    cls.__dicoParcour(element, depth, limit, start, revers, _space) # type = dict
+                    mapping_el = cast(Mapping[object, object], element)
+                    cls.__dicoParcour(mapping_el, depth, limit, start, revers, _space) # type = dict
             case Collection():
                 cls.__str += element.__class__.__name__
                 if depth > 0:
