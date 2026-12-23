@@ -34,7 +34,6 @@ class Tool(ABC):
     AOELaunchType:int # Enumeration
 
     owner:"BoardLeek"
-    item:Item
 
     effects:list[BoardEffect]
     categories:dict[BoardEffect.Category,BoardEffect.Category]
@@ -147,6 +146,7 @@ class Tool(ABC):
 #############################################################################
 class WeaponTool(Tool):
     """encapsulation d un weapon"""
+    item:Weapon
     def __init__(self, weapon:Weapon, owner:"BoardLeek"):
         self.isChip = False
         self.cooldown = 0
@@ -157,6 +157,7 @@ class WeaponTool(Tool):
 #############################################################################
 class ChipTool(Tool):
     """encapsulation d un chip"""
+    item:Chip
     def __init__(self, weapon:Chip, owner:"BoardLeek"):
         self.isChip = True
         self.cooldown = weapon.cooldown
