@@ -10,25 +10,29 @@ from typing import Self
 # gamenodebug
 #############################################################################
 class GameDebug:
-    """GameDebug, version NO debug.
+    """
+    GameDebug, version NO debug.
     
     Permet de ne pas executer les debugages qui ont ete demandés avec la 
-    commande GD."""
+    commande GD.
+    """
 
     ##
     # __new__
     ##
     def __new__(cls:type[Self], *_args:object, **_kwargs:object) -> Self:
-        """La classe ne peut pas etre instancie. Toutes les methodes sont des 
+        """
+        La classe ne peut pas etre instancie. Toutes les methodes sont des
         methodes de classe.
 
         Raises:
-            TypeError: A chaque tentative d'instanciation de la classe."""
+            TypeError: A chaque tentative d'instanciation de la classe.
+        """
         msg:str = f"{cls.__name__} can not be instanciated."  # pour ruff
         raise TypeError(msg)
 
     ##
-    # add 
+    # add
     ##
     @classmethod
     def add(cls: type[Self],
@@ -37,9 +41,9 @@ class GameDebug:
         *,  # <-- Tout ce qui suit est obligatoire en argument nommé
         condition:bool = True,
         depth:int = 1,
-        limit:list[int] = [],
-        start:list[int] = [],
-        revers:list[bool] = [],
+        limit:list[int] = [],   # noqa: B006
+        start:list[int] = [],   # noqa: B006
+        revers:list[bool] = [], # noqa: B006
         _space:str = ""
     ) -> None:
         """Ne fait rien."""
@@ -48,14 +52,19 @@ class GameDebug:
     # displayMethods
     ##
     @classmethod
-    def displayMethods(cls: type[Self], element:object = None, text:str = "", condition:bool = True) -> None:
+    def displayMethods(cls: type[Self],
+        element:object = None,
+        text:str = "",
+        *,
+        condition:bool = True
+    ) -> None:
         """Ne fait rien."""
-        
+
     ##
     # addOperation
     ##
     @classmethod
-    def addOperation(cls: type[Self], 
+    def addOperation(cls: type[Self],
         text:str = "",
         *,
         short:bool = True,
