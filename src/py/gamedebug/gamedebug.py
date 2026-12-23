@@ -12,9 +12,12 @@ from enum import Enum
 # GameDebug
 #############################################################################
 class GameDebug:
-    """Permet un debugage plus fin en generant des logs detailles en fin de script plutot que d'utiliser print ou Debug.
+    """GameDebug, version debug.
 
-    Grace au methodes add et addOperation ajoutez les logs que vous desirez. Puis en fin de script (ou ailleurs) faites un appel a la methode display().
+    Permet un debugage plus fin en generant des logs detailles en fin de
+    script plutot que d'utiliser print ou Debug.
+    Grace au methodes add et addOperation ajoutez les logs que vous desirez.
+    Puis en fin de script (ou ailleurs) faites un appel a la methode display().
 
     Exemple : 
         from gamedebug import GD
@@ -33,7 +36,7 @@ class GameDebug:
     ##
     def __new__(cls:type[Self], *_args:object, **_kwargs:object) -> Self:
         """Bloque l'instantiation.
-        
+
         La classe ne peut pas etre instancie. Toutes les methodes sont des
         methodes de classe.
 
@@ -47,7 +50,9 @@ class GameDebug:
     # __iterParcour
     ##
     @classmethod
-    def __iterParcour(cls:type[Self], element:Collection[object], depth:int, limit:list[int], start:list[int], revers:list[bool], space:str) -> None:
+    def __iterParcour(cls:type[Self], element:Collection[object],
+    depth:int, limit:list[int], start:list[int], revers:list[bool],
+    space:str) -> None:
         cls.__str += " ["
         if len(element) > 0:
             cls.__str +="\n"
@@ -63,7 +68,9 @@ class GameDebug:
     # __dicoParcour
     ##
     @classmethod
-    def __dicoParcour(cls: type[Self], element:Mapping[object, object], depth:int, limit:list[int], start:list[int], revers:list[bool], space:str) -> None:
+    def __dicoParcour(cls: type[Self], element:Mapping[object, object],
+    depth:int, limit:list[int], start:list[int], revers:list[bool],
+    space:str) -> None:
         cls.__str += " {"
         if len(element) > 0:
             cls.__str +="\n"
@@ -72,7 +79,8 @@ class GameDebug:
             for key, value in element.items():
                 if not str(key).startswith('_'):
                     cls.__str += f"{space2}{key}: "
-                    cls.add(value, "", condition=True, depth=depth, limit=limit, start=start, revers=revers, _space=space2)
+                    cls.add(value, "", condition=True, depth=depth,
+                    limit=limit, start=start, revers=revers, _space=space2)
             cls.__str += space
         cls.__str +="}"
 
@@ -86,23 +94,23 @@ class GameDebug:
         *,  # <-- Tout ce qui suit est obligatoire en argument nommé
         condition:bool = True, 
         depth:int = 1, 
-        limit:list[int] = [],   # noqa: B006
-        start:list[int] = [],   # noqa: B006
-        revers:list[bool] = [], # noqa: B006
+        limit:list[int] = [],    # ruff: ignore[B006]
+        start:list[int] = [],    # ruff: ignore[B006]
+        revers:list[bool] = [],  # ruff: ignore[B006]
         _space:str = ""
     ) -> None:
         """Ajoute un element a detailler dans les logs.
-        
-            Parameters:
-                element   : l objet a afficher
-                text      : un texte assosier a l element
-                condition : le log ne s affiche pas si la condition est fausse
-                depth     : profondeur de detail souhaite. (default: 1 = pas de sous niveau)
-                limit     : TODO
-                start     : TODO
-                revers    : TODO
+
+        Parameters:
+            element   : l objet a afficher
+            text      : un texte assosier a l element
+            condition : le log ne s affiche pas si la condition est fausse
+            depth     : profondeur de detail souhaite. (default: 1 = pas de sous niveau)
+            limit     : TODO
+            start     : TODO
+            revers    : TODO
         """
-        name:str = element.__class__.__name__ #corrige une erreur pyright en le declarant avant
+        name:str = element.__class__.__name__  #corrige une erreur pyright en le declarant avant
         if not condition:
             return
         if text != "":
@@ -115,7 +123,8 @@ class GameDebug:
             case _ if hasattr(element, "__dict__") :
                 cls.__str += name
                 if depth > 0:
-                    cls.__dicoParcour(getattr(element, "__dict__"), depth, limit, start, revers, _space)
+                    cls.__dicoParcour(getattr(element, "__dict__"),
+                    depth, limit, start, revers, _space)
             case Mapping():
                 cls.__str += name
                 if depth > 0:
@@ -138,12 +147,12 @@ class GameDebug:
         *,
         condition:bool = True
     ) -> None:
-        """Affiche la liste des fonctions appelables de l'objet ou de la classe
+        """Affiche la liste des fonctions appelables de l'objet ou de la classe.
         
-            Parameters:
-                element   : l objet ou la classe a analyser
-                text      : un texte assosier a l element
-                condition : le log ne s affiche pas si la condition est fausse
+        Parameters:
+            element   : l objet ou la classe a analyser
+            text      : un texte assosier a l element
+            condition : le log ne s affiche pas si la condition est fausse
         """
         if not condition:
             return
@@ -169,21 +178,24 @@ class GameDebug:
         condition:bool = True, 
         totalCount:bool = False
     ) -> None:
-        """Calcul et affiche le nombre d operation et la ram consomme depuis l appel precedant de addOperation. Tous les parametres sont optionnels
-        
-            Parameters:
-                text      : un texte assosier au compte
-                short     : si faux affiche la operation ET la ram consommee en pourcentage. Par defaut seul le nombre d'operations est afffiche
-                condition : le log ne s affiche pas si la condition est fausse
-                totalCount: si vrai, affiche le nombre d operation depuis le debut du script
-            
-            exemple:
-                GD.addOperation() #je reinitialise le compteur
-                # je ne fais rien
-                GD.addOperation("Combien vaut mon compteur ?") # il vaut toujours 0 je n ai rien fait
-                a = 3 # je fais un truc
-                GD.addOperation("et la ?") # ici il correspond au coup de l affectation de a
-                GD.display() # je n oublie pas d afficher les logs a la fin sinon je ne vois rien. Cela ajoute une pause et affiche aussi le nombre total d'operations consommées depuis le debut du script.
+        """Calcul et affiche le nombre d operation et la ram consomme 
+        depuis l appel precedant de addOperation.
+
+        Parameters:
+            text      : un texte assosier au compte
+            short     : si faux affiche la operation ET la ram consommee en pourcentage. 
+            Par defaut seul le nombre d'operations est afffiche
+            condition : le log ne s affiche pas si la condition est fausse
+            totalCount: si vrai, affiche le nombre d operation depuis le debut du script
+
+        Exemple:
+            GD.addOperation()  # je reinitialise le compteur
+            # je ne fais rien
+            GD.addOperation("Combien vaut mon compteur ?")  # affiche 0
+            a = 3  # je fais un truc
+            GD.addOperation("et la ?")  # ici il correspond au coup de l affectation de a
+            GD.display() # je n oublie pas d afficher les logs a la fin sinon je ne vois rien. 
+            Cela ajoute une pause et affiche aussi le nombre total d'operations consommées depuis le debut du script.
 
         """
 
@@ -213,7 +225,9 @@ class GameDebug:
     ##
     @classmethod
     def display(cls: type[Self]) -> None:
-        """A utiliser sans parametre pour afficher l ensemble des logs a la position choisi ainsi que le nombre d operations consommees au total a ce point. display() peut etre utilise plusieurs fois. Il genere une pause a chaque appel."""
+        """Affiche l'ensemble des logs, et genere une pause a chaque appel.
+        
+        Il est conseillé de le mettre en fin de script."""
 
         cls.addOperation(f"( {Fight.me.tp} TP / {Fight.me.mp} MP left ) total operations", short=False, totalCount=True);
         print(cls.__str)
