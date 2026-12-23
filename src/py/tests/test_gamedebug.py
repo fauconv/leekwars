@@ -21,6 +21,8 @@ def test_gamedbug() -> None:
         UN = 1
         DEUX = 2
     h:H = H.UN
+    GD.add(h,"enum")
+    GD.add(H,"enum Class")
     class I:
         attrParent:int
         attrClasse:int = 2
