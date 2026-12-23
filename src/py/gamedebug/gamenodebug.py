@@ -10,10 +10,9 @@ from typing import Self
 # gamenodebug
 #############################################################################
 class GameDebug:
-    """
-    GameDebug, version NO debug.
-    
-    Permet de ne pas executer les debugages qui ont ete demandés avec la 
+    """GameDebug, version NO debug.
+
+    Permet de ne pas executer les debugages qui ont ete demandés avec la
     commande GD.
     """
 
@@ -41,9 +40,9 @@ class GameDebug:
         *,  # <-- Tout ce qui suit est obligatoire en argument nommé
         condition:bool = True,
         depth:int = 1,
-        limit:list[int] = [],   # noqa: B006
-        start:list[int] = [],   # noqa: B006
-        revers:list[bool] = [], # noqa: B006
+        limit:list[int] = [],    # ruff: ignore[B006]
+        start:list[int] = [],    # ruff: ignore[B006]
+        revers:list[bool] = [],  # ruff: ignore[B006]
         _space:str = ""
     ) -> None:
         """Ne fait rien."""
