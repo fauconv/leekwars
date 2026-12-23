@@ -112,6 +112,7 @@ class _Board:
     ##
     def update(self) -> None:
         "a appeler a chaque tour sauf au premier tour"
+        pass # TODO: la suite
     
     ##
     # clean()
@@ -125,8 +126,3 @@ class _Board:
             self.secondRound = False
 
 Board:_Board = _Board()
-
-
-
-
-    

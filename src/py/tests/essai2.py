@@ -1,12 +1,19 @@
 from leekwars.src.py.gamedebug import GD
 from typing import cast
+import copy
 
-l:list[str] = []
-l2:str = ""
+class Toto:
+    a:int
+    def __init__(self):
+        self.a = 1
 
-GD.addOperation()
-GD.addOperation("zero")
-mapping_el = cast(list[object], l)
-GD.addOperation("str")
+elem:list[Toto] = [Toto(),Toto()]
+
+elem2 = copy.copy(elem)
+elem[0].a = 2
+print(elem2[0].a)
+print(elem[0].a)
+
+
 
 GD.display()

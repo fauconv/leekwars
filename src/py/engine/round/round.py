@@ -35,7 +35,7 @@ class RealRound(Round):
     ##
     # __init__
     ##
-    def __init__(self, board:"_Board", previousRound:Round|None = None) -> None:
+    def __init__(self, board:"_Board", previousRound:Round|None = None, prevPreviousRound:Round|None = None) -> None:
         
         # cells creation
         self.leeksOnCells = [None] * board.NB_CELLS
@@ -46,14 +46,15 @@ class RealRound(Round):
         self.roundLeeks = {}
 
         # add me et enemies
-        if previousRound is not None:
-            self.roundMe = RoundMe(self, board.me, previousRound.roundMe)
+        if previousRound is not None and prevPreviousRound is not None:
+            centerInter:list[InterCellInfo] = board.centerCell.interCellInfo
+            self.roundMe = RoundMe(self, board.me, centerInter, previousRound.roundMe, prevPreviousRound.roundMe)
             self.roundLeeks[self.roundMe.id] = self.roundMe
             self.maxAOERange = self.roundMe.maxAOERange
             myInter:list[InterCellInfo] = board.cells[self.roundMe.currentCellId].interCellInfo
             for enemy in board.enemies:
                 if not enemy.entity.alive: continue
-                self.appendEnemy(RoundEnemy(self,enemy,myInter,cast(RoundEnemy,previousRound.roundLeeks[enemy.id])))
+                self.appendEnemy(RoundEnemy(self, enemy, myInter, centerInter, cast(RoundEnemy, previousRound.roundLeeks[enemy.id])))  # TODO: comment eviter le cast qui coute des operations
         else:
             self.roundMe = RoundMe(self, board.me)
             self.roundLeeks[self.roundMe.id] = self.roundMe
@@ -105,16 +106,19 @@ class SimulatedRound(Round):
 
         # add me
         self.roundMe = RoundMe(self, clone.roundMe)
+        self.leeksOnCells[self.roundMe.currentCellId] = self.roundMe
         self.roundLeeks[self.roundMe.id] = self.roundMe
 
         # add enemies
         for enemy in clone.roundEnemies:
             en = RoundEnemy(self, enemy)
+            self.leeksOnCells[en.currentCellId] = en
             self.roundEnemies.append(en)
             self.roundLeeks[en.id] = en
         
         # add allies
         for enemy in clone.roundAllies:
             en = RoundAllie(self, enemy)
+            self.leeksOnCells[en.currentCellId] = en
             self.roundAllies.append(en)
             self.roundLeeks[en.id] = en
