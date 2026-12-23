@@ -1,3 +1,7 @@
 commande powerShell pour fusionner le code:
 
 Get-ChildItem -Recurse -Include *.py,*.pyi,*.toml | ForEach-Object { "`n=== $($_.Name) ===`n" + (Get-Content $_.FullName -Raw) } | Out-File -Encoding utf8 code_complet.txt
+
+commande pour generer le puml:
+
+pyreverse -o puml -p LeekWars engine

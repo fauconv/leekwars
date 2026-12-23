@@ -159,11 +159,11 @@ a.avecParam(306) #O(20)
 GD.addOperation("avec param")
 b = isinstance(a, Toto) # O(6)  # pyright: ignore[reportUnnecessaryIsInstance]
 GD.addOperation("isinstance")
-b = a.__class__.__name__ == "Toto"
-GD.addOperation("classe name") # O(7)
-b = Toto.Tutu.A # O(5)
-GD.addOperation("constante sous classe") # O(7)
+b = a.__class__.__name__ == "Toto" # O(7)
+GD.addOperation("classe name") 
+b = Toto.Tutu.A # O(7)
+GD.addOperation("constante sous classe")
 b = Tutu2.A # O(4)
-GD.addOperation("constante direct") # O(7)
+GD.addOperation("constante direct")
 
 GD.display()

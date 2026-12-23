@@ -2,7 +2,7 @@
 # BoardEffect
 #############################################################################
 from __future__ import annotations
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Final
 from enum import StrEnum
 if TYPE_CHECKING:
     from .tool import Tool
@@ -21,7 +21,7 @@ class BoardEffect:
         MOVE       = "CategoryMOVE"
         OTHER      = "CategoryOTHER"
 
-    __TYPE_TRANSLATOR:list[tuple[str,BoardEffect.Category,"str"]] = [
+    __TYPE_TRANSLATOR: Final[tuple[tuple[str, BoardEffect.Category, str], ...]] = (
         ("Effect.UNKNOWN",Category.OTHER,"effectDefault"),
         ("Effect.DAMAGE",Category.DAMAGE,"EffectDamage"),
         ("Effect.HEAL",Category.HEAL,"EffectHeal"),
@@ -87,8 +87,8 @@ class BoardEffect:
         ("Effect.MULTIPLY_STATS",Category.OTHER,"EffectDefault"),
         ("Effect.DAMAGE_TO_RESISTANCE",Category.OTHER,"EffectDefault"), # passif
         ("Effect.SUPERINFECTION",Category.OTHER,"EffectDefault"),
-        ("Effect.RAW_SHACKLE_STRENGTH",Category.OTHER,"EffectDefault"),
-    ]
+        ("Effect.RAW_SHACKLE_STRENGTH",Category.OTHER,"EffectDefault")
+    )
 
     category:BoardEffect.Category
     effectType:int
