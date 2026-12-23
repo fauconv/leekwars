@@ -56,7 +56,7 @@ ignore = [
     "N803", # Autorise le camelCase pour les arguments (ex: shooterLeek, roundObj)
     "N806", # Autorise le camelCase pour les variables locales dans une fonction (ex: weaponTool)
     "N815", # Autorise le camelCase pour les attributs de classe (ex: maxAOERange, roundMe)
-    "N816", # Autorise le camelCase pour les variables globales (ex: gStrategy)
+    "N816", # Autorise le camelCase pour les variables globales 
 ]
 
 # Règles strictes pour les tests (autorise `assert` et les valeurs magiques dans tests/)
