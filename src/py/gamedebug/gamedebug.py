@@ -3,7 +3,8 @@
 #############################################################################
 # GameDebug
 #############################################################################
-from typing import Any, Self
+from collections.abc import Collection, Mapping
+from typing import Self
 from enum import Enum
 
 
@@ -25,7 +26,7 @@ class GameDebug:
     ##
     # __new__
     ##
-    def __new__(cls: type[Self], *args: Any, **kwargs: Any) -> Self:
+    def __new__(cls:type[Self], *_args:object, **_kwargs:object) -> Self:
         """La classe ne peut pas etre instancie. Toutes les methodes sont des methodes de classe."""
         raise TypeError(f"{cls.__name__} can not be instanciated.")
 
@@ -33,7 +34,7 @@ class GameDebug:
     # __iterParcour
     ##
     @classmethod
-    def __iterParcour(cls: type[Self], element:Any, depth:int, limit:list[int], start:list[int], revers:list[bool], space:str) -> None:
+    def __iterParcour(cls:type[Self], element:Collection[object], depth:int, limit:list[int], start:list[int], revers:list[bool], space:str) -> None:
         cls.__str += " ["
         if len(element) > 0:
             cls.__str +="\n"
@@ -49,32 +50,16 @@ class GameDebug:
     # __dicoParcour
     ##
     @classmethod
-    def __dicoParcour(cls: type[Self], element:Any, depth:int, limit:list[int], start:list[int], revers:list[bool], space:str) -> None:
+    def __dicoParcour(cls: type[Self], element:Mapping[object, object], depth:int, limit:list[int], start:list[int], revers:list[bool], space:str) -> None:
         cls.__str += " {"
         if len(element) > 0:
             cls.__str +="\n"
             depth -= 1
             space2:str = space + " "
             for key, value in element.items():
-                cls.__str += f"{space2}{key}: "
-                cls.add(value, "", True, depth, limit, start, revers, space2)
-            cls.__str += space
-        cls.__str +="}"
-
-    ##
-    # __objectParcour
-    ##
-    @classmethod
-    def __objectParcour(cls: type[Self], element:Any, depth:int, limit:list[int], start:list[int], revers:list[bool], space:str) -> None:
-        cls.__str += " {"
-        listProp:list[str] = [attr for attr in dir(element) if not attr.startswith('__') and not callable(getattr(element,attr))]
-        if len(listProp) > 0:
-            cls.__str +="\n"
-            depth -= 1
-            space2:str = space + " "
-            for key in listProp:
-                cls.__str += f"{space2}{key}: "
-                cls.add(getattr(element,key), "", True, depth, limit, start, revers, space2)
+                if not str(key).startswith('__'):
+                    cls.__str += f"{space2}{key}: "
+                    cls.add(value, "", True, depth, limit, start, revers, space2)
             cls.__str += space
         cls.__str +="}"
 
@@ -82,7 +67,7 @@ class GameDebug:
     # add 
     ##
     @classmethod
-    def add(cls: type[Self], element:Any = None, text:str = "", condition:bool = True, depth:int = 1, limit:list[int] = [], start:list[int] = [], revers:list[bool] = [], _space:str = "") -> None:
+    def add(cls: type[Self], element:object = None, text:str = "", condition:bool = True, depth:int = 1, limit:list[int] = [], start:list[int] = [], revers:list[bool] = [], _space:str = "") -> None:
         """Ajoute un element a detailler dans les logs.
         
             Parameters:
@@ -102,24 +87,18 @@ class GameDebug:
         match element:
             case str():
                 cls.__str += element
-            case _ if hasattr(element, "__slots__") :
-                cls.__str += element.__class__.__name__
-                if depth > 0:
-                    cls.__dicoParcour(element.__slots__, depth, limit, start, revers, _space)
             case _ if hasattr(element, "__dict__") :
                 cls.__str += element.__class__.__name__
                 if depth > 0:
-                    if isinstance(element, Enum):
-                        cls.__dicoParcour(element.__dict__, depth, limit, start, revers, _space) # type = Enum
-                    else:
-                        cls.__objectParcour(element, depth, limit, start, revers, _space) # type = Object
-            case _ if hasattr(element, "__iter__") :
+                    cls.__dicoParcour(getattr(element, "__dict__"), depth, limit, start, revers, _space)
+            case Mapping():
                 cls.__str += element.__class__.__name__
                 if depth > 0:
-                    if hasattr(element, "items") and callable(element.items):
-                        cls.__dicoParcour(element, depth, limit, start, revers, _space) # type = dict
-                    else:
-                        cls.__iterParcour(element, depth, limit, start, revers, _space) # type = list   
+                    cls.__dicoParcour(element, depth, limit, start, revers, _space) # type = dict
+            case Collection():
+                cls.__str += element.__class__.__name__
+                if depth > 0:
+                    cls.__iterParcour(element, depth, limit, start, revers, _space) # type = list   
             case _:
                 cls.__str += str(element)
         cls.__str += "\n"
@@ -128,7 +107,7 @@ class GameDebug:
     # displayMethods
     ##
     @classmethod
-    def displayMethods(cls: type[Self], element:Any = None, text:str = "", condition:bool = True) -> None:
+    def displayMethods(cls: type[Self], element:object = None, text:str = "", condition:bool = True) -> None:
         """Affiche la liste des fonctions appelables de l'objet ou de la classe
         
             Parameters:

@@ -134,8 +134,7 @@ def extraire_info_classe(node: ast.ClassDef, fichier: Path) -> InfoClasse:
 def resoudre_heritage(
     info: InfoClasse,
     catalogue: dict[str, list[InfoClasse]],
-    visites: set[str] | None = None,
-) -> tuple[set[str], set[str], set[str]]:
+    visites: set[str] | None = None) -> tuple[set[str], set[str], set[str]]:
     """Retourne (tous_instance_declares, tous_attributs_classe, tous_inits_via_super)."""
     if visites is None:
         visites = set()
