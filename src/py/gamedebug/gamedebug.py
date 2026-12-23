@@ -7,6 +7,7 @@ from collections.abc import Collection, Mapping
 from typing import Self
 from enum import Enum
 
+
 #############################################################################
 # GameDebug
 #############################################################################
