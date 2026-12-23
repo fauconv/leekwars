@@ -174,11 +174,12 @@ class RoundLeek(ABC):
             self.combatState = leek.combatState
             self.appliedEffectByCategories = deepcopy(leek.appliedEffectByCategories)
 
-            for roundTool in RoundLeek.roundChips:
+            self.roundTools = {}
+            for roundTool in leek.roundChips:
                 c = RoundChip(self, roundTool)
                 self.__categoriseTool(c)
                 self.roundChips.append(c)
-            for roundTool in RoundLeek.roundWeapons:
+            for roundTool in leek.roundWeapons:
                 c = RoundWeapon(self, roundTool)
                 self.__categoriseTool(c)
                 self.roundWeapons.append(c)
@@ -250,9 +251,9 @@ class RoundEnemy(RoundLeek):
                 d1:int = myInter[self.currentCellId].distance
                 d2:int = myInter[previousRoundEnemy.currentCellId].distance
                 if d1 < d2:
-                    self.moveState = RoundLeek.MoveState.ESCAPE
-                else:
                     self.moveState = RoundLeek.MoveState.APPROACH
+                else:
+                    self.moveState = RoundLeek.MoveState.ESCAPE
                 d1 = centerInter[self.currentCellId].distance
                 d2 = centerInter[previousRoundEnemy.currentCellId].distance
                 if d1 > d2:
@@ -274,7 +275,7 @@ class RoundEnemy(RoundLeek):
 class RoundMe(RoundLeek):
 
     relativeCenterCellId:int
-    pathToCenter:list[int]|None
+    pathToCenter:list[int]
 
     ##
     # __init__
@@ -294,7 +295,7 @@ class RoundMe(RoundLeek):
         if isinstance(leek, RoundMe):
             # clonage
             self.relativeCenterCellId = leek.relativeCenterCellId
-            self.pathToCenter = leek.pathToCenter
+            self.pathToCenter = leek.pathToCenter.copy()
         else:
             # premier tour ou cas normal
             self.relativeCenterCellId = -1
