@@ -22,7 +22,24 @@ class RoundTool(ABC):
     # __init__
     ##
     def __init__(self, owner:"RoundLeek", tool:Tool|RoundTool):
-        pass
+        self.owner = owner
+        self.roundObj = owner.roundObj
+        self.id = tool.id
+        if isinstance(tool, RoundTool):
+            #clonage
+            self.tool = tool.tool
+            self.usable = tool.usable
+            self.cooldown = tool.cooldown
+        else:
+            self.tool = tool
+            self.usable = tool.maxUses
+            # self.cooldown est initialise dans les classes enfants
+    
+    ##
+    # __str__
+    ##
+    def __str__(self) -> str:
+        return f"{self.__class__.__name__}: {self.tool.item.name}"
 
 #############################################################################
 # RoundWeapon
@@ -48,7 +65,7 @@ class RoundChip(RoundTool):
         super().__init__(owner, tool);
         if isinstance(tool, ChipTool):
             self.cooldown = tool.item.currentCooldown
-            if self.owner.leek.isMe and self.cooldown > 0:
+            if not self.owner.leek.isMe and self.cooldown > 0:
                 self.cooldown -= 1 # on veut le cooldown du PROCHAIN tour des autres joueurs pas son cooldown courant
 
 

@@ -34,14 +34,14 @@ class Tool(ABC):
     AOELaunchType:int # Enumeration
 
     owner:"BoardLeek"
+    item:Weapon|Chip
 
-    effects:list[BoardEffect]
+    boardEffects:list[BoardEffect]
     categories:dict[BoardEffect.Category,BoardEffect.Category]
 
-    def __init__(self, item:Item, owner:"BoardLeek"):
+    def __init__(self, item:Weapon|Chip):
         self.id       = item.id
-        self.item     = item
-        self.owner    = owner
+        self.item    = item
         self.areaType = item.area
         self.needsLos = item.needsLos
         self.cost     = item.cost
@@ -55,12 +55,12 @@ class Tool(ABC):
         self.targetEnemy = False
         self.targetCaster = False
         self.categories = {}
-        self.effects = []
+        self.boardEffects = []
 
         effects:list[Feature] = item.features
         for effect in effects:
             boardEffect:BoardEffect = BoardEffect(effect, self)
-            self.effects.append(boardEffect)
+            self.boardEffects.append(boardEffect)
             self.categories[boardEffect.category] = boardEffect.category
             self.targetAllie     = self.targetAllie     or boardEffect.targetAllie
             self.targetCaster    = self.targetCaster    or boardEffect.targetCaster
@@ -137,14 +137,13 @@ class Tool(ABC):
                 Registers.set(f"({self.areaType}) Tool.__init__", f"AreaType ({self.areaType}) inconnu")
 
         self.maxAOERange = self.maxRange+self.AOERange
-        self.minAOERange = max(self.minRange-self.AOERange,0)
+        self.minAOERange = max(self.minRange-self.AOERange,0) 
 
     ##
     # __str__
     ##
     def __str__(self) -> str:
-        return f"{self.__class__.__name__}: {self.item.name} ({self.maxAOERange})"
-        
+        return f"{self.__class__.__name__}: {self.item.name} ({self.maxAOERange})"     
   
 #############################################################################
 # WeaponTool
@@ -155,7 +154,8 @@ class WeaponTool(Tool):
     def __init__(self, weapon:Weapon, owner:"BoardLeek"):
         self.isChip = False
         self.cooldown = 0
-        super().__init__(weapon, owner)
+        self.owner = owner
+        super().__init__(weapon)
 
 #############################################################################
 # ChipTool
@@ -166,4 +166,6 @@ class ChipTool(Tool):
     def __init__(self, weapon:Chip, owner:"BoardLeek"):
         self.isChip = True
         self.cooldown = weapon.cooldown
-        super().__init__(weapon, owner);
+        self.item = weapon
+        self.owner = owner
+        super().__init__(weapon);
