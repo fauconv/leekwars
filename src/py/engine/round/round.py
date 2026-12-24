@@ -84,6 +84,32 @@ class RealRound(Round):
         elif en.maxAOERange > self.maxAOERange:
             self.maxAOERange = en.maxAOERange
             self.whoHasMaxAOERange = Round.Who.HIM 
+    
+    ##
+    # update
+    ##
+    def update(self):
+        """
+        mets a jour le round par rapport aux actions qui viennent d etre executer :
+            - met a jour la liste des leek vivant
+            - met a jour la liste des chip dispo de chaque leek
+            - met a jour les valeurs caracteristique des leek
+            - met a jour les leekOnCell
+            - met a jour le setWeapon
+            - clear les actions
+        """
+        toDelete:list[int] = [key for key, leek in self.roundLeeks.items() if not leek.leek.entity.alive]
+        for id in toDelete:
+            del self.roundLeeks[id]
+        for leek in self.roundLeeks.values():
+            leek.update()
+        pass # leekOnCell
+    
+    ##
+    # __str__
+    ##
+    def __str__(self) -> str:
+        return f"{self.__class__.__name__}: {self.id}"
 
 
 #############################################################################

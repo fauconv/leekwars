@@ -12,6 +12,7 @@ from ..boardleek import BoardLeek, BoardAllie, BoardEnemy, BoardMe
 from ..boardcell import InterCellInfo
 from ..boardeffect import BoardEffect
 from ..tool import Tool
+from ..utils import dictpush
 if TYPE_CHECKING:
     from .round import Round
 
@@ -99,7 +100,7 @@ class RoundLeek(ABC):
     maxAOERange:int
 
     appliedEffectByCategories:dict[BoardEffect.Category,dict[int,list[list[int|bool]]]]
-    toolsByCategory:dict[BoardEffect.Category,list[RoundTool]]
+    roundToolsByCategory:dict[BoardEffect.Category,list[RoundTool]]
 
     ##
     # __init__
@@ -108,19 +109,17 @@ class RoundLeek(ABC):
         """constructeur
             @param roundObj : le round auquel appartient le leekRound
             @param leek :
-                - si c est un leek : cree le leekround correspondant
-                - si c est un leekround : clone le leekround
+                - si c est un BoardLeek : cree le RoundLeek correspondant
+                - si c est un RoundLeek : clone le RoundLeek
         """
         self.id = leek.id
         self.roundObj = roundObj
-        self.toolsByCategory = {}
-        for category in BoardEffect.Category:
-            self.toolsByCategory[category] = []
 
         if isinstance(leek, RoundLeek):
             # clonage
             # peut etre tout remplacer par un deepcopy ?
             self.leek = leek.leek
+
             self.minTP = leek.minTP
             self.maxTP = leek.maxTP
             self.midTP = leek.midTP;
@@ -166,6 +165,7 @@ class RoundLeek(ABC):
             self.maxInjury = leek.maxInjury
             self.midInjury = leek.midInjury
             self.minInjury = leek.minInjury
+
             self.maxAOERange = leek.maxAOERange
 
             self.currentCellId = leek.currentCellId
@@ -173,33 +173,85 @@ class RoundLeek(ABC):
             self.moveState = leek.moveState
             self.combatState = leek.combatState
             self.appliedEffectByCategories = deepcopy(leek.appliedEffectByCategories)
-
             self.roundTools = {}
+            self.roundWeapons = []
+            self.roundChips = []
+            self.roundToolsByCategory = {}
+            for category in BoardEffect.Category:
+                self.roundToolsByCategory[category] = []
             for roundTool in leek.roundChips:
-                c = RoundChip(self, roundTool)
+                c:RoundChip = RoundChip(self, roundTool)
                 self.__categoriseTool(c)
                 self.roundChips.append(c)
             for roundTool in leek.roundWeapons:
-                c = RoundWeapon(self, roundTool)
-                self.__categoriseTool(c)
-                self.roundWeapons.append(c)
+                w:RoundWeapon = RoundWeapon(self, roundTool)
+                self.__categoriseTool(w)
+                self.roundWeapons.append(w)
             
-            # attention je ne copie pas les actions
+            # attention je ne copie pas les actions, je ne copie que la liste
             self.actionsStack = leek.actionsStack.copy()
             self.simulatedActions = leek.simulatedActions.copy()
 
         else:
-            #creation normale
+            #creation normale           
+            self.leek = leek
+            self.update()
 
-            self.combatState = 0
-            self.moveState = 0
-            self.roundTools = {}
-            self.roundWeapons = []
-            self.roundChips = []
-            self.appliedEffectByCategories = {}
-            for category in BoardEffect.Category:
-                self.appliedEffectByCategories[category] = {}
-            pass # TODO: la suite
+    ##
+    # update
+    ##
+    def update(self):
+        self.appliedEffectByCategories = {}
+        self.roundToolsByCategory = {}
+        for category in BoardEffect.Category:
+            self.appliedEffectByCategories[category] = {}
+            self.roundToolsByCategory[category] = []
+        self.roundTools = {}
+        self.roundWeapons = []
+        self.roundChips = []
+        ent:Entity = self.leek.entity
+
+        self.minTP = self.maxTP = self.midTP = ent.tp
+        self.maxTotalLife = self.minTotalLife = self.midTotalLife = ent.maxLife
+        self.maxLife = self.midLife = self.minLife = ent.life
+        self.minResistance = self.maxResistance = self.midResistance = ent.resistance
+        self.minAgility = self.maxAgility = self.midAgility = ent.agility
+        self.minStrength = self.maxStrength = self.midStrength = ent.strength
+        self.minMagic = self.maxMagic = self.midMagic = ent.magic
+        self.minScience = self.maxScience = self.midScience = ent.science
+        self.minWisdom = self.maxWisdom = self.midWisdom = ent.wisdom
+        self.minAbsoluteShield = self.maxAbsoluteShield = self.midAbsoluteShield = ent.absoluteShield
+        self.minRelativeShield = self.maxRelativeShield = self.midRelativeShield = ent.relativeShield
+        self.minDmgReturn = self.maxDmgReturn = self.midDmgReturn = ent.damageReturn
+        self.minMP = self.maxMP = self.midMP = ent.mp
+        self.minPower = self.maxPower = self.midPower = ent.power
+        self.maxInjury = self.midInjury = self.minInjury = 0
+        self.maxAOERange = 0
+
+        self.currentCellId = ent.cell.id
+        
+        for effect in ent.effects:
+            type:int = effect.type
+            dictpush(self.appliedEffectByCategories[BoardEffect.TYPE_TRANSLATOR[type][1]], type, effect.raw)
+
+        for chipTool in self.leek.chipTools.values():
+            c:RoundChip = RoundChip(self, chipTool)
+            self.__categoriseTool(c)
+            self.roundChips.append(c)
+        for weaponTool in self.leek.weaponTools.values():
+            w:RoundWeapon = RoundWeapon(self, weaponTool)
+            self.__categoriseTool(w)
+            self.roundWeapons.append(w)
+
+        if ent.weapon:
+            self.roundWeapon = self.roundWeapons[ent.weapon.id]
+        
+        self.actionsStack = []
+        self.simulatedActions = []
+
+        # les states ne sont pas mis a jour. TODO: faut il mettre a jour les states ?
+        # self.moveState   = 0
+        # self.combatState = 0
 
     ##
     # __categoriseTool
@@ -208,7 +260,13 @@ class RoundLeek(ABC):
         self.roundTools[roundTool.id] = roundTool
         tool:Tool = roundTool.tool
         for category in tool.categories:
-            self.toolsByCategory[category].append(roundTool)
+            self.roundToolsByCategory[category].append(roundTool)
+    
+    ##
+    # __str__
+    ##
+    def __str__(self) -> str:
+        return f"{self.__class__.__name__}: {self.id}"
 
 #############################################################################
 # RoundAllie
