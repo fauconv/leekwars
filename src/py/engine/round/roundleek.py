@@ -170,6 +170,8 @@ class RoundLeek(ABC):
             self.moveState = leek.moveState
             self.combatState = leek.combatState
             self.appliedEffectByCategories = deepcopy(leek.appliedEffectByCategories)
+            # TODO: quel est le plus rapide ? deepcopy ou la liste ci-dessous ? 
+            # {cat: {k: [eff[:] for eff in v] for k, v in effects.items()} for cat, effects in leek.appliedEffectByCategories.items()}
             self.roundWeapons = {}
             self.roundChips = {}
             self.roundToolsByCategory = {}
