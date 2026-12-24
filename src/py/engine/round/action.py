@@ -97,15 +97,15 @@ class MoveAction(Action):
 #############################################################################
 class ToolAction(Action):
 
-    __toolId:int
+    __item:Item
     __targetCell:Cell
 
     ##
     # __init__
     ##
-    def __init__(self, shooterLeek:"RoundLeek", toolId:int, targetCell:Cell, usedMP:int) -> None:
+    def __init__(self, shooterLeek:"RoundLeek", item:Item, targetCell:Cell, usedMP:int) -> None:
         self.__targetCell = targetCell
-        self.__toolId = toolId
+        self.__item = item
         self._shooterLeek = shooterLeek
 
     ##
@@ -126,7 +126,7 @@ class ToolAction(Action):
     # __str__
     ##
     def __str__(self) -> str:
-        return f"{self.__class__.__name__}: use {self._shooterLeek.roundTools[self.__toolId].tool.item.name} on {self.__targetCell.id}"
+        return f"{self.__class__.__name__}: use {self.__item.name} on {self.__targetCell.id}"
 
 
 

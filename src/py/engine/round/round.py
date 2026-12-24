@@ -55,6 +55,7 @@ class RealRound(Round):
                 self.appendEnemy(RoundEnemy(self, enemy, myInter, centerInter, previousRound.roundEnemies[enemy.id]))
         else:
             self.roundMe = RoundMe(self, board.me)
+            self.roundLeeksOnCell[self.roundMe.currentCellId] = self.roundMe
             self.maxAOERange = self.roundMe.maxAOERange
             for enemy in board.boardEnemies.values():
                 if not enemy.entity.alive: continue
@@ -105,6 +106,9 @@ class RealRound(Round):
             self.roundLeeksOnCell[leek.currentCellId] = None
             del self.roundAllies[id]
 
+        self.roundLeeksOnCell[self.roundMe.currentCellId] = None
+        self.roundMe.update()
+        self.roundLeeksOnCell[self.roundMe.currentCellId] = self.roundMe
         for leek in self.roundEnemies.values():
             self.roundLeeksOnCell[leek.currentCellId] = None
             leek.update()
