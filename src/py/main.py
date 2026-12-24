@@ -1,9 +1,11 @@
-#############################################################################
-# Script python qui initialise le moteur et choisi la strategie
-#############################################################################
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (c) 2026 FauconV
 
+"""Script python qui initialise le moteur et choisi la strategie"""
+
+from leekwars.src.py.engine import Board, Strategy
 from leekwars.src.py.gamedebug import GD
-from leekwars.src.py.engine import Strategy, Board
+
 
 # BoardEffect.checkData() # test l integrite du code par rapport au nouveaute du jeu
 
@@ -12,8 +14,7 @@ strategy:Strategy = Strategy()
 ##
 # strategies
 ##
-from leekwars.src.py.strategies.basicstrategy.basicstrategy import BasicStrategy
-
+from leekwars.src.py.strategies.basicstrategy.basicstrategy import BasicStrategy # ruff: ignore[E402]
 if BasicStrategy.isValide():
     strategy = BasicStrategy()
 
