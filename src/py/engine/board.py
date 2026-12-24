@@ -16,19 +16,18 @@ class _Board:
     MIN_COORD:Final[int]      = -17
     NB_CELLS:Final[int]       = 613 # 35*35/2+0.5
 
-    cellFromXY:dict[tuple[int, int], BoardCell]
+    boardCellFromXY:dict[tuple[int, int], BoardCell]
     firstRound:bool
     secondRound:bool
     maxAOERange:int
-    cells:list[BoardCell]
-    centerCell:BoardCell
+    boardCells:list[BoardCell]
+    centerBoardCell:BoardCell
 
     me:BoardMe
     myId:int
     myTurnOrder:int
-    leeks:dict[int,BoardLeek]
-    enemies:list[BoardEnemy]
-    allies:list[BoardAllie]
+    boardEnemies:dict[int,BoardEnemy]
+    boardAllies:dict[int,BoardAllie]
 
     currentRound:RealRound
     previousRounds:list[Round]
@@ -40,36 +39,33 @@ class _Board:
         
         self.firstRound = True
         self.secondRound = False
-        self.cells = []
-        self.cellFromXY = {}
+        self.boardCells = []
+        self.boardCellFromXY = {}
 
         # creation de me
         # attention me.id = 0 != me.entity.id
         self.me    = BoardMe()
         self.myId  = self.me.id
         self.myTurnOrder = self.me.turnOrder
-        self.leeks = {self.myId:self.me}
         self.maxAOERange = self.me.maxAOERange
 
         # creation des Ennemies
         # attention BoardEnemy.id = 0 != BoardEnemy.entity.id
         ens:list[Entity] = Fight.getAliveEnemies()
-        self.enemies = []
+        self.boardEnemies = {}
         for en in ens:
             leek:BoardEnemy = BoardEnemy(en,self.myTurnOrder)
-            self.leeks[leek.id] = leek
-            self.enemies.append(leek)
+            self.boardEnemies[leek.id] = leek
             if leek.maxAOERange > self.maxAOERange:
                 self.maxAOERange = leek.maxAOERange
         
         # creation des Allies
         # attention BoardAllie.id = 0 != BoardAllie.entity.id
         ens = Fight.getAliveAllies()
-        self.allies = []
+        self.boardAllies = {}
         for en in ens:
             allie:BoardAllie = BoardAllie(en,self.myTurnOrder)
-            self.leeks[allie.id] = allie
-            self.allies.append(allie)
+            self.boardAllies[allie.id] = allie
 
         # creation des cells
         interCellNone:InterCellInfo = InterCellInfo(_Board.MAX_DISTANCE)
@@ -78,20 +74,20 @@ class _Board:
             x:int = mod18 - (_Board.NB_CELLS + 1 - cellId) // _Board.MAX_DISTANCE
             y:int = cellId // _Board.MAX_DISTANCE - mod18
             boardCell:BoardCell = BoardCell(x, y, cellId, _Board.NB_CELLS, interCellNone)
-            self.cells.append(boardCell)
-            self.cellFromXY[x, y] = boardCell
+            self.boardCells.append(boardCell)
+            self.boardCellFromXY[x, y] = boardCell
 
         # calcul des voisins et des interCell
-        for cellFrom in self.cells:
-            cellFrom.init2(self.cellFromXY,self.cells,self.maxAOERange)           
+        for cellFrom in self.boardCells:
+            cellFrom.init2(self.boardCellFromXY, self.boardCells, self.maxAOERange)           
 
-        self.centerCell = self.cellFromXY[0,0]
+        self.centerBoardCell = self.boardCellFromXY[0,0]
 
         ## calcul des deadEnd
         deadEndLoop:bool = True
         while(deadEndLoop):
             deadEndLoop = False
-            for cell in self.cells:
+            for cell in self.boardCells:
                 if cell.isDeadEnd:
                     continue
                 deadCount:int = 0

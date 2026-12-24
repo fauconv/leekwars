@@ -20,7 +20,7 @@ if BasicStrategy.isValide():
 ##
 # display deadEnd
 ##
-Debug.mark([cell.id for cell in Board.cells if cell.isDeadEnd],Color.BROWN,1)
+Debug.mark([cell.id for cell in Board.boardCells if cell.isDeadEnd],Color.BROWN,1)
 
 
 ##

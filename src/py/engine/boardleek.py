@@ -23,7 +23,7 @@ class BoardLeek(ABC):
     weaponTools:dict[int,WeaponTool]
     chipTools:dict[int,ChipTool]
 
-    categories:dict[BoardEffect.Category,list[Tool]]
+    toolsByCategory:dict[BoardEffect.Category,list[Tool]]
 
     ##
     # __init__
@@ -38,14 +38,14 @@ class BoardLeek(ABC):
         self.weaponTools = {}
         self.chipTools = {}
         self.needsLos = True
-        self.categories = {category: [] for category in BoardEffect.Category}
+        self.toolsByCategory = {category: [] for category in BoardEffect.Category}
     
         weapons:list[Weapon] = leek.weapons
         for weapon in weapons:
             weaponTool:WeaponTool = WeaponTool(weapon, self)
             self.weaponTools[weaponTool.id] = weaponTool
             for category in weaponTool.categories:
-                self.categories[category].append(weaponTool)
+                self.toolsByCategory[category].append(weaponTool)
             if BoardEffect.Category.DAMAGE in weaponTool.categories and weaponTool.maxAOERange > self.maxAOERange:
                 self.maxWeaponRange = self.maxAOERange = weaponTool.maxAOERange
             self.needsLos = weaponTool.needsLos and self.needsLos
@@ -54,7 +54,7 @@ class BoardLeek(ABC):
             chipTool:ChipTool = ChipTool(chip, self)
             self.chipTools[chipTool.id] = chipTool
             for category in chipTool.categories:
-                self.categories[category].append(chipTool)
+                self.toolsByCategory[category].append(chipTool)
             if BoardEffect.Category.DAMAGE in chipTool.categories and chipTool.maxAOERange > self.maxAOERange:
                 self.maxAOERange = chipTool.maxAOERange
             self.needsLos = chipTool.needsLos and self.needsLos

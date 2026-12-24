@@ -39,7 +39,7 @@ class RoundLeek(ABC):
     roundObj:"Round"
     leek:"BoardLeek"
     currentCellId:int #cellid dans le sens de boardCell
-    roundWeapon:RoundWeapon
+    roundWeapon:RoundWeapon|None
     roundWeapons:list[RoundWeapon]
     roundChips:list[RoundChip]
     roundTools:dict[int,RoundTool]
@@ -195,6 +195,8 @@ class RoundLeek(ABC):
         else:
             #creation normale           
             self.leek = leek
+            self.moveState = 0
+            self.combatState = 0
             self.update()
 
     ##
@@ -245,6 +247,8 @@ class RoundLeek(ABC):
 
         if ent.weapon:
             self.roundWeapon = self.roundWeapons[ent.weapon.id]
+        else:
+            self.roundWeapon = None
         
         self.actionsStack = []
         self.simulatedActions = []
