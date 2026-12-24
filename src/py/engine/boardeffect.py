@@ -2,7 +2,7 @@
 # BoardEffect
 #############################################################################
 from __future__ import annotations
-from typing import TYPE_CHECKING, Final
+from typing import TYPE_CHECKING, Final, Self
 from enum import StrEnum
 if TYPE_CHECKING:
     from .tool import Tool
@@ -21,7 +21,7 @@ class BoardEffect:
         MOVE       = "CategoryMOVE"
         OTHER      = "CategoryOTHER"
 
-    __TYPE_TRANSLATOR: Final[tuple[tuple[str, BoardEffect.Category, str], ...]] = (
+    TYPE_TRANSLATOR: Final[tuple[tuple[str, BoardEffect.Category, str], ...]] = (
         ("Effect.UNKNOWN",Category.OTHER,"effectDefault"),
         ("Effect.DAMAGE",Category.DAMAGE,"EffectDamage"),
         ("Effect.HEAL",Category.HEAL,"EffectHeal"),
@@ -116,15 +116,15 @@ class BoardEffect:
     # checkData
     ##
     @classmethod
-    def checkData(cls) -> None:
+    def checkData(cls: type[Self]) -> None:
         """Verifie si tous les effets du jeu sont bien coder dans le moteur"""
         effectList:list[int] = Effect.getAll()
         for effectType in effectList:
-            if effectType >= len(cls.__TYPE_TRANSLATOR):
+            if effectType >= len(cls.TYPE_TRANSLATOR):
                 Debug.log(f"BoardEffect.checkData: type ({effectType}) inconnu",Color.RED)
                 Registers.set(f"({effectType}) BoardEffect.checkData", f"type ({effectType}) inconnu")
             else:
-                Debug.log(cls.__TYPE_TRANSLATOR[effectType][0])
+                Debug.log(cls.TYPE_TRANSLATOR[effectType][0])
 
     ##
     # __init__
@@ -133,12 +133,12 @@ class BoardEffect:
     def __init__(self, effectArray:Feature, owner:"Tool") -> None:
         self.owner = owner
         (self.effectType, self.minEffect, self.maxEffect, self.turns, targets, modifiers) = effectArray.raw
-        if self.effectType >= len(self.__TYPE_TRANSLATOR):
+        if self.effectType >= len(self.TYPE_TRANSLATOR):
             Debug.log(f"BoardEffect.__init__: type ({self.effectType}) inconnu",Color.RED)
             Registers.set(f"({self.effectType}) BoardEffect.__init__", f"type ({self.effectType}) inconnu")
             self.effectType = 0
-        self.category = self.__TYPE_TRANSLATOR[self.effectType][1]
-        self.simulateUseFunction = self.__TYPE_TRANSLATOR[self.effectType][2]
+        self.category = self.TYPE_TRANSLATOR[self.effectType][1]
+        self.simulateUseFunction = self.TYPE_TRANSLATOR[self.effectType][2]
         self.midEffect = round((self.minEffect+self.maxEffect)/2)
         self.targetAllie     = (targets & Effect.Target.ALLIES) > 0;
         self.targetCaster    = (targets & Effect.Target.CASTER) > 0;
@@ -156,4 +156,4 @@ class BoardEffect:
     # __str__
     ##
     def __str__(self) -> str:
-        return f"{self.__TYPE_TRANSLATOR[self.effectType][0]}: {self.category} min:{self.minEffect} max:{self.maxEffect} mid:{self.midEffect}"
+        return f"{self.TYPE_TRANSLATOR[self.effectType][0]}: {self.category} min:{self.minEffect} max:{self.maxEffect} mid:{self.midEffect}"

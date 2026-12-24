@@ -139,6 +139,11 @@ class Tool(ABC):
         self.maxAOERange = self.maxRange+self.AOERange
         self.minAOERange = max(self.minRange-self.AOERange,0)
 
+    ##
+    # __str__
+    ##
+    def __str__(self) -> str:
+        return f"{self.__class__.__name__}: {self.item.name} ({self.maxAOERange})"
         
   
 #############################################################################
