@@ -312,16 +312,16 @@ class RoundEnemy(RoundLeek):
                 d1 = centerInter[self.currentCellId].distance
                 d2 = centerInter[previousRoundEnemy.currentCellId].distance
                 if d1 > d2:
-                    self.moveState += RoundLeek.MoveState.DECENTER
+                    self.moveState |= RoundLeek.MoveState.DECENTER
                 elif d1 < d2:
-                    self.moveState += RoundLeek.MoveState.CENTER
+                    self.moveState |= RoundLeek.MoveState.CENTER
             
-            if previousRoundEnemy.midLife < self.midLife: self.combatState += RoundLeek.CombatState.HEAL
-            elif previousRoundEnemy.midLife > self.midLife: self.combatState += RoundLeek.CombatState.ATTACKED
-            if self.appliedEffectByCategories[BoardEffect.Category.PROTECTION]: self.combatState += RoundLeek.CombatState.PROTECT
-            if self.appliedEffectByCategories[BoardEffect.Category.BUFF]: self.combatState += RoundLeek.CombatState.BUFF
-            if self.appliedEffectByCategories[BoardEffect.Category.DAMAGE]: self.combatState += RoundLeek.CombatState.DAMAGED
-            if self.appliedEffectByCategories[BoardEffect.Category.DEBUFF]: self.combatState += RoundLeek.CombatState.DEBUFF #TODO: gerer les debuff qui ne sont pas gerer par la category DEBUFF normale
+            if previousRoundEnemy.midLife < self.midLife: self.combatState |= RoundLeek.CombatState.HEAL
+            elif previousRoundEnemy.midLife > self.midLife: self.combatState |= RoundLeek.CombatState.ATTACKED
+            if self.appliedEffectByCategories[BoardEffect.Category.PROTECTION]: self.combatState |= RoundLeek.CombatState.PROTECT
+            if self.appliedEffectByCategories[BoardEffect.Category.BUFF]: self.combatState |= RoundLeek.CombatState.BUFF
+            if self.appliedEffectByCategories[BoardEffect.Category.DAMAGE]: self.combatState |= RoundLeek.CombatState.DAMAGED
+            if self.appliedEffectByCategories[BoardEffect.Category.DEBUFF]: self.combatState |= RoundLeek.CombatState.DEBUFF #TODO: gerer les debuff qui ne sont pas gerer par la category DEBUFF normale
 
 
 #############################################################################
