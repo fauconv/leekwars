@@ -166,6 +166,5 @@ class ChipTool(Tool):
     def __init__(self, weapon:Chip, owner:"BoardLeek"):
         self.isChip = True
         self.cooldown = weapon.cooldown
-        self.item = weapon
         self.owner = owner
         super().__init__(weapon);
