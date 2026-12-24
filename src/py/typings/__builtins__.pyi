@@ -7,6 +7,24 @@ class Entity:
   weapons:list[Weapon]
   chips:list[Chip]
   alive:bool
+  tp:int
+  maxLife:int
+  life:int
+  resistance:int
+  agility:int
+  strength:int
+  magic:int
+  science:int
+  wisdom:int
+  absoluteShield:int
+  relativeShield:int
+  damageReturn:int
+  mp:int
+  power:int
+  cell:Cell
+  weapon:Weapon
+  effects:list[Effect]
+  
 
 class Leek(Entity):
   pass
@@ -80,7 +98,9 @@ class Chip(Item):
   cooldown:int
 
 class Effect:
-
+  raw:list[int]
+  type:int
+  
   @classmethod
   def getAll(cls) -> list[int]:
     pass
