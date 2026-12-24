@@ -108,7 +108,8 @@ class _Board:
     ##
     def update(self) -> None:
         "a appeler a chaque tour sauf au premier tour"
-        pass # TODO: la suite
+        self.previousRounds.append(self.currentRound)
+        self.currentRound = RealRound(self, self.currentRound, self.previousRounds[-2])
     
     ##
     # clean()

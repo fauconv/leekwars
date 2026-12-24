@@ -25,4 +25,4 @@ class Strategy:
     ##
     def apply(self) -> None:
         """execute la strategy en utilisant le moteur"""
-        Fight.me.say("Je n'ai pas été codé pour ce mode de combat alors je ne fais rien")
+        Fight.me.say("Je n'ai pas été codé pour ce mode de combat alors je ne fais rien !")
