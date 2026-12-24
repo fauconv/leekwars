@@ -11,7 +11,6 @@ from .action import Action
 from ..boardleek import BoardLeek, BoardAllie, BoardEnemy, BoardMe
 from ..boardcell import InterCellInfo
 from ..boardeffect import BoardEffect
-from ..tool import Tool
 from ..utils import dictpush
 if TYPE_CHECKING:
     from .round import Round
