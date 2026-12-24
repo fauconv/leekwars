@@ -22,7 +22,7 @@ class Entity:
   mp:int
   power:int
   cell:Cell
-  weapon:Weapon
+  weapon:Weapon | None
   effects:list[Effect]
   
 
@@ -98,7 +98,7 @@ class Chip(Item):
   cooldown:int
 
 class Effect:
-  raw:list[int]
+  raw:list[int|bool]
   type:int
   
   @classmethod
