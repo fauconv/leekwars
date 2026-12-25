@@ -1,0 +1,55 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+    
+    "settings": {
+        "editor.rulers": [88],
+        "workbench.colorTheme": "Monokai",
+        "editor.semanticTokenColorCustomizations": {
+
+            "[Monokai]": {
+                "enabled":true,
+                "rules": {
+                    "class": {
+                        "foreground": "#F8F8F2",
+                        "fontStyle": ""
+                    },
+                    "module": {
+                        "foreground": "#F8F8F2",
+                        "fontStyle": ""
+                    },
+                    "builtinConstant": "#F92672",
+                    "method": "#F8F8F2",
+                    "function": "#F8F8F2",
+                    "parameter": "#F8F8F2",
+                    "enum": {
+                        "foreground": "#F8F8F2",
+                        "fontStyle": ""
+                    },
+                }
+            }
+        },
+        "editor.tokenColorCustomizations": {
+            "[Monokai]": {
+                "textMateRules": [
+                    {
+                        "scope": "constant.other",
+                        "settings": {
+                            "foreground": "#F8F8F2"
+                        }
+                    },
+                    {
+                        "scope": "storage.type",
+                        "settings": {
+                            "foreground": "#F92672"
+                        }
+                    },
+                ]
+
+            }
+        },
+    },
+}

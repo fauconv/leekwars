@@ -8,9 +8,9 @@ from enum import Enum
 from typing import Self
 
 
-#############################################################################
+########################################################################################
 # GameDebug
-#############################################################################
+########################################################################################
 class GameDebug:
     """GameDebug, version debug.
 
@@ -50,9 +50,9 @@ class GameDebug:
     # __iterParcour
     ##
     @classmethod
-    def __iterParcour(cls:type[Self], element:Collection[object],
-    depth:int, limit:list[int], start:list[int], revers:list[bool],
-    space:str) -> None:
+    def __iterParcour(cls:type[Self], element:Collection[object], depth:int,
+                      limit:list[int], start:list[int], revers:list[bool],
+                      space:str) -> None:
         cls.__str += " ["
         if len(element) > 0:
             cls.__str += "\n"
@@ -69,9 +69,9 @@ class GameDebug:
     # __dicoParcour
     ##
     @classmethod
-    def __dicoParcour(cls: type[Self], element:Mapping[object, object],
-    depth:int, limit:list[int], start:list[int], revers:list[bool],
-    space:str) -> None:
+    def __dicoParcour(cls: type[Self], element:Mapping[object, object], depth:int,
+                      limit:list[int], start:list[int], revers:list[bool],
+                      space:str) -> None:
         cls.__str += " {"
         if len(element) > 0:
             cls.__str += "\n"
