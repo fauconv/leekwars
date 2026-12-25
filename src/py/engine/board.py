@@ -79,7 +79,7 @@ class _Board:
 
         # calcul des voisins et des interCell
         for cellFrom in self.boardCells:
-            cellFrom.init2(self.boardCellFromXY, self.boardCells, self.maxAOERange)           
+            cellFrom.init(self.boardCellFromXY, self.boardCells, self.maxAOERange)           
 
         self.centerBoardCell = self.boardCellFromXY[0,0]
 
@@ -121,5 +121,6 @@ class _Board:
             self.secondRound = True
         else:
             self.secondRound = False
+        pass # clean du cache des intercell
 
 Board:_Board = _Board()

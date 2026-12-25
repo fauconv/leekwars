@@ -61,9 +61,9 @@ class BoardCell:
         
     
     ##
-    # init2
+    # init
     ##
-    def init2(self, cellFromXY:dict[tuple[int, int], BoardCell], cells:list[BoardCell], maxAOERange:int) -> None:
+    def init(self, cellFromXY:dict[tuple[int, int], BoardCell], cells:list[BoardCell], maxAOERange:int) -> None:
         # creation des voisins
         for direction, xy in BoardCell.XY_DIRECTION.items():
             vx:int = self.x + xy[0]
@@ -76,6 +76,35 @@ class BoardCell:
                 cellTo:BoardCell = cells[cellToId]
                 if not cellTo.isWall:
                     self.interCellInfo[cellToId] = cellTo.interCellInfo[self.id] = InterCellInfo(maxAOERange, self, cellTo)
+
+    ##
+    # getTrajectory
+    ##
+    def getTrajectory(self, endCell:BoardCell) -> list[BoardCell]:
+        from .board import Board
+        x2:int = endCell.x
+        y2:int = endCell.y
+        dx:int = x2-self.x
+        dy:int = y2-self.y
+        incX:int = 1
+        incY:int = 1
+        ret:list[BoardCell] = []
+
+        if self.y > y2:
+            incY = -1;
+            dy = self.y-y2
+        if self.x > x2: incX = -1
+        if abs(dy) > abs(dx):
+            rap:float = (x2-self.x)/(y2-self.y)
+            for newY in range(self.y + incY, y2, incY):
+                ret.append(Board.boardCellFromXY[round((newY-self.y)*rap+self.x), newY])
+        elif dx != 0:
+            rap:float = (y2-self.y)/(x2-self.x)
+            for newX in range(self.x + incX, x2, incX):
+                ret.append(Board.boardCellFromXY[newX, round((newX-self.x)*rap+self.y)])
+    
+        return ret
+
 
     ##
     # __str__
