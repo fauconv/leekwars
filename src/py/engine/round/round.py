@@ -1,41 +1,64 @@
-#############################################################################
-# Round
-#############################################################################
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (c) 2026 FauconV
+
+"""Gèrer les tours de jeu."""
+
 from abc import ABC
 from enum import IntEnum
-from .roundleek import RoundLeek, RoundAllie, RoundEnemy, RoundMe
 from typing import TYPE_CHECKING
+
+from .roundleek import RoundAllie, RoundEnemy, RoundLeek, RoundMe
+
 if TYPE_CHECKING:
     from ..board import _Board
     from ..boardcell import InterCellInfo
 
+
+############################################################################
+# Round
+############################################################################
 class Round(ABC):
-    
+    """Représente un tour de jeu réel ou simulé."""
     class Who(IntEnum):
+        """Enum for whoHasMaxAOERange.
+
         ME = -1
         BOTH = 0
         HIM = 1
-    
+        """
+        ME = -1
+        BOTH = 0
+        HIM = 1
+
     roundMe:RoundMe
     id:int
     roundLeeksOnCell: list[RoundLeek | None]
-    
+
     roundEnemies:dict[int,RoundEnemy]
     roundAllies:dict[int,RoundAllie]
-  
+
     maxAOERange:int
     whoHasMaxAOERange:Who
+
 
 #############################################################################
 # RealRound
 #############################################################################
 class RealRound(Round):
+    """Un tour de jeu réel."""
 
     ##
     # __init__
     ##
-    def __init__(self, board:"_Board", previousRound:Round|None = None, prevPreviousRound:Round|None = None) -> None:
-        
+    def __init__(self, board:"_Board", previousRound:Round | None = None,
+                 prevPreviousRound:Round | None = None) -> None:
+        """Initialise un tour de jeu ou le clone
+
+        Args:
+            board (_Board): _description_
+            previousRound (Round | None, optional): _description_. Defaults to None.
+            prevPreviousRound (Round | None, optional): _description_. Defaults to None.
+        """
         # cells creation
         self.roundLeeksOnCell = [None] * board.NB_CELLS
         self.id = Fight.turn

@@ -6,14 +6,13 @@
 from typing import Self
 
 
-#############################################################################
+########################################################################################
 # GameNoDebug
-#############################################################################
+########################################################################################
 class GameNoDebug:
     """GameNoDebug, version NO debug.
 
-    Permet de ne pas executer les debugages qui ont ete demandés avec la
-    commande GD.
+    Permet de ne pas executer les debugages qui ont ete demandés avec la commande GD.
     """
 
     ##
@@ -22,8 +21,8 @@ class GameNoDebug:
     def __new__(cls:type[Self], *_args:object, **_kwargs:object) -> Self:
         """Bloque l'instantiation.
 
-        La classe ne peut pas etre instancie. Toutes les methodes sont des
-        methodes de classe.
+        La classe ne peut pas etre instancie. Toutes les methodes sont des methodes de 
+        classe.
 
         Raises:
             TypeError: A chaque tentative d'instanciation de la classe.
@@ -75,7 +74,6 @@ class GameNoDebug:
 
     ##
     # display
-    # appeler en fin de script pour afficher le debugage
     ##
     @classmethod
     def display(cls: type[Self]) -> None:
