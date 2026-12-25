@@ -62,6 +62,9 @@ ignore = [
     "PLR0917", # Autorise plus de parametre
     "RUF106", # Autorise les codes courts (ex: B006) dans les commentaires d'exclusion
     "TID252", # Autorise les imports de type dans les blocs if TYPE_CHECKING
+    "TD002", # Autorise les TODO: sans auteur
+    "TD003", # Autorise les TODO sans lien vers un ticket
+    "FIX002", # Autorise les FIXME: sans auteur
 ]
 
 # Règles strictes pour les tests (autorise `assert` et les valeurs magiques dans tests/)
