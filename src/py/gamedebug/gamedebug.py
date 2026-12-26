@@ -102,14 +102,14 @@ class GameDebug:
     ) -> None:
         """Ajoute un element a detailler dans les logs.
 
-        Parameters:
+        Args:
             element   : l objet a afficher
             text      : un texte assosier a l element
             condition : le log ne s affiche pas si la condition est fausse
             depth     : profondeur de detail souhaite. (default: 1 = pas de sous niveau)
-            limit     : TODO
-            start     : TODO
-            revers    : TODO
+            limit     : TODO:
+            start     : TODO:
+            revers    : TODO:
         """
         if not condition:
             return
@@ -150,7 +150,7 @@ class GameDebug:
     ) -> None:
         """Affiche la liste des fonctions appelables de l'objet ou de la classe.
 
-        Parameters:
+        Args:
             element   : l objet ou la classe a analyser
             text      : un texte assosier a l element
             condition : le log ne s affiche pas si la condition est fausse
@@ -183,11 +183,11 @@ class GameDebug:
         """Calcul et affiche le nombre d operation et la ram consomme.
 
         Depuis l appel precedant de addOperation ou depuis le début.
+        Par defaut seul le nombre d'operations est afffiche
 
-        Parameters:
+        Args:
             text      : un texte assosier au compte
             short     : si faux affiche la operation ET la ram consommee en pourcentage.
-            Par defaut seul le nombre d'operations est afffiche
             condition : le log ne s affiche pas si la condition est fausse
             totalCount: si vrai, affiche le nombre d operation depuis le debut du script
 

@@ -5,7 +5,7 @@ from abc import ABC
 from .tool import WeaponTool, ChipTool, Tool, BoardEffect
 
 class BoardLeek(ABC):
-    """Encapsule un leek"""
+    """Caracteristiques fixes d'un poireau pendant un toute la partie."""
 
     id:int
     name:str
