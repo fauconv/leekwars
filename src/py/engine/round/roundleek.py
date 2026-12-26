@@ -6,10 +6,10 @@ from __future__ import annotations
 from abc import ABC
 from copy import deepcopy
 from enum import IntFlag
+from leekwars.src.py.utils.functions import dictpush
 from typing import TYPE_CHECKING, overload
 
 from ..boardeffect import BoardEffect
-from ..utils import dictpush
 from .roundtool import RoundChip, RoundTool, RoundWeapon
 
 if TYPE_CHECKING:

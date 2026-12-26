@@ -18,7 +18,7 @@ class BoardLeek(ABC):
     isSummon:bool
     playBeforeMe:bool
     needsLos:bool
-    entity:Entity
+    entity:Entity | Me
 
     weaponTools:dict[int,WeaponTool]
     chipTools:dict[int,ChipTool]
@@ -70,7 +70,8 @@ class BoardLeek(ABC):
 #############################################################################
 class BoardMe(BoardLeek):
     """Encapsule un Me"""
-    
+    entity:Me  # pyright: ignore[reportIncompatibleVariableOverride]
+
     ##
     # __init__
     ##
@@ -87,7 +88,8 @@ class BoardMe(BoardLeek):
 #############################################################################
 class BoardEnemy(BoardLeek):
     """Encapsule un Leek ennemi"""
-    
+    entity:Entity  # pyright: ignore[reportIncompatibleVariableOverride]
+
     ##
     # __init__
     ##
@@ -104,7 +106,8 @@ class BoardEnemy(BoardLeek):
 #############################################################################
 class BoardAllie(BoardLeek):
     """Encapsule un Leek allie"""
-    
+    entity:Entity  # pyright: ignore[reportIncompatibleVariableOverride]
+
     ##
     # __init__
     ##
