@@ -1,11 +1,58 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (c) 2026 FauconV
+
+"""Package du moteur pour leekwars."""
+
 from .board import Board
-from .boardleek import BoardMe, BoardLeek, BoardEnemy, BoardAllie
 from .boardcell import BoardCell, InterCellInfo
-from .tool import WeaponTool, ChipTool, Tool
 from .boardeffect import BoardEffect
-from .strategy import Strategy
-from .round import Action, MoveAction, SetWeaponAction, ToolAction, RealRound, SimulatedRound, Round, RoundAllie, RoundEnemy, RoundLeek, RoundChip, RoundWeapon, RoundTool
+from .boardleek import BoardAllie, BoardEnemy, BoardLeek, BoardMe
 from .relativecell import RelativeCell
+from .round import (
+    Action,
+    MoveAction,
+    RealRound,
+    Round,
+    RoundAllie,
+    RoundChip,
+    RoundEnemy,
+    RoundLeek,
+    RoundMe,
+    RoundTool,
+    RoundWeapon,
+    SetWeaponAction,
+    SimulatedRound,
+    ToolAction,
+)
+from .strategy import Strategy
+from .tool import ChipTool, Tool, WeaponTool
 
-
-__all__ = ["BoardMe", "BoardLeek", "BoardEnemy", "BoardAllie", "Board", "BoardCell", "WeaponTool", "ChipTool", "Tool", "BoardEffect", "Strategy", "Action", "MoveAction", "SetWeaponAction", "ToolAction", "InterCellInfo", "RealRound", "SimulatedRound", "Round", "RoundAllie", "RoundEnemy", "RoundLeek", "RoundChip", "RoundWeapon", "RoundTool", "RelativeCell"]
+__all__ = [
+    "Action",
+    "Board",
+    "BoardAllie",
+    "BoardCell",
+    "BoardEffect",
+    "BoardEnemy",
+    "BoardLeek",
+    "BoardMe",
+    "ChipTool",
+    "InterCellInfo",
+    "MoveAction",
+    "RealRound",
+    "RelativeCell",
+    "Round",
+    "RoundAllie",
+    "RoundChip",
+    "RoundEnemy",
+    "RoundLeek",
+    "RoundMe",
+    "RoundTool",
+    "RoundWeapon",
+    "SetWeaponAction",
+    "SimulatedRound",
+    "Strategy",
+    "Tool",
+    "ToolAction",
+    "WeaponTool",
+]
