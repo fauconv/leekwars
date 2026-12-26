@@ -1,52 +1,79 @@
-#############################################################################
-# RoundLeek
-#############################################################################
+
+"""Caractéristique qui peuvent changer pendant un tour de je pour un poireau."""
+
 from __future__ import annotations
-from typing import TYPE_CHECKING, overload
-from enum import IntFlag
-from copy import deepcopy
+
 from abc import ABC
-from .roundtool import RoundWeapon, RoundChip, RoundTool
-from .action import Action
-from ..boardleek import BoardLeek, BoardAllie, BoardEnemy, BoardMe
-from ..boardcell import InterCellInfo
+from copy import deepcopy
+from enum import IntFlag
+from typing import TYPE_CHECKING, overload
+
 from ..boardeffect import BoardEffect
 from ..utils import dictpush
+from .roundtool import RoundChip, RoundTool, RoundWeapon
+
 if TYPE_CHECKING:
+    from ..boardcell import BoardCell, InterCellInfo
+    from ..boardleek import BoardAllie, BoardEnemy, BoardLeek, BoardMe
+    from .action import Action
     from .round import Round
 
+
+########################################################################################
+# RoundLeek
+########################################################################################
 class RoundLeek(ABC):
-    
+    """Un poireau Générique abstrait pour les RoundMe, RoundAllie et RoundEnemy."""
+
     class MoveState(IntFlag):
+        """Que fait le poireau comme mouvement, par rapport a moi et au centre.
+
         UNKNOWN  = 0  #
         NO_MOVE  = 1  # le poireau n a pas bouger entre les 2 tour
         APPROACH = 2  # le poireau s est approche de nous
         ESCAPE   = 4  # le poireau s est eloigne de nous
         CENTER   = 8  # le poireau s est approche du centre
         DECENTER = 16 # le poireau s est eloigne du centre
-    
+        """
+        UNKNOWN  = 0
+        NO_MOVE  = 1
+        APPROACH = 2
+        ESCAPE   = 4
+        CENTER   = 8
+        DECENTER = 16
+
     class CombatState(IntFlag):
+        """Que fais le poireau quand ce n'est pas mon tour.
+
         UNKNOWN  = 0  #
         PROTECT  = 1  # le poireau se protege
         BUFF     = 2  # le poireau a un buff
         DEBUFF   = 4  # le poireau a un debuff
         ATTACKED = 8  # le poireau a ete attaque par un autre poireau
-        DAMAGED  = 16 # le poireau a des domage sur la duree (poison)
+        DAMAGED  = 16 # le poireau a des domages sur la duree (poison)
         HEAL     = 32 # le poireau s est soigne
+        """
+        UNKNOWN  = 0
+        PROTECT  = 1
+        BUFF     = 2
+        DEBUFF   = 4
+        ATTACKED = 8
+        DAMAGED  = 16
+        HEAL     = 32
 
     id:int
-    roundObj:"Round"
-    leek:"BoardLeek"
-    currentCellId:int #cellid dans le sens de boardCell
-    roundWeapon:RoundWeapon|None
+    roundObj:Round
+    leek:BoardLeek
+    currentCellId:int
+    roundWeapon:RoundWeapon | None
     roundWeapons:dict[int,RoundWeapon]
     roundChips:dict[int,RoundChip]
 
     actionsStack:list[Action]
     simulatedActions:list[Action]
 
-    moveState:int # qu a fait l'enemi pendant son tour en terme de deplacement ou comment ai je bouger au tour precedant
-    combatState:int # qu a fait l'enemi pendant son tour en terme de combat ou ai je ete blaisse ou affecte pendant le tour de l ennemi
+    moveState:int
+    combatState:int
 
     minTP:int
     maxTP:int
@@ -94,19 +121,22 @@ class RoundLeek(ABC):
     maxInjury:int
     midInjury:int
     minInjury:int
-  
+
     maxAOERange:int
 
-    appliedEffectByCategories:dict[BoardEffect.Category,dict[int,list[list[int|bool]]]]
+    appliedEffectByCategories:dict[BoardEffect.Category,
+                                   dict[int,list[list[int | bool]]]]
     roundToolsByCategory:dict[BoardEffect.Category,list[RoundTool]]
 
     ##
     # __init__
     ##
-    def __init__(self, roundObj:"Round", leek:BoardLeek|RoundLeek):
-        """constructeur
-            @param roundObj : le round auquel appartient le leekRound
-            @param leek :
+    def __init__(self, roundObj:Round, leek:BoardLeek | RoundLeek) -> None:
+        """Constructeur.
+
+        Args:
+            roundObj : le round auquel appartient le leekRound
+            leek :
                 - si c est un BoardLeek : cree le RoundLeek correspondant
                 - si c est un RoundLeek : clone le RoundLeek
         """
@@ -120,7 +150,7 @@ class RoundLeek(ABC):
 
             self.minTP = leek.minTP
             self.maxTP = leek.maxTP
-            self.midTP = leek.midTP;
+            self.midTP = leek.midTP
             self.maxTotalLife = leek.maxTotalLife
             self.minTotalLife = leek.minTotalLife
             self.midTotalLife = leek.midTotalLife
@@ -170,8 +200,9 @@ class RoundLeek(ABC):
             self.moveState = leek.moveState
             self.combatState = leek.combatState
             self.appliedEffectByCategories = deepcopy(leek.appliedEffectByCategories)
-            # TODO: quel est le plus rapide ? deepcopy ou la liste ci-dessous ? 
-            # {cat: {k: [eff[:] for eff in v] for k, v in effects.items()} for cat, effects in leek.appliedEffectByCategories.items()}
+            # TODO: quel est le plus rapide ? deepcopy ou la liste ci-dessous ?
+            # {cat: {k: [eff[:] for eff in v] for k, v in effects.items()}
+            #  for cat, effects in leek.appliedEffectByCategories.items()}
             self.roundWeapons = {}
             self.roundChips = {}
             self.roundToolsByCategory = {}
@@ -187,15 +218,17 @@ class RoundLeek(ABC):
                 for category in w.tool.categories:
                     self.roundToolsByCategory[category].append(w)
                 self.roundWeapons[w.id] = w
-            if leek.roundWeapon is None : self.roundWeapon = None
-            else: self.roundWeapon = self.roundWeapons[leek.roundWeapon.id]
-            
+            if leek.roundWeapon is None:
+                self.roundWeapon = None
+            else:
+                self.roundWeapon = self.roundWeapons[leek.roundWeapon.id]
+
             # attention je ne copie pas les actions, je ne copie que la liste
             self.actionsStack = leek.actionsStack.copy()
             self.simulatedActions = leek.simulatedActions.copy()
 
         else:
-            #creation normale           
+            # creation normale
             self.leek = leek
             self.moveState = 0
             self.combatState = 0
@@ -204,7 +237,15 @@ class RoundLeek(ABC):
     ##
     # update
     ##
-    def update(self):
+    def update(self) -> None:
+        """Mes a jour un leek.
+
+        - recalcule les stats min/max/mid
+        - recalcule les effets appliques
+        - recalcule les outils du poireau
+        - recalcule l arme du poireau
+        - ne recalcule pas les les moveState et combatState.
+        """
         self.appliedEffectByCategories = {}
         self.roundToolsByCategory = {}
         for category in BoardEffect.Category:
@@ -223,8 +264,8 @@ class RoundLeek(ABC):
         self.minMagic = self.maxMagic = self.midMagic = ent.magic
         self.minScience = self.maxScience = self.midScience = ent.science
         self.minWisdom = self.maxWisdom = self.midWisdom = ent.wisdom
-        self.minAbsoluteShield = self.maxAbsoluteShield = self.midAbsoluteShield = ent.absoluteShield
-        self.minRelativeShield = self.maxRelativeShield = self.midRelativeShield = ent.relativeShield
+        self.minAbsoluteShield = self.maxAbsoluteShield = self.midAbsoluteShield = ent.absoluteShield  # ruff: ignore[E501]
+        self.minRelativeShield = self.maxRelativeShield = self.midRelativeShield = ent.relativeShield  # ruff: ignore[E501]
         self.minDmgReturn = self.maxDmgReturn = self.midDmgReturn = ent.damageReturn
         self.minMP = self.maxMP = self.midMP = ent.mp
         self.minPower = self.maxPower = self.midPower = ent.power
@@ -232,27 +273,28 @@ class RoundLeek(ABC):
         self.maxAOERange = 0
 
         self.currentCellId = ent.cell.id
-        
+
         for effect in ent.effects:
-            type:int = effect.type
-            dictpush(self.appliedEffectByCategories[BoardEffect.TYPE_TRANSLATOR[type][1]], type, effect.raw)
+            effectType:int = effect.type
+            dictpush(self.appliedEffectByCategories[
+                BoardEffect.TYPE_TRANSLATOR[effectType][1]], effectType, effect.raw)
 
         for chipTool in self.leek.chipTools.values():
             c:RoundChip = RoundChip(self, chipTool)
             for category in c.tool.categories:
-                    self.roundToolsByCategory[category].append(c)
+                self.roundToolsByCategory[category].append(c)
             self.roundChips[c.id] = c
         for weaponTool in self.leek.weaponTools.values():
             w:RoundWeapon = RoundWeapon(self, weaponTool)
             for category in w.tool.categories:
-                    self.roundToolsByCategory[category].append(w)
+                self.roundToolsByCategory[category].append(w)
             self.roundWeapons[w.id] = w
 
         if ent.weapon:
             self.roundWeapon = self.roundWeapons[ent.weapon.id]
         else:
             self.roundWeapon = None
-        
+
         self.actionsStack = []
         self.simulatedActions = []
 
@@ -261,44 +303,122 @@ class RoundLeek(ABC):
         # self.combatState = 0
 
     ##
+    # _updateComBatState
+    ##
+    def _updateCombatState(self, previousRoundLeek:RoundLeek) -> None:
+        """Met a jour le combatState du poireau a partir de son etat precedent.
+
+        Args:
+            previousRoundLeek : l etat du poireau a la fin du tour precedent
+        """
+        if previousRoundLeek.midLife < self.midLife:
+            self.combatState |= RoundLeek.CombatState.HEAL
+        elif previousRoundLeek.midLife > self.midLife:
+            self.combatState |= RoundLeek.CombatState.ATTACKED
+        if self.appliedEffectByCategories[BoardEffect.Category.PROTECTION]:
+            self.combatState |= RoundLeek.CombatState.PROTECT
+        if self.appliedEffectByCategories[BoardEffect.Category.BUFF]:
+            self.combatState |= RoundLeek.CombatState.BUFF
+        if self.appliedEffectByCategories[BoardEffect.Category.DAMAGE]:
+            self.combatState |= RoundLeek.CombatState.DAMAGED
+        if self.appliedEffectByCategories[BoardEffect.Category.DEBUFF]:
+            self.combatState |= RoundLeek.CombatState.DEBUFF
+            # TODO: gerer les debuff qui ne sont pas gerer par la category DEBUFF normal
+
+    ##
+    # route
+    ##
+    def routes(self, remainingMP:int) -> dict[int, int]:
+        """Retourne les cellId  atteignables avec remainingMP.
+
+        Args:
+            remainingMP : nombre de MP qui peuvent etre utilise
+
+        Returns:
+            un dictionnaire {cellId: remainingMP}
+        """
+        from ..board import Board
+
+        reachableCells:dict[int,list[BoardCell]] = {remainingMP:[
+            Board.boardCells[self.currentCellId]]}
+        flatReachableCells:dict[int, int] = {self.currentCellId: remainingMP}
+        for i in range(remainingMP, 0, -1):
+            futurMP:int = i - 1
+            reachableCells[futurMP] = []
+            for cell in reachableCells[i]:
+                for voisin in cell.neighbors.values():
+                    voisinId:int = voisin.id
+                    if (voisinId not in flatReachableCells and
+                        not voisin.isWall and
+                        self.roundObj.roundLeeksOnCell[voisinId] is None):
+                        reachableCells[futurMP].append(voisin)
+                        flatReachableCells[voisinId] = futurMP
+        return flatReachableCells
+
+    ##
     # __str__
     ##
     def __str__(self) -> str:
+        """Les objets de engine renvoi aux moins leur nom et leur id."""  # ruff: ignore[DOC201]
         return f"{self.__class__.__name__}: {self.id}"
 
-#############################################################################
+
+########################################################################################
 # RoundAllie
-#############################################################################
+########################################################################################
 class RoundAllie(RoundLeek):
+    """Caracteristiques variables d'un poireau allié pendant un tour de jeu."""
 
     ##
     # __init__
     ##
-    def __init__(self, roundObj:"Round", leek:BoardAllie|RoundAllie):
+    def __init__(self, roundObj:Round, leek:BoardAllie | RoundAllie) -> None:
+        """Constructeur.
+
+        Args:
+            roundObj : le round auquel appartient le leekRound
+            leek :
+                - si c est un BoardLeek : cree le RoundLeek correspondant
+                - si c est un RoundLeek : clone le RoundLeek
+        """
         super().__init__(roundObj, leek)
 
-#############################################################################
+
+########################################################################################
 # RoundEnemy
-#############################################################################
+########################################################################################
 class RoundEnemy(RoundLeek):
+    """Caracteristiques variables d'un poireau enemy pendant un tour de jeu."""
 
     ##
     # __init__
     ##
-    # cas d un clonage
     @overload
-    def __init__(self, roundObj:"Round", leek:RoundEnemy) -> None: ...
-    # cas premier tour
+    def __init__(self, roundObj:Round, leek:RoundEnemy) -> None: ...
+    """Cas Clonage."""
     @overload
-    def __init__(self, roundObj:"Round", leek:BoardEnemy) -> None: ...
-    # cas normal
+    def __init__(self, roundObj:Round, leek:BoardEnemy) -> None: ...
+    """Cas du premier tour."""
     @overload
-    def __init__(self, roundObj:"Round", leek:BoardEnemy, myInter:list[InterCellInfo], centerInter:list[InterCellInfo], previousRoundEnemy:RoundEnemy) -> None: ...
+    def __init__(self, roundObj:Round, leek:BoardEnemy,
+                 myInter:list[InterCellInfo],
+                 centerInter:list[InterCellInfo],
+                 previousRoundEnemy:RoundEnemy) -> None: ...
+    """Cas Normal."""
 
-    def __init__(self, roundObj:"Round", leek:BoardEnemy|RoundEnemy, myInter:list[InterCellInfo]|None = None, centerInter:list[InterCellInfo]|None = None, previousRoundEnemy:RoundEnemy|None = None):
+    def __init__(self,
+                 roundObj:Round,
+                 leek:BoardEnemy | RoundEnemy,
+                 myInter:list[InterCellInfo] | None = None,
+                 centerInter:list[InterCellInfo] | None = None,
+                 previousRoundEnemy:RoundEnemy | None = None) -> None:
+        """Constructeur."""
         super().__init__(roundObj, leek)
-        # si c est un clonage ou le premier tour on a rien a faire tout est fait dans super
-        if previousRoundEnemy is not None and myInter is not None and centerInter is not None:
+        # si c est un clonage ou le premier tour on a rien a faire tout est fait dans
+        # super
+        if (previousRoundEnemy is not None and
+            myInter is not None and
+            centerInter is not None):
 
             # on met a jour le comportement de l enemy a partir de son etat precedent
             if previousRoundEnemy.currentCellId == self.currentCellId:
@@ -316,19 +436,15 @@ class RoundEnemy(RoundLeek):
                     self.moveState |= RoundLeek.MoveState.DECENTER
                 elif d1 < d2:
                     self.moveState |= RoundLeek.MoveState.CENTER
-            
-            if previousRoundEnemy.midLife < self.midLife: self.combatState |= RoundLeek.CombatState.HEAL
-            elif previousRoundEnemy.midLife > self.midLife: self.combatState |= RoundLeek.CombatState.ATTACKED
-            if self.appliedEffectByCategories[BoardEffect.Category.PROTECTION]: self.combatState |= RoundLeek.CombatState.PROTECT
-            if self.appliedEffectByCategories[BoardEffect.Category.BUFF]: self.combatState |= RoundLeek.CombatState.BUFF
-            if self.appliedEffectByCategories[BoardEffect.Category.DAMAGE]: self.combatState |= RoundLeek.CombatState.DAMAGED
-            if self.appliedEffectByCategories[BoardEffect.Category.DEBUFF]: self.combatState |= RoundLeek.CombatState.DEBUFF #TODO: gerer les debuff qui ne sont pas gerer par la category DEBUFF normale
+
+            self._updateCombatState(previousRoundEnemy)
 
 
 #############################################################################
 # RoundMe
 #############################################################################
 class RoundMe(RoundLeek):
+    """Caracteristiques variables de mon poireau pendant un tour de jeu."""
 
     relativeCenterCellId:int
     pathToCenter:list[int]
@@ -336,17 +452,26 @@ class RoundMe(RoundLeek):
     ##
     # __init__
     ##
-    # cas d un clonage
     @overload
-    def __init__(self, roundObj:"Round", leek:RoundMe) -> None: ...
-    # cas premier tour
+    def __init__(self, roundObj:Round, leek:RoundMe) -> None: ...
+    """Cas Clonage."""
     @overload
-    def __init__(self, roundObj:"Round", leek:BoardMe) -> None: ...
-    # cas normal
+    def __init__(self, roundObj:Round, leek:BoardMe) -> None: ...
+    """Cas du premier tour."""
     @overload
-    def __init__(self, roundObj:"Round", leek:BoardMe, centerInter:list[InterCellInfo], previousRoundMe:RoundMe, prevPreviousRoundMe:RoundMe) -> None: ...
+    def __init__(self, roundObj:Round, leek:BoardMe,
+                 centerInter:list[InterCellInfo],
+                 previousRoundMe:RoundMe,
+                 prevPreviousRoundMe:RoundMe) -> None: ...
+    """Cas Normal."""
 
-    def __init__(self, roundObj:"Round", leek:BoardMe|RoundMe, centerInter:list[InterCellInfo]|None = None, previousRoundMe:RoundMe|None = None, prevPreviousRoundMe:RoundMe|None = None):
+    def __init__(self,
+                 roundObj:Round,
+                 leek:BoardMe | RoundMe,
+                 centerInter:list[InterCellInfo] | None = None,
+                 previousRoundMe:RoundMe | None = None,
+                 prevPreviousRoundMe:RoundMe | None = None) -> None:
+        """Constructeur."""
         super().__init__(roundObj, leek)
         if isinstance(leek, RoundMe):
             # clonage
@@ -356,22 +481,19 @@ class RoundMe(RoundLeek):
             # premier tour ou cas normal
             self.relativeCenterCellId = -1
             self.pathToCenter = []
-        if previousRoundMe is not None and centerInter is not None and prevPreviousRoundMe is not None:
-            if previousRoundMe.midLife < self.midLife: self.combatState += RoundLeek.CombatState.HEAL
-            elif previousRoundMe.midLife > self.midLife: self.combatState += RoundLeek.CombatState.ATTACKED
-            if self.appliedEffectByCategories[BoardEffect.Category.PROTECTION]: self.combatState += RoundLeek.CombatState.PROTECT
-            if self.appliedEffectByCategories[BoardEffect.Category.BUFF]: self.combatState += RoundLeek.CombatState.BUFF
-            if self.appliedEffectByCategories[BoardEffect.Category.DAMAGE]: self.combatState += RoundLeek.CombatState.DAMAGED
-            if self.appliedEffectByCategories[BoardEffect.Category.DEBUFF]: self.combatState += RoundLeek.CombatState.DEBUFF #TODO: gerer les debuff qui ne sont pas gerer par la category DEBUFF normale
+        if (previousRoundMe is not None and
+            centerInter is not None and
+            prevPreviousRoundMe is not None):
+            self._updateCombatState(previousRoundMe)
 
             # previousRoundMe = etat a la fin du tour precedent
             # prevPreviousRoundMe = etat au debut du tour precedent
-            if prevPreviousRoundMe.currentCellId == self.currentCellId: 
+            if prevPreviousRoundMe.currentCellId == self.currentCellId:
                 self.moveState = RoundLeek.MoveState.NO_MOVE
             else:
                 d1 = centerInter[self.currentCellId].distance
                 d2 = centerInter[prevPreviousRoundMe.currentCellId].distance
                 if d1 > d2:
-                    self.moveState += RoundLeek.MoveState.DECENTER
+                    self.moveState |= RoundLeek.MoveState.DECENTER
                 elif d1 < d2:
-                    self.moveState += RoundLeek.MoveState.CENTER
+                    self.moveState |= RoundLeek.MoveState.CENTER
