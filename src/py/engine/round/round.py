@@ -78,7 +78,8 @@ class RealRound(Round):
                 self.roundMe.currentCellId
             ].interCellInfo
             for enemy in board.boardEnemies.values():
-                if not enemy.entity.alive: continue
+                if not enemy.entity.alive:
+                    continue
                 self.appendEnemy(RoundEnemy(self, enemy, myInter, centerInter,
                                             previousRound.roundEnemies[enemy.id]))
         else:
