@@ -12,7 +12,7 @@ strategy:Strategy = Strategy()
 ##
 # strategies
 ##
-from leekwars.src.py.strategies.basicstrategy.basicstrategy import BasicStrategy  # ruff: ignore[E402]
+from leekwars.src.py.strategies.basicstrategy import BasicStrategy  # ruff: ignore[E402]
 
 if BasicStrategy.isValide():
     strategy = BasicStrategy()
