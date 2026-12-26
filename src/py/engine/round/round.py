@@ -23,13 +23,13 @@ class Round(ABC):
     class Who(IntEnum):
         """Enum for whoHasMaxAOERange.
 
-        ME = -1
+        ME   = -1
         BOTH = 0
-        HIM = 1
+        HIM  = 1
         """
-        ME = -1
+        ME   = -1
         BOTH = 0
-        HIM = 1
+        HIM  = 1
 
     roundMe:RoundMe
     id:int

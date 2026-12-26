@@ -65,6 +65,7 @@ ignore = [
     "TD002", # Autorise les TODO: sans auteur
     "TD003", # Autorise les TODO sans lien vers un ticket
     "FIX002", # Autorise les FIXME: sans auteur
+    "E221", # Autorise les espaces multiples dans les assignations (ex: a  =  1)
 ]
 
 # Règles strictes pour les tests (autorise `assert` et les valeurs magiques dans tests/)
