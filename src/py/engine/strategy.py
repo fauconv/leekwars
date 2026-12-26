@@ -1,28 +1,41 @@
-#############################################################################
-# Strategy
-#############################################################################
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (c) 2026 FauconV
+
+"""Classe exemple pour créer une nouvelle strategie de combat."""
+
 from typing import Self
 
+
+########################################################################################
+# Strategy
+########################################################################################
 class Strategy:
-    """classe par defaut pour une strategie"""
+    """Classe par defaut pour une strategie."""
 
     ##
     # isValide
     ##
     @classmethod
     def isValide(cls: type[Self])  -> bool:
-        """renvoi True la strategie est toujours utilisable"""
+        """Renvoi True si la stratégie est utilisable pour ce combat.
+
+        Returns:
+            Toujours True, car la stratégie par défaut est toujours utilisable.
+        """
         return True
 
     ##
     # __init__
     ##
     def __init__(self) -> None:
-       """initiation de la strategie"""
+        """Initiation de la strategie.
+
+        On ne fait rien car la stratégie par défaut ne nécessite pas d'initialisation.
+        """
 
     ##
     # apply
     ##
-    def apply(self) -> None:
-        """execute la strategy en utilisant le moteur"""
-        Fight.me.say("Je n'ai pas été codé pour ce mode de combat alors je ne fais rien !")
+    def apply(self) -> None:  # ruff: ignore[PLR6301]
+        """Execute la strategy en utilisant le moteur."""
+        Fight.me.say("Je n'ai pas été codé pour ce mode de combat. Je ne ferai rien !")

@@ -21,7 +21,7 @@ class GameNoDebug:
     def __new__(cls:type[Self], *_args:object, **_kwargs:object) -> Self:
         """Bloque l'instantiation.
 
-        La classe ne peut pas etre instancie. Toutes les methodes sont des methodes de 
+        La classe ne peut pas etre instancie. Toutes les methodes sont des methodes de
         classe.
 
         Raises:

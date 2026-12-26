@@ -1,18 +1,18 @@
 # SPDX-License-Identifier: GPL-2.0-only
 # Copyright (c) 2026 FauconV
 
-from leekwars.src.py.engine import *
+from typing import Self
+
+from leekwars.src.py.engine import Board, BoardEffect, BoardEnemy, RoundEnemy, RoundMe
 from leekwars.src.py.gamedebug import GD
 from leekwars.src.py.utils.functions import dictfirst
-
-from typing import Self
 
 
 #############################################################################
 # BasicStrategy
 #############################################################################
 class BasicStrategy(Strategy):
-    """implementation d'une strategie simple"""
+    """Implementation d'une strategie simple."""
 
     boardEnemy:BoardEnemy
 
@@ -21,30 +21,32 @@ class BasicStrategy(Strategy):
     ##
     @classmethod
     def isValide(cls: type[Self]) -> bool:
-        """Refuse les matchs avec plus de 2 jours ou avec des BULB"""
+        """Refuse les matchs avec plus de 2 jours ou avec des BULB.
+
+        Returns:
+            True si la stratégie est utilisable pour ce combat.
+        """
         if len(Board.boardEnemies) > 1:
             return False
-        en:BoardEnemy|None = dictfirst(Board.boardEnemies)
-        return not en is None and not en.toolsByCategory[BoardEffect.Category.BULB]
-
+        en:BoardEnemy | None = dictfirst(Board.boardEnemies)
+        return en is not None and not en.toolsByCategory[BoardEffect.Category.BULB]
 
     ##
     # __init__
     ##
     def __init__(self) -> None:
-        """initiation de la strategie"""
-        en:BoardEnemy|None = dictfirst(Board.boardEnemies)
-        if not en is None:  # toujours vrai en debut de partie
+        """Initiation de la strategie."""
+        en:BoardEnemy | None = dictfirst(Board.boardEnemies)
+        if en is not None:  # toujours vrai en debut de partie
             self.boardEnemy = en
-        
+
     ##
     # apply
     ##
     def apply(self) -> None:
-        """execute la strategy en utilisant le moteur"""
+        """Execute la strategy en utilisant le moteur."""
         roundMe:RoundMe = Board.currentRound.roundMe
         roundEnemy:RoundEnemy = Board.currentRound.roundEnemies[self.boardEnemy.id]
         myCurrentCellId:int = roundMe.currentCellId
         enemyCurrentCellId:int = roundEnemy.currentCellId
         myEntity:Me = Board.me.entity
-
