@@ -28,8 +28,10 @@ Debug.mark([cell.id for cell in Board.boardCells if cell.isDeadEnd],Color.BROWN,
 ##
 def turn() -> None:
     """Pour chaque tour."""
-    if not Board.firstRound:
+    if Board.isFirstRound:
+        strategy.firstTurn()
+    else:
         Board.update()
-    strategy.apply()
+        strategy.otherTurn()
     Board.clean()
     GD.display()

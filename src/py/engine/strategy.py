@@ -34,8 +34,14 @@ class Strategy:
         """
 
     ##
-    # apply
+    # firstTurn
     ##
-    def apply(self) -> None:  # ruff: ignore[PLR6301]
-        """Execute la strategy en utilisant le moteur."""
+    def firstTurn(self) -> None:  # ruff: ignore[PLR6301]
+        """Execute la strategy du premier tour en utilisant le moteur."""
         Fight.me.say("Je n'ai pas été codé pour ce mode de combat. Je ne ferai rien !")
+    
+    ##
+    # otherTurn
+    ##
+    def otherTurn(self) -> None:  # ruff: ignore[PLR6301]
+        """Execute la strategy des tours suivant en utilisant le moteur."""
