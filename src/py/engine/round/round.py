@@ -162,7 +162,7 @@ class RealRound(Round):
     # __str__
     ##
     def __str__(self) -> str:
-        """Les objets de engine renvoi aux moins leur nom et leur id"""
+        """Les objets de engine renvoi aux moins leur nom et leur id."""  # ruff: ignore[DOC201]
         return f"{self.__class__.__name__}: {self.id}"
 
 
