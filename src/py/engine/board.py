@@ -74,7 +74,7 @@ class _Board:
         interCellNone:InterCellInfo = InterCellInfo(_Board.MAX_DISTANCE)
         for cellId in range(_Board.NB_CELLS):
             mod18:int = (cellId % _Board.MAX_DISTANCE) % _Board.MAX_COORD
-            x:int = mod18 - (_Board.NB_CELLS + 1 - cellId) // _Board.MAX_DISTANCE
+            x:int = mod18 - (_Board.NB_CELLS - 1 - cellId) // _Board.MAX_DISTANCE
             y:int = cellId // _Board.MAX_DISTANCE - mod18
             boardCell:BoardCell = BoardCell(x, y, cellId, _Board.NB_CELLS,
                                             interCellNone)
