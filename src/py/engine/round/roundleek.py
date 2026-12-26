@@ -6,7 +6,7 @@ from __future__ import annotations
 from abc import ABC
 from copy import deepcopy
 from enum import IntFlag
-from leekwars.src.py.utils.functions import dictpush
+from leekwars.src.py.utils import dictpush, SET_WEAPON_COST
 from typing import TYPE_CHECKING, overload
 
 from ..boardeffect import BoardEffect
@@ -445,9 +445,10 @@ class RoundEnemy(RoundLeek):
 #############################################################################
 class RoundMe(RoundLeek):
     """Caracteristiques variables de mon poireau pendant un tour de jeu."""
-
+    
     relativeCenterCellId:int
     pathToCenter:list[int]
+    me:Me
 
     ##
     # __init__
@@ -477,10 +478,12 @@ class RoundMe(RoundLeek):
             # clonage
             self.relativeCenterCellId = leek.relativeCenterCellId
             self.pathToCenter = leek.pathToCenter.copy()
+            self.me = leek.me
         else:
             # premier tour ou cas normal
             self.relativeCenterCellId = -1
             self.pathToCenter = []
+            self.me = leek.entity
         if (previousRoundMe is not None and
             centerInter is not None and
             prevPreviousRoundMe is not None):
@@ -497,3 +500,14 @@ class RoundMe(RoundLeek):
                     self.moveState |= RoundLeek.MoveState.DECENTER
                 elif d1 < d2:
                     self.moveState |= RoundLeek.MoveState.CENTER
+
+    ##
+    # setWeaponUpdate
+    ##
+    def setWeaponUpdate(self,weaponId:int):
+        """racourcis pour setWeapon + update round"""
+        self.me.setWeapon(weaponId)
+        self.minTP -= SET_WEAPON_COST
+        self.maxTP -= SET_WEAPON_COST
+        self.midTP -= SET_WEAPON_COST
+        self.roundWeapon = self.roundWeapons[weaponId]

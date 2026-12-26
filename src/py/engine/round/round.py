@@ -70,7 +70,7 @@ class RealRound(Round):
         # add me et enemies
         if previousRound is not None and prevPreviousRound is not None:
             centerInter:list[InterCellInfo] = board.centerBoardCell.interCellInfo
-            self.roundMe = RoundMe(self, board.me, centerInter, previousRound.roundMe,
+            self.roundMe = RoundMe(self, board.boardMe, centerInter, previousRound.roundMe,
                                     prevPreviousRound.roundMe)
             self.roundLeeksOnCell[self.roundMe.currentCellId] = self.roundMe
             self.maxAOERange = self.roundMe.maxAOERange
@@ -83,7 +83,7 @@ class RealRound(Round):
                 self.appendEnemy(RoundEnemy(self, enemy, myInter, centerInter,
                                             previousRound.roundEnemies[enemy.id]))
         else:
-            self.roundMe = RoundMe(self, board.me)
+            self.roundMe = RoundMe(self, board.boardMe)
             self.roundLeeksOnCell[self.roundMe.currentCellId] = self.roundMe
             self.maxAOERange = self.roundMe.maxAOERange
             for enemy in board.boardEnemies.values():
