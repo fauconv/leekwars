@@ -3,7 +3,14 @@
 
 from typing import Self
 
-from leekwars.src.py.engine import Board, BoardEffect, BoardEnemy, RoundEnemy, RoundMe
+from leekwars.src.py.engine import (
+    Board, 
+    BoardEffect, 
+    BoardEnemy, 
+    RoundEnemy, 
+    RoundMe,
+    Strategy,
+)
 from leekwars.src.py.gamedebug import GD
 from leekwars.src.py.utils.functions import dictfirst
 
