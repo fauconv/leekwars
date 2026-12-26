@@ -14,14 +14,14 @@ from leekwars.src.py.engine import (
 from leekwars.src.py.gamedebug import GD
 from leekwars.src.py.utils.functions import dictfirst
 
+from .firstroundmixin import FirstRoundMixin
+
 
 #############################################################################
 # BasicStrategy
 #############################################################################
-class BasicStrategy(Strategy):
+class BasicStrategy(FirstRoundMixin, Strategy):
     """Implementation d'une strategie simple."""
-
-    boardEnemy:BoardEnemy
 
     ##
     # isValide
@@ -48,10 +48,10 @@ class BasicStrategy(Strategy):
             self.boardEnemy = en
 
     ##
-    # apply
+    # otherTurn
     ##
-    def apply(self) -> None:
-        """Execute la strategy en utilisant le moteur."""
+    def otherTurn(self) -> None:  # ruff: ignore[PLR6301]
+        """Execute la strategy des tours suivant en utilisant le moteur."""
         roundMe:RoundMe = Board.currentRound.roundMe
         roundEnemy:RoundEnemy = Board.currentRound.roundEnemies[self.boardEnemy.id]
         myCurrentCellId:int = roundMe.currentCellId

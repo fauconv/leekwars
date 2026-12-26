@@ -21,8 +21,8 @@ class _Board:
     NB_CELLS:Final[int] = 613  # 35*35/2+0.5
 
     boardCellFromXY:dict[tuple[int, int], BoardCell]
-    firstRound:bool
-    secondRound:bool
+    isFirstRound:bool
+    isSecondRound:bool
     maxAOERange:int
     boardCells:list[BoardCell]
     centerBoardCell:BoardCell
@@ -41,8 +41,8 @@ class _Board:
     ##
     def __init__(self) -> None:
 
-        self.firstRound = True
-        self.secondRound = False
+        self.isFirstRound = True
+        self.isSecondRound = False
         self.boardCells = []
         self.boardCellFromXY = {}
 
@@ -120,11 +120,11 @@ class _Board:
     ##
     def clean(self) -> None:
         """A appeler en fin de tour pour nettoyer le board."""
-        if self.firstRound:
-            self.firstRound = False
-            self.secondRound = True
+        if self.isFirstRound:
+            self.isFirstRound = False
+            self.isSecondRound = True
         else:
-            self.secondRound = False
+            self.isSecondRound = False
         pass  # TODO: netoyer le cache des intercell
 
 
