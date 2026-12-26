@@ -1,17 +1,18 @@
 # SPDX-License-Identifier: GPL-2.0-only
 # Copyright (c) 2026 FauconV
 
+"""Package contenant une strategie simple pour du 1 contre 1."""
+
 from typing import Self
 
 from leekwars.src.py.engine import (
-    Board, 
-    BoardEffect, 
-    BoardEnemy, 
-    RoundEnemy, 
+    Board,
+    BoardEffect,
+    BoardEnemy,
+    RoundEnemy,
     RoundMe,
     Strategy,
 )
-from leekwars.src.py.gamedebug import GD
 from leekwars.src.py.utils.functions import dictfirst
 
 from .firstroundmixin import FirstRoundMixin
@@ -50,7 +51,7 @@ class BasicStrategy(FirstRoundMixin, Strategy):
     ##
     # otherTurn
     ##
-    def otherTurn(self) -> None:  # ruff: ignore[PLR6301]
+    def otherTurn(self) -> None:
         """Execute la strategy des tours suivant en utilisant le moteur."""
         roundMe:RoundMe = Board.currentRound.roundMe
         roundEnemy:RoundEnemy = Board.currentRound.roundEnemies[self.boardEnemy.id]

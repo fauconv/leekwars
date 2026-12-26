@@ -1,20 +1,16 @@
 # SPDX-License-Identifier: GPL-2.0-only
 # Copyright (c) 2026 FauconV
 
-from leekwars.src.py.engine import (
-    Board, 
-    BoardEffect, 
-    BoardEnemy, 
-    RoundEnemy, 
-    RoundMe,
-    Strategy,
-)
+"""mixin de basics strategy, gérant le premier tour."""
+
+from leekwars.src.py.engine import Board, BoardEnemy, RoundEnemy, RoundMe
 
 
 #############################################################################
-# BasicStrategy
+# FirstRoundMixin
 #############################################################################
-class FirstRoundMixin():
+class FirstRoundMixin:
+    """mixin de basics strategy, gérant le premier tour."""
 
     boardEnemy:BoardEnemy
 
@@ -28,4 +24,3 @@ class FirstRoundMixin():
         myCurrentCellId:int = roundMe.currentCellId
         enemyCurrentCellId:int = roundEnemy.currentCellId
         myEntity:Me = Board.me.entity
-    
