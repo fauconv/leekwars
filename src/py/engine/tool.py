@@ -151,6 +151,7 @@ class Tool(ABC):
 class WeaponTool(Tool):
     """encapsulation d un weapon"""
     item:Weapon  # pyright: ignore[reportIncompatibleVariableOverride]
+
     def __init__(self, weapon:Weapon, owner:"BoardLeek"):
         self.isChip = False
         self.cooldown = 0

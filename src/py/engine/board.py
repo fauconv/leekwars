@@ -16,9 +16,9 @@ class _Board:
     """Plateau du jeu."""
 
     MAX_DISTANCE:Final[int] = 35  # 2*17+1
-    MAX_COORD:Final[int] = 18
-    MIN_COORD:Final[int] = -17
-    NB_CELLS:Final[int] = 613  # 35*35/2+0.5
+    MAX_COORD:Final[int]    = 18
+    MIN_COORD:Final[int]    = -17
+    NB_CELLS:Final[int]     = 613  # 35*35/2+0.5
 
     boardCellFromXY:dict[tuple[int, int], BoardCell]
     isFirstRound:bool
@@ -27,8 +27,7 @@ class _Board:
     boardCells:list[BoardCell]
     centerBoardCell:BoardCell
 
-    me:BoardMe
-    myId:int
+    boardMe:BoardMe
     myTurnOrder:int
     boardEnemies:dict[int,BoardEnemy]
     boardAllies:dict[int,BoardAllie]
@@ -48,10 +47,9 @@ class _Board:
 
         # creation de me
         # attention me.id = 0 != me.entity.id
-        self.me = BoardMe()
-        self.myId = self.me.id
-        self.myTurnOrder = self.me.turnOrder
-        self.maxAOERange = self.me.maxAOERange
+        self.boardMe = BoardMe()
+        self.myTurnOrder = self.boardMe.turnOrder
+        self.maxAOERange = self.boardMe.maxAOERange
 
         # creation des Ennemies
         # attention BoardEnemy.id = 0 != BoardEnemy.entity.id

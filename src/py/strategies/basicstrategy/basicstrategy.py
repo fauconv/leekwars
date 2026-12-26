@@ -57,4 +57,4 @@ class BasicStrategy(FirstRoundMixin, Strategy):
         roundEnemy:RoundEnemy = Board.currentRound.roundEnemies[self.boardEnemy.id]
         myCurrentCellId:int = roundMe.currentCellId
         enemyCurrentCellId:int = roundEnemy.currentCellId
-        myEntity:Me = Board.me.entity
+        myEntity:Me = Board.boardMe.entity
