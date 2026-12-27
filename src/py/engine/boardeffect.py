@@ -1,16 +1,25 @@
-#############################################################################
-# BoardEffect
-#############################################################################
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (c) 2026 FauconV
+
+"""Encapsulation d un effet d'un tool."""
+
 from __future__ import annotations
-from typing import TYPE_CHECKING, Final, Self
+
 from enum import StrEnum
+from typing import TYPE_CHECKING, Final, Self
+
 if TYPE_CHECKING:
     from .tool import Tool
 
+
+########################################################################################
+# BoardEffect
+########################################################################################
 class BoardEffect:
-    """ encapsule Feature"""
+    """Encapsule Feature."""
 
     class Category(StrEnum):
+        """Enumeration des categories d effets."""
         DAMAGE     = "CategoryDAMAGE"
         PROTECTION = "CategoryPROTECTION"
         HEAL       = "CategoryHEAL"
@@ -31,7 +40,7 @@ class BoardEffect:
         ("Effect.ABSOLUTE_SHIELD",Category.PROTECTION,"EffectAbsoluteShield"),
         ("Effect.BUFF_MP",Category.MP_BUFF,"EffectBuffMP"),
         ("Effect.BUFF_TP",Category.BUFF,"EffectBuffTP"),
-        ("Effect.DEBUFF",Category.OTHER,"EffectDefault"), # TODO: Effect.DEBUFF
+        ("Effect.DEBUFF",Category.OTHER,"EffectDefault"),  # TODO: Effect.DEBUFF
         ("Effect.TELEPORT",Category.MOVE,"EffectDefault"),
         ("Effect.INVERT",Category.MOVE,"EffectDefault"),
         ("Effect.BOOST_MAX_LIFE",Category.BUFF,"EffectBoostMaxLife"),
@@ -51,14 +60,14 @@ class BoardEffect:
         ("Effect.VULNERABILITY",Category.DEBUFF,"EffectVulnerability"),
         ("Effect.ABSOLUTE_VULNERABILITY",Category.DEBUFF,"EffectAbsoluteVulnerability"),
         ("Effect.LIFE_DAMAGE",Category.DAMAGE,"EffectLifeDamage"),
-        ("Effect.STEAL_ABSOLUTE_SHIELD",Category.OTHER,"EffectDefault"), # TODO: Effect.STEAL_ABSOLUTE_SHIELD
+        ("Effect.STEAL_ABSOLUTE_SHIELD",Category.OTHER,"EffectDefault"),  # TODO: effect
         ("Effect.NOVA_DAMAGE",Category.BUFF,"EffectNovaDamage"),
         ("Effect.RAW_BUFF_MP",Category.MP_BUFF,"EffectRawBuffMP"),
         ("Effect.RAW_BUFF_TP",Category.BUFF,"EffectRawBuffTP"),
         ("Effect.POISON_TO_SCIENCE",Category.OTHER,"EffectDefault"),
         ("Effect.DAMAGE_TO_ABSOLUTE_SHIELD",Category.OTHER,"EffectDefault"),
         ("Effect.DAMAGE_TO_STRENGTH",Category.OTHER,"EffectDefault"),
-        ("Effect.NOVA_DAMAGE_TO_MAGIC",Category.OTHER,"EffectDefault"), 
+        ("Effect.NOVA_DAMAGE_TO_MAGIC",Category.OTHER,"EffectDefault"),
         ("Effect.RAW_ABSOLUTE_SHIELD",Category.PROTECTION,"EffectRawAbsoluteShield"),
         ("Effect.RAW_BUFF_STRENGTH",Category.BUFF,"EffectRawBuffStrength"),
         ("Effect.RAW_BUFF_MAGIC",Category.BUFF,"EffectRawBuffMagic"),
@@ -85,7 +94,7 @@ class BoardEffect:
         ("Effect.EXASPERATION", Category.OTHER,"EffectDefault"),
         ("Effect.STEAL_LIFE", Category.OTHER, "EffectDefault"),
         ("Effect.MULTIPLY_STATS",Category.OTHER,"EffectDefault"),
-        ("Effect.DAMAGE_TO_RESISTANCE",Category.OTHER,"EffectDefault"), # passif
+        ("Effect.DAMAGE_TO_RESISTANCE",Category.OTHER,"EffectDefault"),  # passif
         ("Effect.SUPERINFECTION",Category.OTHER,"EffectDefault"),
         ("Effect.RAW_SHACKLE_STRENGTH",Category.OTHER,"EffectDefault")
     )
@@ -110,19 +119,21 @@ class BoardEffect:
 
     simulateUseFunction:str
 
-    owner:"Tool"
+    owner:Tool
 
     ##
     # checkData
     ##
     @classmethod
     def checkData(cls: type[Self]) -> None:
-        """Verifie si tous les effets du jeu sont bien coder dans le moteur"""
+        """Verifie si tous les effets du jeu sont bien coder dans le moteur."""
         effectList:list[int] = Effect.getAll()
         for effectType in effectList:
             if effectType >= len(cls.TYPE_TRANSLATOR):
-                Debug.log(f"BoardEffect.checkData: type ({effectType}) inconnu",Color.RED)
-                Registers.set(f"({effectType}) BoardEffect.checkData", f"type ({effectType}) inconnu")
+                Debug.log(f"BoardEffect.checkData: type ({effectType}) inconnu",
+                          Color.RED)
+                Registers.set(f"({effectType}) BoardEffect.checkData",
+                              f"type ({effectType}) inconnu")
             else:
                 Debug.log(cls.TYPE_TRANSLATOR[effectType][0])
 
@@ -130,30 +141,39 @@ class BoardEffect:
     # __init__
     # effectArray : [0:type, 1:min, 2:max, 3:turns, 4:targets, 5:modifiers]
     ##
-    def __init__(self, effectArray:Feature, owner:"Tool") -> None:
+    def __init__(self, effectArray:Feature, owner:Tool) -> None:
+        """Constructeur de la classe BoardEffect."""
         self.owner = owner
-        (self.effectType, self.minEffect, self.maxEffect, self.turns, targets, modifiers) = effectArray.raw
+        (self.effectType,
+         self.minEffect,
+         self.maxEffect,
+         self.turns,
+         targets,
+         modifiers) = effectArray.raw
         if self.effectType >= len(self.TYPE_TRANSLATOR):
-            Debug.log(f"BoardEffect.__init__: type ({self.effectType}) inconnu",Color.RED)
-            Registers.set(f"({self.effectType}) BoardEffect.__init__", f"type ({self.effectType}) inconnu")
+            Debug.log(f"BoardEffect.__init__: type ({self.effectType}) inconnu",
+                      Color.RED)
+            Registers.set(f"({self.effectType}) BoardEffect.__init__",
+                          f"type ({self.effectType}) inconnu")
             self.effectType = 0
         self.category = self.TYPE_TRANSLATOR[self.effectType][1]
         self.simulateUseFunction = self.TYPE_TRANSLATOR[self.effectType][2]
-        self.midEffect = round((self.minEffect+self.maxEffect)/2)
-        self.targetAllie     = (targets & Effect.Target.ALLIES) > 0;
-        self.targetCaster    = (targets & Effect.Target.CASTER) > 0;
-        self.targetEnemy     = (targets & Effect.Target.ENEMIES) > 0;
-        self.targetNonSummon = (targets & Effect.Target.NON_SUMMONS) > 0;
-        self.targetSummon    = (targets & Effect.Target.SUMMONS) > 0;
-        self.modIred   = (modifiers & Effect.Modifier.IRREDUCTIBLE) > 0;
-        self.modMulti  = (modifiers & Effect.Modifier.MULTIPLIED_BY_TARGETS) > 0;
-        self.modNoRep  = (modifiers & Effect.Modifier.NOT_REPLACEABLE) > 0;
-        self.modOnCast = (modifiers & Effect.Modifier.ON_CASTER) > 0;
-        self.modStack  = (modifiers & Effect.Modifier.STACKABLE) > 0;
+        self.midEffect = round((self.minEffect + self.maxEffect) / 2)
+        self.targetAllie     = (targets & Effect.Target.ALLIES) > 0
+        self.targetCaster    = (targets & Effect.Target.CASTER) > 0
+        self.targetEnemy     = (targets & Effect.Target.ENEMIES) > 0
+        self.targetNonSummon = (targets & Effect.Target.NON_SUMMONS) > 0
+        self.targetSummon    = (targets & Effect.Target.SUMMONS) > 0
+        self.modIred   = (modifiers & Effect.Modifier.IRREDUCTIBLE) > 0
+        self.modMulti  = (modifiers & Effect.Modifier.MULTIPLIED_BY_TARGETS) > 0
+        self.modNoRep  = (modifiers & Effect.Modifier.NOT_REPLACEABLE) > 0
+        self.modOnCast = (modifiers & Effect.Modifier.ON_CASTER) > 0
+        self.modStack  = (modifiers & Effect.Modifier.STACKABLE) > 0
         self.feature = effectArray
 
     ##
     # __str__
     ##
     def __str__(self) -> str:
-        return f"{self.TYPE_TRANSLATOR[self.effectType][0]}: {self.category} min:{self.minEffect} max:{self.maxEffect} mid:{self.midEffect}"
+        """Les objets de engine renvoi aux moins leur nom et leur id."""  # ruff: ignore[DOC201]
+        return f"{self.TYPE_TRANSLATOR[self.effectType][0]}: {self.category} min:{self.minEffect} max:{self.maxEffect} mid:{self.midEffect}"  # ruff: ignore[E501]

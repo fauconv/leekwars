@@ -7,16 +7,15 @@ from leekwars.src.py.engine import (
     Board,
     BoardEnemy,
     BoardMe,
-    RoundEnemy,
     RoundMe,
     RoundWeapon,
 )
 from leekwars.src.py.utils import dictfirst
 
 
-#############################################################################            
+########################################################################################
 # FirstRoundMixin
-#############################################################################
+########################################################################################
 class FirstRoundMixin:
     """Mixin de basics strategy, gérant le premier tour."""
 
@@ -29,11 +28,11 @@ class FirstRoundMixin:
         """Premier tour."""
         roundMe:RoundMe = Board.currentRound.roundMe
         boardMe:BoardMe = Board.boardMe
-        myEntity:Me = roundMe.entity
 
         # choix de l arme
         weapon:Weapon | None = None
-        if self.boardEnemy.maxWeaponRange <= 5 and Weapon.shotgun in boardMe.weaponTools:
+        if (self.boardEnemy.maxWeaponRange <= Weapon.shotgun.maxRange and
+            Weapon.shotgun in boardMe.weaponTools):
             weapon = Weapon.shotgun
         elif Weapon.magnum in boardMe.weaponTools:
             weapon = Weapon.magnum
@@ -41,14 +40,14 @@ class FirstRoundMixin:
         if weapon is not None:
             roundMe.setWeaponUpdate(roundMe.roundWeapons[weapon])
         else:
-            roundWeapon:RoundWeapon|None = dictfirst(roundMe.roundWeapons)
+            roundWeapon:RoundWeapon | None = dictfirst(roundMe.roundWeapons)
             if roundWeapon is not None:
                 roundMe.setWeaponUpdate(roundWeapon)
-                Debug.log(f"FirstRoundMixin.firstTurn: Weapon({roundWeapon.item.name}) nom prévu par la stratégie.")
-                Registers.set(f"({roundWeapon.item.name}) FirstRoundMixin.firstTurn",f"Weapon({roundWeapon.item.name}) nom prévu par la stratégie.")
+                Debug.log(f"FirstRoundMixin.firstTurn: Weapon({roundWeapon.item.name}) nom prévu par la stratégie.")  # ruff: ignore[E501]
+                Registers.set(f"({roundWeapon.item.name}) FirstRoundMixin.firstTurn",f"Weapon({roundWeapon.item.name}) nom prévu par la stratégie.")  # ruff: ignore[E501]
             else:
-                Debug.log(f"FirstRoundMixin.firstTurn: Pas d'arme.")
+                Debug.log("FirstRoundMixin.firstTurn: Pas d'arme.")
                 Registers.set("FirstRoundMixin.firstTurn", "Pas d'arme.")
-        relativeCenter:Cell|None  = roundMe.getRelativeCenter()
+        relativeCenter:Cell | None  = roundMe.getRelativeCenter()
         if relativeCenter is not None:
-            roundMe.moveTowardUpdate(relativeCenter)        
+            roundMe.moveTowardUpdate(relativeCenter)

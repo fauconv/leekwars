@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-only
 # Copyright (c) 2026 FauconV
-from typing import Final
 
-"""Constantes oubliées par Leekwars"""
+"""Constantes oubliées par Leekwars."""
+
+from typing import Final
 
 SET_WEAPON_COST:Final[int] = 1

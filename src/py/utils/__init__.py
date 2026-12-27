@@ -3,7 +3,7 @@
 
 """Package utilitaire pour leekwars."""
 
-from .functions import dictfirst, dictpush
 from .constants import SET_WEAPON_COST
+from .functions import dictfirst, dictpush
 
-__all__ = ["dictfirst", "dictpush", "SET_WEAPON_COST"]
+__all__ = ["SET_WEAPON_COST", "dictfirst", "dictpush"]

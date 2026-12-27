@@ -55,6 +55,3 @@ class BasicStrategy(FirstRoundMixin, Strategy):
         """Execute la strategy des tours suivant en utilisant le moteur."""
         roundMe:RoundMe = Board.currentRound.roundMe
         roundEnemy:RoundEnemy = Board.currentRound.roundEnemies[self.boardEnemy.entity]
-        myCurrentCellId:int = roundMe.currentCellId
-        enemyCurrentCellId:int = roundEnemy.currentCellId
-        myEntity:Me = Board.boardMe.entity

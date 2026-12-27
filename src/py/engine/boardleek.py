@@ -1,11 +1,18 @@
-#############################################################################
-# BoardLeek
-#############################################################################
-from abc import ABC
-from .tool import WeaponTool, ChipTool, Tool, BoardEffect
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (c) 2026 FauconV
 
+"""Encapsulation des caracteristiques d'un poireau sur le plateau de jeu."""
+
+from abc import ABC
+
+from .tool import BoardEffect, ChipTool, Tool, WeaponTool
+
+
+########################################################################################
+# BoardLeek
+########################################################################################
 class BoardLeek(ABC):
-    """Caracteristiques fixes d'un poireau pendant un toute la partie."""
+    """Caracteristiques fixes d'un poireau pendant un tour."""
 
     name:str
     turnOrder:int
@@ -27,7 +34,8 @@ class BoardLeek(ABC):
     ##
     # __init__
     ##
-    def __init__(self, leek:Entity | Me):
+    def __init__(self, leek:Entity | Me) -> None:
+        """Constructeur de la classe BoardLeek."""
         self.turnOrder = leek.turnOrder
         self.name = leek.name
         self.entity = leek
@@ -37,14 +45,15 @@ class BoardLeek(ABC):
         self.chipTools = {}
         self.needsLos = True
         self.toolsByCategory = {category: [] for category in BoardEffect.Category}
-    
+
         weapons:list[Weapon] = leek.weapons
         for weapon in weapons:
             weaponTool:WeaponTool = WeaponTool(weapon, self)
             self.weaponTools[weaponTool.item] = weaponTool
             for category in weaponTool.categories:
                 self.toolsByCategory[category].append(weaponTool)
-            if BoardEffect.Category.DAMAGE in weaponTool.categories and weaponTool.maxAOERange > self.maxAOERange:
+            if (BoardEffect.Category.DAMAGE in weaponTool.categories and
+                weaponTool.maxAOERange > self.maxAOERange):
                 self.maxWeaponRange = self.maxAOERange = weaponTool.maxAOERange
             self.needsLos = weaponTool.needsLos and self.needsLos
         chips:list[Chip] = leek.chips
@@ -53,7 +62,8 @@ class BoardLeek(ABC):
             self.chipTools[chipTool.item] = chipTool
             for category in chipTool.categories:
                 self.toolsByCategory[category].append(chipTool)
-            if BoardEffect.Category.DAMAGE in chipTool.categories and chipTool.maxAOERange > self.maxAOERange:
+            if (BoardEffect.Category.DAMAGE in chipTool.categories and
+                chipTool.maxAOERange > self.maxAOERange):
                 self.maxAOERange = chipTool.maxAOERange
             self.needsLos = chipTool.needsLos and self.needsLos
 
@@ -61,19 +71,23 @@ class BoardLeek(ABC):
     # __str__
     ##
     def __str__(self) -> str:
+        """Les objets de engine renvoi aux moins leur nom et leur id."""  # ruff: ignore[DOC201]
         return f"{self.__class__.__name__} : ({self.name}) maxAOE: {self.maxAOERange}"
 
-#############################################################################
+
+########################################################################################
 # BoardMe
-#############################################################################
+########################################################################################
 class BoardMe(BoardLeek):
-    """Encapsule un Me"""
+    """Encapsule un Me."""
+
     entity:Me  # pyright: ignore[reportIncompatibleVariableOverride]
 
     ##
     # __init__
     ##
-    def __init__(self):
+    def __init__(self) -> None:
+        """Constructeur de la classe BoardMe."""
         self.isMe     = True
         self.isAllie  = True
         self.isEnemy  = False
@@ -81,17 +95,20 @@ class BoardMe(BoardLeek):
         super().__init__(Fight.me)
         self.playBeforeMe = False
 
-#############################################################################
+
+########################################################################################
 # BoardEnemy
-#############################################################################
+########################################################################################
 class BoardEnemy(BoardLeek):
-    """Encapsule un Leek ennemi"""
+    """Encapsule un Leek ennemi."""
+
     entity:Entity  # pyright: ignore[reportIncompatibleVariableOverride]
 
     ##
     # __init__
     ##
-    def __init__(self, leek:Entity, myTurnOrder:int):
+    def __init__(self, leek:Entity, myTurnOrder:int) -> None:
+        """Constructeur de la classe BoardEnemy."""
         self.isMe     = False
         self.isAllie  = False
         self.isEnemy  = True
@@ -99,17 +116,20 @@ class BoardEnemy(BoardLeek):
         super().__init__(leek)
         self.playBeforeMe = self.turnOrder < myTurnOrder
 
-#############################################################################
+
+########################################################################################
 # BoardAllie
-#############################################################################
+########################################################################################
 class BoardAllie(BoardLeek):
-    """Encapsule un Leek allie"""
+    """Encapsule un Leek allie."""
+
     entity:Entity  # pyright: ignore[reportIncompatibleVariableOverride]
 
     ##
     # __init__
     ##
-    def __init__(self, leek:Entity, myTurnOrder:int):
+    def __init__(self, leek:Entity, myTurnOrder:int) -> None:
+        """Constructeur de la classe BoardAllie."""
         self.isMe     = False
         self.isAllie  = True
         self.isEnemy  = False

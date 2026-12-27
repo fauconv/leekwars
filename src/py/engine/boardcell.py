@@ -1,13 +1,18 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (c) 2026 FauconV
 
-#############################################################################
-# BoardCell
-#############################################################################
+"""Cellule du plateau de jeu."""
+
 from __future__ import annotations
-from typing import Final, overload
-    
 
+from typing import Final, overload
+
+
+########################################################################################
+# BoardCell
+########################################################################################
 class BoardCell:
-    """encapsule Cell pour le calcul des voisins"""
+    """Encapsule Cell pour le calcul des voisins."""
 
     XY_DIRECTION:Final[dict[str,tuple[int,int]]] = {
         "top":(0,-1),
@@ -48,9 +53,18 @@ class BoardCell:
     ##
     # __init__
     ##
-    def __init__(self, x:int, y:int, id:int, nbCells:int, interCellNone:InterCellInfo) -> None:
-        """Attention on n initialise pas les neighbors ici, ni les interCellInfo. Il faut appeler init2 droit derriere"""
-        self.id = id
+    def __init__(self,
+                 x:int,
+                 y:int,
+                 cellId:int,
+                 nbCells:int,
+                 interCellNone:InterCellInfo) -> None:
+        """Premiere partie de l'initialisation d'une cellule du plateau de jeu.
+
+        Attention on n initialise pas les neighbors ici, ni les interCellInfo.
+        Il faut appeler init2 droit derriere.
+        """
+        self.id = cellId
         self.x = x
         self.y = y
         self.cell = Field.cellFromXY(x, y)
@@ -58,69 +72,81 @@ class BoardCell:
         self.neighbors = {}
         self.interCellInfo = [interCellNone] * nbCells
 
-        
-    
     ##
     # init
     ##
-    def init(self, cellFromXY:dict[tuple[int, int], BoardCell], cells:list[BoardCell], maxAOERange:int) -> None:
+    def init(self,
+             cellFromXY:dict[tuple[int, int],BoardCell], cells:list[BoardCell],
+             maxAOERange:int) -> None:
+        """Deuxieme partie de l'initialisation d'une cellule du plateau de jeu."""
         # creation des voisins
         for direction, xy in BoardCell.XY_DIRECTION.items():
             vx:int = self.x + xy[0]
             vy:int = self.y + xy[1]
             if (vx,vy) in cellFromXY:
                 self.neighbors[direction] = cellFromXY[vx,vy]
-        #creation des intercells
+        # creation des intercells
         if not self.isWall:
-            for cellToId in range(self.id+1):
+            for cellToId in range(self.id + 1):
                 cellTo:BoardCell = cells[cellToId]
                 if not cellTo.isWall:
-                    self.interCellInfo[cellToId] = cellTo.interCellInfo[self.id] = InterCellInfo(maxAOERange, self, cellTo)
+                    self.interCellInfo[cellToId] = cellTo.interCellInfo[self.id] = InterCellInfo(maxAOERange, self, cellTo)  # ruff: ignore[E501]
 
     ##
     # getTrajectory
     ##
     def getTrajectory(self, endCell:BoardCell) -> list[BoardCell]:
+        """Retourne la liste des cellules entre self et endCell.
+
+        La cellule self et endCell ne sont pas incluses dans la liste.
+
+        Returns:
+            Une liste de BoardCell entre self et endCell.
+        """
         from .board import Board
         x2:int = endCell.x
         y2:int = endCell.y
-        dx:int = x2-self.x
-        dy:int = y2-self.y
+        dx:int = x2 - self.x
+        dy:int = y2 - self.y
         incX:int = 1
         incY:int = 1
         ret:list[BoardCell] = []
 
         if self.y > y2:
-            incY = -1;
-            dy = self.y-y2
-        if self.x > x2: incX = -1
+            incY = -1
+            dy = self.y - y2
+        if self.x > x2:
+            incX = -1
         if abs(dy) > abs(dx):
-            rap:float = (x2-self.x)/(y2-self.y)
-            for newY in range(self.y + incY, y2, incY):
-                ret.append(Board.boardCellFromXY[round((newY-self.y)*rap+self.x), newY])
+            rap:float = (x2 - self.x) / (y2 - self.y)
+            ret.extend(Board.boardCellFromXY[round((newY - self.y) * rap + self.x),
+                                             newY]
+                       for newY in range(self.y + incY, y2, incY))
         elif dx != 0:
-            rap:float = (y2-self.y)/(x2-self.x)
-            for newX in range(self.x + incX, x2, incX):
-                ret.append(Board.boardCellFromXY[newX, round((newX-self.x)*rap+self.y)])
-    
-        return ret
+            rap:float = (y2 - self.y) / (x2 - self.x)
+            ret.extend(Board.boardCellFromXY[newX,
+                                             round((newX - self.x) * rap + self.y)]
+                       for newX in range(self.x + incX, x2, incX))
 
+        return ret
 
     ##
     # __str__
     ##
     def __str__(self) -> str:
-        return f"{self.__class__.__name__}: "+"{"+f"id:{self.id} x:{self.x} y:{self.y} isWall:{self.isWall}"+"}"
+        """Les objets de engine renvoi aux moins leur nom et leur id."""  # ruff: ignore[DOC201]
+        return f"{self.__class__.__name__}: {{ id:{self.id} x:{self.x} y:{self.y} isWall:{self.isWall} }}"  # ruff: ignore[E501]
 
-#############################################################################
+
+########################################################################################
 # InterCellInfo
-#############################################################################
+########################################################################################
 class InterCellInfo:
-    """Informations entre 2 cellules"""
+    """Informations entre 2 cellules."""
 
-    distance:int  # distance entre 2 cellule
-    isInline:bool # les 2 cellule sont sur la meme ligne
-    isDiag:bool   # les 2 cellule sont sur la meme diagonale
+    distance:int   # distance entre 2 cellule
+    isInline:bool  # les 2 cellule sont sur la meme ligne
+    isDiag:bool    # les 2 cellule sont sur la meme diagonale
 
     ##
     # __init__
@@ -128,19 +154,26 @@ class InterCellInfo:
     @overload
     def __init__(self, maxAOERange: int) -> None: ...
     @overload
-    def __init__(self, maxAOERange: int, cellFrom: BoardCell, cellTo: BoardCell) -> None: ...
+    def __init__(self,
+                 maxAOERange: int,
+                 cellFrom: BoardCell,
+                 cellTo: BoardCell) -> None: ...
 
-    def __init__(self, maxAOERange:int, cellFrom:BoardCell|None = None, cellTo:BoardCell|None = None) -> None:
+    def __init__(self,
+                 maxAOERange:int,
+                 cellFrom:BoardCell | None = None,
+                 cellTo:BoardCell | None = None) -> None:
+        """Constructeur."""
         if cellFrom is None or cellTo is None:
-            self.distance = maxAOERange # = MAX_DISTANCE
+            self.distance = maxAOERange  # = MAX_DISTANCE
             self.isDiag = False
             self.isInline = False
         else:
-            self.distance = cellFrom.cell.distance(cellTo.cell) # O(15) mieux que si calcule a la main
+            self.distance = cellFrom.cell.distance(cellTo.cell)
             if self.distance <= maxAOERange:
-                self.isInline = cellFrom.cell.onSameLine(cellTo.cell) # O(15) mieux que si calcule a la main
-                self.isDiag = (abs(cellFrom.x-cellTo.x) == abs(cellFrom.y-cellTo.y))
-            else :
+                self.isInline = cellFrom.cell.onSameLine(cellTo.cell)
+                self.isDiag = (abs(cellFrom.x - cellTo.x) == abs(cellFrom.y - cellTo.y))
+            else:
                 self.isInline = False
                 self.isDiag = False
 
@@ -148,4 +181,5 @@ class InterCellInfo:
     # __str__
     ##
     def __str__(self) -> str:
+        """Les objets de engine renvoi aux moins leur nom et leur id."""  # ruff: ignore[DOC201]
         return f"{self.__class__.__name__} : ({self.distance})"

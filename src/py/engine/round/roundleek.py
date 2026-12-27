@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (c) 2026 FauconV
 
 """Caractéristique qui peuvent changer pendant un tour de je pour un poireau."""
 
@@ -6,8 +8,9 @@ from __future__ import annotations
 from abc import ABC
 from copy import deepcopy
 from enum import IntFlag
-from leekwars.src.py.utils import dictpush, SET_WEAPON_COST
 from typing import TYPE_CHECKING, overload
+
+from leekwars.src.py.utils import SET_WEAPON_COST, dictpush
 
 from ..boardeffect import BoardEffect
 from .roundtool import RoundChip, RoundTool, RoundWeapon
@@ -140,7 +143,6 @@ class RoundLeek(ABC):
                 - si c est un BoardLeek : cree le RoundLeek correspondant
                 - si c est un RoundLeek : clone le RoundLeek
         """
-
         self.roundObj = roundObj
         self.entity = leek.entity
         if isinstance(leek, RoundLeek):
@@ -443,10 +445,10 @@ class RoundEnemy(RoundLeek):
 #############################################################################
 class RoundMe(RoundLeek):
     """Caracteristiques variables de mon poireau pendant un tour de jeu."""
-    
+
     __relativeCenterCell:Cell | None
     __pathToCenter:list[Cell]
-    entity:Me
+    entity:Me  # pyright: ignore[reportIncompatibleVariableOverride]
 
     ##
     # __init__
@@ -474,8 +476,8 @@ class RoundMe(RoundLeek):
         super().__init__(roundObj, leek)
         if isinstance(leek, RoundMe):
             # clonage
-            self.__relativeCenterCell = leek.__relativeCenterCell
-            self.__pathToCenter = leek.__pathToCenter.copy()
+            self.__relativeCenterCell = leek.__relativeCenterCell  # ruff: ignore[SLF001]
+            self.__pathToCenter = leek.__pathToCenter.copy()  # ruff: ignore[SLF001]
         else:
             # premier tour ou cas normal
             self.__relativeCenterCell = None
@@ -500,8 +502,8 @@ class RoundMe(RoundLeek):
     ##
     # setWeaponUpdate
     ##
-    def setWeaponUpdate(self,roundWeapon:RoundWeapon):
-        """racourcis pour setWeapon + update round"""
+    def setWeaponUpdate(self,roundWeapon:RoundWeapon) -> None:
+        """Racourcis pour setWeapon + update du round."""
         self.entity.setWeapon(roundWeapon.item)
         self.minTP -= SET_WEAPON_COST
         self.maxTP -= SET_WEAPON_COST
@@ -511,17 +513,22 @@ class RoundMe(RoundLeek):
     ##
     # moveTowardUpdate
     ##
-    def moveTowardUpdate(self, cell:Cell):
+    def moveTowardUpdate(self, cell:Cell) -> None:
+        """Racourcis pour moveToward + update du round."""
         self.roundObj.roundLeeksOnCell[self.currentCell.id] = None
         self.entity.moveToward(cell)
         self.currentCell = cell
         self.roundObj.roundLeeksOnCell[self.currentCell.id] = self
-        
 
     ##
     # getRelativeCenter
     ##
     def getRelativeCenter(self) -> Cell | None:
+        """Retourne la cellule accessible la plus proche du centre.
+
+        Returns:
+            La cellule ou None si il n'en trouve pas
+        """
         if self.__relativeCenterCell is not None:
             return self.__relativeCenterCell
         from ..board import Board
@@ -530,16 +537,15 @@ class RoundMe(RoundLeek):
         if self.__pathToCenter:
             self.__relativeCenterCell = Board.centerBoardCell.cell
             return self.__relativeCenterCell
-        trajectoryToCenter:list[BoardCell] = Board.boardCells[self.currentCell.id].getTrajectory(Board.centerBoardCell)
-        ok:bool = False
+        trajectoryToCenter: list[BoardCell] = Board.boardCells[
+            self.currentCell.id
+        ].getTrajectory(Board.centerBoardCell)
         finalCell:BoardCell
-        while(trajectoryToCenter):
+        while trajectoryToCenter:
             finalCell = Board.boardCells[trajectoryToCenter.pop().id]
             if not finalCell.isDeadEnd:
                 self.__pathToCenter = self.currentCell.path(finalCell.cell)
                 if self.__pathToCenter:
-                    ok = True
+                    self.__relativeCenterCell = finalCell.cell
                     break
-        if ok:
-            self.__relativeCenterCell = finalCell.cell
         return self.__relativeCenterCell

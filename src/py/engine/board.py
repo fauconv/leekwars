@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (c) 2026 FauconV
 
 """Plateau du jeu."""
 
@@ -120,7 +122,6 @@ class _Board:
             self.isSecondRound = True
         else:
             self.isSecondRound = False
-        pass  # TODO: netoyer le cache des intercell
 
 
 ########################################################################################

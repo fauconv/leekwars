@@ -61,7 +61,7 @@ class RealRound(Round):
             prevPreviousRound (Round | None, optional): le round encore avant.
         """
         # cells creation
-        self.roundLeeksOnCell = [None] * board.NB_CELLS
+        self.roundLeeksOnCell = [None] * board.NB_CELLS  # pyright: ignore[reportOperatorIssue]
         self.id = Fight.turn
         self.whoHasMaxAOERange = Round.Who.ME
         self.roundEnemies = {}
@@ -70,8 +70,8 @@ class RealRound(Round):
         # add me et enemies
         if previousRound is not None and prevPreviousRound is not None:
             centerInter:list[InterCellInfo] = board.centerBoardCell.interCellInfo
-            self.roundMe = RoundMe(self, board.boardMe, centerInter, previousRound.roundMe,
-                                    prevPreviousRound.roundMe)
+            self.roundMe = RoundMe(self, board.boardMe, centerInter,
+                                   previousRound.roundMe, prevPreviousRound.roundMe)
             self.roundLeeksOnCell[self.roundMe.currentCell.id] = self.roundMe
             self.maxAOERange = self.roundMe.maxAOERange
             myInter:list[InterCellInfo] = board.boardCells[
