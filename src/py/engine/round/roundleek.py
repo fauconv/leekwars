@@ -64,7 +64,7 @@ class RoundLeek(ABC):
     entity: Me | Entity
     roundObj:Round
     boardLeek:BoardLeek
-    currentCellId:int
+    currentCell:Cell
     roundWeapon:RoundWeapon | None
     roundWeapons:dict[Weapon,RoundWeapon]
     roundChips:dict[Chip,RoundChip]
@@ -195,7 +195,7 @@ class RoundLeek(ABC):
 
             self.maxAOERange = leek.maxAOERange
 
-            self.currentCellId = leek.currentCellId
+            self.currentCell = leek.currentCell
             self.moveState = leek.moveState
             self.combatState = leek.combatState
             self.appliedEffectByCategories = deepcopy(leek.appliedEffectByCategories)
@@ -271,7 +271,7 @@ class RoundLeek(ABC):
         self.maxInjury = self.midInjury = self.minInjury = 0
         self.maxAOERange = 0
 
-        self.currentCellId = ent.cell.id
+        self.currentCell = ent.cell
 
         for effect in ent.effects:
             effectType:int = effect.type
@@ -327,31 +327,30 @@ class RoundLeek(ABC):
     ##
     # route
     ##
-    def routes(self, remainingMP:int) -> dict[int, int]:
+    def routes(self, remainingMP:int) -> dict[Cell, int]:
         """Retourne les cellId  atteignables avec remainingMP.
 
         Args:
             remainingMP : nombre de MP qui peuvent etre utilise
 
         Returns:
-            un dictionnaire {cellId: remainingMP}
+            un dictionnaire {Cell: remainingMP}
         """
         from ..board import Board
 
         reachableCells:dict[int,list[BoardCell]] = {remainingMP:[
-            Board.boardCells[self.currentCellId]]}
-        flatReachableCells:dict[int, int] = {self.currentCellId: remainingMP}
+            Board.boardCells[self.currentCell.id]]}
+        flatReachableCells:dict[Cell, int] = {self.currentCell: remainingMP}
         for i in range(remainingMP, 0, -1):
             futurMP:int = i - 1
             reachableCells[futurMP] = []
             for cell in reachableCells[i]:
                 for voisin in cell.neighbors.values():
-                    voisinId:int = voisin.id
-                    if (voisinId not in flatReachableCells and
+                    if (voisin.cell not in flatReachableCells and
                         not voisin.isWall and
-                        self.roundObj.roundLeeksOnCell[voisinId] is None):
+                        self.roundObj.roundLeeksOnCell[voisin.id] is None):
                         reachableCells[futurMP].append(voisin)
-                        flatReachableCells[voisinId] = futurMP
+                        flatReachableCells[voisin.cell] = futurMP
         return flatReachableCells
 
     ##
@@ -420,17 +419,17 @@ class RoundEnemy(RoundLeek):
             centerInter is not None):
 
             # on met a jour le comportement de l enemy a partir de son etat precedent
-            if previousRoundEnemy.currentCellId == self.currentCellId:
+            if previousRoundEnemy.currentCell == self.currentCell:
                 self.moveState = RoundLeek.MoveState.NO_MOVE
             else:
-                d1:int = myInter[self.currentCellId].distance
-                d2:int = myInter[previousRoundEnemy.currentCellId].distance
+                d1:int = myInter[self.currentCell.id].distance
+                d2:int = myInter[previousRoundEnemy.currentCell.id].distance
                 if d1 < d2:
                     self.moveState = RoundLeek.MoveState.APPROACH
                 else:
                     self.moveState = RoundLeek.MoveState.ESCAPE
-                d1 = centerInter[self.currentCellId].distance
-                d2 = centerInter[previousRoundEnemy.currentCellId].distance
+                d1 = centerInter[self.currentCell.id].distance
+                d2 = centerInter[previousRoundEnemy.currentCell.id].distance
                 if d1 > d2:
                     self.moveState |= RoundLeek.MoveState.DECENTER
                 elif d1 < d2:
@@ -445,8 +444,8 @@ class RoundEnemy(RoundLeek):
 class RoundMe(RoundLeek):
     """Caracteristiques variables de mon poireau pendant un tour de jeu."""
     
-    relativeCenterCellId:int
-    pathToCenter:list[int]
+    __relativeCenterCell:Cell | None
+    __pathToCenter:list[Cell]
     entity:Me
 
     ##
@@ -475,12 +474,12 @@ class RoundMe(RoundLeek):
         super().__init__(roundObj, leek)
         if isinstance(leek, RoundMe):
             # clonage
-            self.relativeCenterCellId = leek.relativeCenterCellId
-            self.pathToCenter = leek.pathToCenter.copy()
+            self.__relativeCenterCell = leek.__relativeCenterCell
+            self.__pathToCenter = leek.__pathToCenter.copy()
         else:
             # premier tour ou cas normal
-            self.relativeCenterCellId = -1
-            self.pathToCenter = []
+            self.__relativeCenterCell = None
+            self.__pathToCenter = []
         if (previousRoundMe is not None and
             centerInter is not None and
             prevPreviousRoundMe is not None):
@@ -488,11 +487,11 @@ class RoundMe(RoundLeek):
 
             # previousRoundMe = etat a la fin du tour precedent
             # prevPreviousRoundMe = etat au debut du tour precedent
-            if prevPreviousRoundMe.currentCellId == self.currentCellId:
+            if prevPreviousRoundMe.currentCell == self.currentCell:
                 self.moveState = RoundLeek.MoveState.NO_MOVE
             else:
-                d1 = centerInter[self.currentCellId].distance
-                d2 = centerInter[prevPreviousRoundMe.currentCellId].distance
+                d1 = centerInter[self.currentCell.id].distance
+                d2 = centerInter[prevPreviousRoundMe.currentCell.id].distance
                 if d1 > d2:
                     self.moveState |= RoundLeek.MoveState.DECENTER
                 elif d1 < d2:
@@ -508,3 +507,39 @@ class RoundMe(RoundLeek):
         self.maxTP -= SET_WEAPON_COST
         self.midTP -= SET_WEAPON_COST
         self.roundWeapon = roundWeapon
+
+    ##
+    # moveTowardUpdate
+    ##
+    def moveTowardUpdate(self, cell:Cell):
+        self.roundObj.roundLeeksOnCell[self.currentCell.id] = None
+        self.entity.moveToward(cell)
+        self.currentCell = cell
+        self.roundObj.roundLeeksOnCell[self.currentCell.id] = self
+        
+
+    ##
+    # getRelativeCenter
+    ##
+    def getRelativeCenter(self) -> Cell | None:
+        if self.__relativeCenterCell is not None:
+            return self.__relativeCenterCell
+        from ..board import Board
+        if not Board.centerBoardCell.isDeadEnd:
+            self.__pathToCenter = self.currentCell.path(Board.centerBoardCell.cell)
+        if self.__pathToCenter:
+            self.__relativeCenterCell = Board.centerBoardCell.cell
+            return self.__relativeCenterCell
+        trajectoryToCenter:list[BoardCell] = Board.boardCells[self.currentCell.id].getTrajectory(Board.centerBoardCell)
+        ok:bool = False
+        finalCell:BoardCell
+        while(trajectoryToCenter):
+            finalCell = Board.boardCells[trajectoryToCenter.pop().id]
+            if not finalCell.isDeadEnd:
+                self.__pathToCenter = self.currentCell.path(finalCell.cell)
+                if self.__pathToCenter:
+                    ok = True
+                    break
+        if ok:
+            self.__relativeCenterCell = finalCell.cell
+        return self.__relativeCenterCell

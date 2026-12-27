@@ -28,11 +28,8 @@ class FirstRoundMixin:
     def firstTurn(self) -> None:
         """Premier tour."""
         roundMe:RoundMe = Board.currentRound.roundMe
-        roundEnemy:RoundEnemy = Board.currentRound.roundEnemies[self.boardEnemy.entity]
-        myCurrentCellId:int = roundMe.currentCellId
-        enemyCurrentCellId:int = roundEnemy.currentCellId
-        myEntity:Me = Board.boardMe.entity
         boardMe:BoardMe = Board.boardMe
+        myEntity:Me = roundMe.entity
 
         # choix de l arme
         weapon:Weapon | None = None
@@ -52,6 +49,6 @@ class FirstRoundMixin:
             else:
                 Debug.log(f"FirstRoundMixin.firstTurn: Pas d'arme.")
                 Registers.set("FirstRoundMixin.firstTurn", "Pas d'arme.")
-
-        
-        
+        relativeCenter:Cell|None  = roundMe.getRelativeCenter()
+        if relativeCenter is not None:
+            roundMe.moveTowardUpdate(relativeCenter)        
