@@ -35,8 +35,8 @@ class Round(ABC):
     id:int
     roundLeeksOnCell: list[RoundLeek | None]
 
-    roundEnemies:dict[int,RoundEnemy]
-    roundAllies:dict[int,RoundAllie]
+    roundEnemies:dict[Entity,RoundEnemy]
+    roundAllies:dict[Entity,RoundAllie]
 
     maxAOERange:int
     whoHasMaxAOERange:Who
@@ -81,7 +81,7 @@ class RealRound(Round):
                 if not enemy.entity.alive:
                     continue
                 self.appendEnemy(RoundEnemy(self, enemy, myInter, centerInter,
-                                            previousRound.roundEnemies[enemy.id]))
+                                            previousRound.roundEnemies[enemy.entity]))
         else:
             self.roundMe = RoundMe(self, board.boardMe)
             self.roundLeeksOnCell[self.roundMe.currentCellId] = self.roundMe
@@ -96,7 +96,7 @@ class RealRound(Round):
             if not allie.entity.alive:
                 continue
             en:RoundAllie = RoundAllie(self,allie)
-            self.roundAllies[en.id] = en
+            self.roundAllies[en.entity] = en
             self.roundLeeksOnCell[en.currentCellId] = en
 
     ##
@@ -104,7 +104,7 @@ class RealRound(Round):
     ##
     def appendEnemy(self, en:RoundEnemy) -> None:
         """Juste pour factoriser le code de l init."""
-        self.roundEnemies[en.id] = en
+        self.roundEnemies[en.entity] = en
         self.roundLeeksOnCell[en.currentCellId] = en
         if en.maxAOERange == self.maxAOERange:
             if self.whoHasMaxAOERange == Round.Who.ME:
@@ -130,18 +130,18 @@ class RealRound(Round):
             - whoHasMaxAOERange
             - maxAOERange
         """
-        toDelete:list[tuple[int,RoundEnemy]] = [
+        toDelete:list[tuple[Entity,RoundEnemy]] = [
             (key, leek)
             for key, leek in self.roundEnemies.items()
-            if not leek.leek.entity.alive
+            if not leek.entity.alive
         ]
         for leekId, leek in toDelete:
             self.roundLeeksOnCell[leek.currentCellId] = None
             del self.roundEnemies[leekId]
-        toDelete2:list[tuple[int,RoundAllie]] = [
+        toDelete2:list[tuple[Entity,RoundAllie]] = [
             (key, leek)
             for key, leek in self.roundAllies.items()
-            if not leek.leek.entity.alive
+            if not leek.entity.alive
         ]
         for leekId, leek in toDelete2:
             self.roundLeeksOnCell[leek.currentCellId] = None
@@ -195,10 +195,10 @@ class SimulatedRound(Round):
         for enemy in clone.roundEnemies.values():
             en = RoundEnemy(self, enemy)
             self.roundLeeksOnCell[en.currentCellId] = en
-            self.roundEnemies[en.id] = en
+            self.roundEnemies[en.entity] = en
 
         # add allies
         for ally in clone.roundAllies.values():
             en = RoundAllie(self, ally)
             self.roundLeeksOnCell[en.currentCellId] = en
-            self.roundAllies[en.id] = en
+            self.roundAllies[en.entity] = en

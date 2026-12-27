@@ -11,7 +11,6 @@ class Tool(ABC):
     """une weapon ou un chip"""
     LAUNCH_TYPE_SQUARE = -1 # va a la suite des Item.LaunchType
 
-    id:int
     cost:int
     maxUses:int # si == -1 il n y a pas de limite d utilisation
     minRange:int
@@ -40,8 +39,7 @@ class Tool(ABC):
     categories:dict[BoardEffect.Category,BoardEffect.Category]
 
     def __init__(self, item:Weapon|Chip):
-        self.id       = item.id
-        self.item    = item
+        self.item     = item
         self.areaType = item.area
         self.needsLos = item.needsLos
         self.cost     = item.cost

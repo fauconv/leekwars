@@ -61,13 +61,13 @@ class RoundLeek(ABC):
         DAMAGED  = 16
         HEAL     = 32
 
-    id:int
+    entity: Me | Entity
     roundObj:Round
-    leek:BoardLeek
+    boardLeek:BoardLeek
     currentCellId:int
     roundWeapon:RoundWeapon | None
-    roundWeapons:dict[int,RoundWeapon]
-    roundChips:dict[int,RoundChip]
+    roundWeapons:dict[Weapon,RoundWeapon]
+    roundChips:dict[Chip,RoundChip]
 
     actionsStack:list[Action]
     simulatedActions:list[Action]
@@ -140,14 +140,13 @@ class RoundLeek(ABC):
                 - si c est un BoardLeek : cree le RoundLeek correspondant
                 - si c est un RoundLeek : clone le RoundLeek
         """
-        self.id = leek.id
-        self.roundObj = roundObj
 
+        self.roundObj = roundObj
+        self.entity = leek.entity
         if isinstance(leek, RoundLeek):
             # clonage
             # peut etre tout remplacer par un deepcopy ?
-            self.leek = leek.leek
-
+            self.boardLeek = leek.boardLeek
             self.minTP = leek.minTP
             self.maxTP = leek.maxTP
             self.midTP = leek.midTP
@@ -212,16 +211,16 @@ class RoundLeek(ABC):
                 c:RoundChip = RoundChip(self, roundTool)
                 for category in c.tool.categories:
                     self.roundToolsByCategory[category].append(c)
-                self.roundChips[c.id] = c
+                self.roundChips[c.item] = c
             for roundTool in leek.roundWeapons.values():
                 w:RoundWeapon = RoundWeapon(self, roundTool)
                 for category in w.tool.categories:
                     self.roundToolsByCategory[category].append(w)
-                self.roundWeapons[w.id] = w
+                self.roundWeapons[w.item] = w
             if leek.roundWeapon is None:
                 self.roundWeapon = None
             else:
-                self.roundWeapon = self.roundWeapons[leek.roundWeapon.id]
+                self.roundWeapon = self.roundWeapons[leek.roundWeapon.item]
 
             # attention je ne copie pas les actions, je ne copie que la liste
             self.actionsStack = leek.actionsStack.copy()
@@ -229,7 +228,7 @@ class RoundLeek(ABC):
 
         else:
             # creation normale
-            self.leek = leek
+            self.boardLeek = leek
             self.moveState = 0
             self.combatState = 0
             self.update()
@@ -253,7 +252,7 @@ class RoundLeek(ABC):
             self.roundToolsByCategory[category] = []
         self.roundWeapons = {}
         self.roundChips = {}
-        ent:Entity = self.leek.entity
+        ent:Entity = self.entity
 
         self.minTP = self.maxTP = self.midTP = ent.tp
         self.maxTotalLife = self.minTotalLife = self.midTotalLife = ent.maxLife
@@ -279,19 +278,19 @@ class RoundLeek(ABC):
             dictpush(self.appliedEffectByCategories[
                 BoardEffect.TYPE_TRANSLATOR[effectType][1]], effectType, effect.raw)
 
-        for chipTool in self.leek.chipTools.values():
+        for chipTool in self.boardLeek.chipTools.values():
             c:RoundChip = RoundChip(self, chipTool)
             for category in c.tool.categories:
                 self.roundToolsByCategory[category].append(c)
-            self.roundChips[c.id] = c
-        for weaponTool in self.leek.weaponTools.values():
+            self.roundChips[c.item] = c
+        for weaponTool in self.boardLeek.weaponTools.values():
             w:RoundWeapon = RoundWeapon(self, weaponTool)
             for category in w.tool.categories:
                 self.roundToolsByCategory[category].append(w)
-            self.roundWeapons[w.id] = w
+            self.roundWeapons[w.item] = w
 
         if ent.weapon:
-            self.roundWeapon = self.roundWeapons[ent.weapon.id]
+            self.roundWeapon = self.roundWeapons[ent.weapon]
         else:
             self.roundWeapon = None
 
@@ -360,7 +359,7 @@ class RoundLeek(ABC):
     ##
     def __str__(self) -> str:
         """Les objets de engine renvoi aux moins leur nom et leur id."""  # ruff: ignore[DOC201]
-        return f"{self.__class__.__name__}: {self.id}"
+        return f"{self.__class__.__name__}: {self.boardLeek.name}"
 
 
 ########################################################################################
@@ -448,7 +447,7 @@ class RoundMe(RoundLeek):
     
     relativeCenterCellId:int
     pathToCenter:list[int]
-    me:Me
+    entity:Me
 
     ##
     # __init__
@@ -478,12 +477,10 @@ class RoundMe(RoundLeek):
             # clonage
             self.relativeCenterCellId = leek.relativeCenterCellId
             self.pathToCenter = leek.pathToCenter.copy()
-            self.me = leek.me
         else:
             # premier tour ou cas normal
             self.relativeCenterCellId = -1
             self.pathToCenter = []
-            self.me = leek.entity
         if (previousRoundMe is not None and
             centerInter is not None and
             prevPreviousRoundMe is not None):
@@ -504,10 +501,10 @@ class RoundMe(RoundLeek):
     ##
     # setWeaponUpdate
     ##
-    def setWeaponUpdate(self,weaponId:int):
+    def setWeaponUpdate(self,roundWeapon:RoundWeapon):
         """racourcis pour setWeapon + update round"""
-        self.me.setWeapon(weaponId)
+        self.entity.setWeapon(roundWeapon.item)
         self.minTP -= SET_WEAPON_COST
         self.maxTP -= SET_WEAPON_COST
         self.midTP -= SET_WEAPON_COST
-        self.roundWeapon = self.roundWeapons[weaponId]
+        self.roundWeapon = roundWeapon

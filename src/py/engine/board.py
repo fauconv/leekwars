@@ -29,8 +29,8 @@ class _Board:
 
     boardMe:BoardMe
     myTurnOrder:int
-    boardEnemies:dict[int,BoardEnemy]
-    boardAllies:dict[int,BoardAllie]
+    boardEnemies:dict[Entity,BoardEnemy]
+    boardAllies:dict[Entity,BoardAllie]
 
     currentRound:RealRound
     previousRounds:list[Round]
@@ -46,27 +46,24 @@ class _Board:
         self.boardCellFromXY = {}
 
         # creation de me
-        # attention me.id = 0 != me.entity.id
         self.boardMe = BoardMe()
         self.myTurnOrder = self.boardMe.turnOrder
         self.maxAOERange = self.boardMe.maxAOERange
 
         # creation des Ennemies
-        # attention BoardEnemy.id = 0 != BoardEnemy.entity.id
         ens:list[Entity] = Fight.getAliveEnemies()
         self.boardEnemies = {}
         for en in ens:
             leek:BoardEnemy = BoardEnemy(en,self.myTurnOrder)
-            self.boardEnemies[leek.id] = leek
+            self.boardEnemies[leek.entity] = leek
             self.maxAOERange = max(self.maxAOERange, leek.maxAOERange)
 
         # creation des Allies
-        # attention BoardAllie.id = 0 != BoardAllie.entity.id
         ens = Fight.getAliveAllies()
         self.boardAllies = {}
         for en in ens:
             allie:BoardAllie = BoardAllie(en,self.myTurnOrder)
-            self.boardAllies[allie.id] = allie
+            self.boardAllies[allie.entity] = allie
 
         # creation des cells
         interCellNone:InterCellInfo = InterCellInfo(_Board.MAX_DISTANCE)

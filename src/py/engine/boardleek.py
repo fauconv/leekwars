@@ -7,7 +7,6 @@ from .tool import WeaponTool, ChipTool, Tool, BoardEffect
 class BoardLeek(ABC):
     """Caracteristiques fixes d'un poireau pendant un toute la partie."""
 
-    id:int
     name:str
     turnOrder:int
     maxAOERange:int
@@ -20,18 +19,17 @@ class BoardLeek(ABC):
     needsLos:bool
     entity:Entity | Me
 
-    weaponTools:dict[int,WeaponTool]
-    chipTools:dict[int,ChipTool]
+    weaponTools:dict[Weapon,WeaponTool]
+    chipTools:dict[Chip,ChipTool]
 
     toolsByCategory:dict[BoardEffect.Category,list[Tool]]
 
     ##
     # __init__
     ##
-    def __init__(self, leek:Entity):
+    def __init__(self, leek:Entity | Me):
         self.turnOrder = leek.turnOrder
         self.name = leek.name
-        self.id   = leek.id
         self.entity = leek
         self.maxAOERange = 0
         self.maxWeaponRange = 0
@@ -43,7 +41,7 @@ class BoardLeek(ABC):
         weapons:list[Weapon] = leek.weapons
         for weapon in weapons:
             weaponTool:WeaponTool = WeaponTool(weapon, self)
-            self.weaponTools[weaponTool.id] = weaponTool
+            self.weaponTools[weaponTool.item] = weaponTool
             for category in weaponTool.categories:
                 self.toolsByCategory[category].append(weaponTool)
             if BoardEffect.Category.DAMAGE in weaponTool.categories and weaponTool.maxAOERange > self.maxAOERange:
@@ -52,7 +50,7 @@ class BoardLeek(ABC):
         chips:list[Chip] = leek.chips
         for chip in chips:
             chipTool:ChipTool = ChipTool(chip, self)
-            self.chipTools[chipTool.id] = chipTool
+            self.chipTools[chipTool.item] = chipTool
             for category in chipTool.categories:
                 self.toolsByCategory[category].append(chipTool)
             if BoardEffect.Category.DAMAGE in chipTool.categories and chipTool.maxAOERange > self.maxAOERange:
