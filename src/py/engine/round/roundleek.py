@@ -6,7 +6,6 @@
 from __future__ import annotations
 
 from abc import ABC
-from copy import deepcopy
 from enum import IntFlag
 from typing import TYPE_CHECKING, overload
 

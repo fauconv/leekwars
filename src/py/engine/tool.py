@@ -146,7 +146,7 @@ class Tool(ABC):
                 self.minAOERange = self.minRange
                 self.AOERange = 0
                 self.AOELaunchType = Item.LaunchType.LINE  # juste pour qu'il soit def
-                Debug.log(f"Tool.__init__: AreaType ({self.areaType}) inconnu",Color.RED)
+                Debug.log(f"Tool.__init__:AreaType ({self.areaType}) inconnu",Color.RED)
                 Registers.set(f"({self.areaType}) Tool.__init__", f"AreaType ({self.areaType}) inconnu")  # ruff: ignore[E501]
 
         self.maxAOERange = self.maxRange + self.AOERange
