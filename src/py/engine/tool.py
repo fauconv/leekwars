@@ -102,11 +102,11 @@ class Tool(ABC):
                 self.AOELaunchType = Item.LaunchType.DIAGONAL
             case Item.Area.X_2:
                 self.isAOE = True
-                self.AOERange = 4
+                self.AOERange = 2
                 self.AOELaunchType = Item.LaunchType.DIAGONAL
             case Item.Area.SQUARE_2:
                 self.isAOE = True
-                self.AOERange = 4
+                self.AOERange = 2
                 self.AOELaunchType = self.LAUNCH_TYPE_SQUARE
             case Item.Area.CIRCLE_3:
                 self.isAOE = True
@@ -122,11 +122,11 @@ class Tool(ABC):
                 self.AOELaunchType = Item.LaunchType.LINE
             case Item.Area.X_1:
                 self.isAOE = True
-                self.AOERange = 2
+                self.AOERange = 1
                 self.AOELaunchType = Item.LaunchType.DIAGONAL
             case Item.Area.SQUARE_1:
                 self.isAOE = True
-                self.AOERange = 2
+                self.AOERange = 1
                 self.AOELaunchType = self.LAUNCH_TYPE_SQUARE
             case Item.Area.PLUS_3:
                 self.isAOE = True

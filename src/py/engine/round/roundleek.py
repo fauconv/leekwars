@@ -501,7 +501,10 @@ class RoundMe(RoundLeek):
     # setWeaponUpdate
     ##
     def setWeaponUpdate(self,roundWeapon:RoundWeapon) -> None:
-        """Racourcis pour setWeapon + update du round."""
+        """Racourcis pour setWeapon + update du round.
+        
+        Attention on ne verifie pas qu'on a assez de PT pour le faire.
+        """
         self.entity.setWeapon(roundWeapon.item)
         self.minTP -= SET_WEAPON_COST
         self.maxTP -= SET_WEAPON_COST
@@ -512,7 +515,10 @@ class RoundMe(RoundLeek):
     # moveTowardUpdate
     ##
     def moveTowardUpdate(self, cell:Cell) -> None:
-        """Racourcis pour moveToward + update du round."""
+        """Racourcis pour moveToward + update du round.
+        
+        Attention on ne verifie pas qu'on a assez de MP pour le faire
+        """
         self.roundObj.roundLeeksOnCell[self.currentCell.id] = None
         self.entity.moveToward(cell)
         self.currentCell = cell
