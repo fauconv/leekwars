@@ -23,13 +23,13 @@ class RelativeCell:
     cell:BoardCell        # la cellule vise
     AoE:float
     targetCell:BoardCell  # la cellule qui contient vraiment le poireau cible
-    tools:dict[Weapon | Chip,Tool]
+    tools:dict[Tool,Tool]  # on doit mettre un dict pour s'assurer de l unicité
 
     ##
     # __init__
     ##
     def __init__(self, cell:BoardCell, AoE:float, targetCell:BoardCell,
-                 tools:dict[Weapon | Chip, Tool]) -> None:
+                 tools:dict[Tool, Tool]) -> None:
         """Attention le tableau tools n'est pas copie."""
         self.cell = cell
         self.AoE = AoE

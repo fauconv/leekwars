@@ -7,8 +7,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Final, overload
 
+from .relativecell import RelativeCell
+
 if TYPE_CHECKING:
-    from .relativecell import RelativeCell
     from .tool import Tool
 
 
@@ -153,8 +154,20 @@ class BoardCell:
         # je ne test pas si self est un mur car ca ne peut pas en etre un
 
         for tool in tools:
-            pass
-            # cas des monocible
+            # cas des monocibles : je vise directement le poireau
+            self.__addRelativeCell(ret, self, tool, 1.0)
+
+            if tool.isAOE:
+                match tool.AOELaunchType:
+                    case Item.LaunchType.CIRCLE:
+                        pass
+                    case Item.LaunchType.DIAGONAL:
+                        pass
+                    case Item.LaunchType.LINE:
+                        pass
+                    case _:  #  Tool.LAUNCH_TYPE_SQUARE
+
+                
 
         # TODO: tout
         return ret
@@ -162,14 +175,13 @@ class BoardCell:
     ##
     # __addRelativeCell
     ##
-    def __addRelativeCell(self, ret:dict[int,RelativeCell], reachableCell:Cell,
+    def __addRelativeCell(self, ret:dict[int,RelativeCell], reachableCell:BoardCell,
                           tool:Tool, percent:float) -> None:
-        """Macro pour getRelativeCells.
-
-        Returns:
-            TODO:
-        """
-        # TODO: tout
+        """Macro pour getRelativeCells."""
+        if reachableCell.id in ret:
+            ret[reachableCell.id].tools[tool] = tool
+        else:
+            ret[reachableCell.id] = RelativeCell(reachableCell, percent, self, {tool:tool})
 
     ##
     # __str__
