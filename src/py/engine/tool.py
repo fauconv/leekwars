@@ -135,7 +135,7 @@ class Tool(ABC):
             case Item.Area.PERPENDICULAR_LINE:
                 self.isAOE = True
                 self.AOERange = 3
-                self.AOELaunchType = Item.LaunchType.DIAGONAL
+                self.AOELaunchType = Item.LaunchType.LINE
             case Item.Area.CIRCLE_1 | Item.Area.PLUS_1:
                 self.isAOE = True
                 self.AOERange = 1

@@ -149,6 +149,13 @@ class BoardCell:
             La liste des relativeCells
         """
         ret:dict[int,RelativeCell] = {}
+
+        # je ne test pas si self est un mur car ca ne peut pas en etre un
+
+        for tool in tools:
+            pass
+            # cas des monocible
+
         # TODO: tout
         return ret
 
@@ -156,14 +163,13 @@ class BoardCell:
     # __addRelativeCell
     ##
     def __addRelativeCell(self, ret:dict[int,RelativeCell], reachableCell:Cell,
-                         direction:str, tool:Tool, percent:float) -> Cell | None:
+                          tool:Tool, percent:float) -> None:
         """Macro pour getRelativeCells.
 
         Returns:
             TODO:
         """
         # TODO: tout
-        return reachableCell
 
     ##
     # __str__

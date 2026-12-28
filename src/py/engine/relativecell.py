@@ -3,7 +3,11 @@
 
 """Cellule relative a une target."""
 
-from .tool import Tool
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .boardcell import BoardCell
+    from .tool import Tool
 
 
 ########################################################################################
@@ -16,18 +20,18 @@ class RelativeCell:
     une RelativeCell est une cellule qui peut etre visé par une des armes.
     de tools et toucher la targetCell via l'AOE.
     """
-    id:int            # l id de la cellule vise
-    AOE:float
-    targetCellId:int  # l id de la cellule qui contient vraiment le poireau cible
-    tools:dict[int,Tool]
+    cell:BoardCell        # la cellule vise
+    AoE:float
+    targetCell:BoardCell  # la cellule qui contient vraiment le poireau cible
+    tools:dict[Weapon | Chip,Tool]
 
     ##
     # __init__
     ##
-    def __init__(self, cellId:int, AOE:float, targetCellId:int,
-                 tools:dict[int,Tool]) -> None:
+    def __init__(self, cell:BoardCell, AoE:float, targetCell:BoardCell,
+                 tools:dict[Weapon | Chip, Tool]) -> None:
         """Attention le tableau tools n'est pas copie."""
-        self.id = cellId
-        self.AOE = AOE  # pyright: ignore[reportConstantRedefinition]
-        self.targetCellId = targetCellId
+        self.cell = cell
+        self.AoE = AoE
+        self.targetCell = targetCell
         self.tools = tools
