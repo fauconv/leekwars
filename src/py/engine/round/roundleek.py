@@ -344,12 +344,14 @@ class RoundLeek(ABC):
             futurMP:int = i - 1
             reachableCells[futurMP] = []
             for cell in reachableCells[i]:
-                for voisin in cell.neighbors.values():
-                    if (voisin.cell not in flatReachableCells and
-                        not voisin.isWall and
-                        self.roundObj.roundLeeksOnCell[voisin.id] is None):
-                        reachableCells[futurMP].append(voisin)
-                        flatReachableCells[voisin.cell] = futurMP
+                for direction in BoardCell.LINE_DIRECTION:
+                    if direction in cell.neighbors:
+                        voisin = cell.neighbors[direction]
+                        if (voisin.cell not in flatReachableCells and
+                            not voisin.isWall and
+                            self.roundObj.roundLeeksOnCell[voisin.id] is None):
+                            reachableCells[futurMP].append(voisin)
+                            flatReachableCells[voisin.cell] = futurMP
         return flatReachableCells
 
     ##
