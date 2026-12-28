@@ -27,7 +27,7 @@ Debug.mark([cell.id for cell in Board.boardCells if cell.isDeadEnd],Color.BROWN,
 # turn
 ##
 def turn() -> None:
-    """Pour chaque tour."""
+    """Pour chaque tour. Hook de Leekwars."""
     if Board.isFirstRound:
         strategy.firstTurn()
     else:

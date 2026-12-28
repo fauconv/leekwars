@@ -9,19 +9,18 @@ from leekwars.src.py.engine import (
     Board,
     BoardEffect,
     BoardEnemy,
-    RoundEnemy,
-    RoundMe,
     Strategy,
 )
 from leekwars.src.py.utils.functions import dictfirst
 
 from .firstroundmixin import FirstRoundMixin
+from .otherturnmixin import OtherTurnMixin
 
 
 #############################################################################
 # BasicStrategy
 #############################################################################
-class BasicStrategy(FirstRoundMixin, Strategy):
+class BasicStrategy(FirstRoundMixin, OtherTurnMixin, Strategy):
     """Implementation d'une strategie simple."""
 
     ##
@@ -47,11 +46,3 @@ class BasicStrategy(FirstRoundMixin, Strategy):
         en:BoardEnemy | None = dictfirst(Board.boardEnemies)
         if en is not None:  # toujours vrai en debut de partie
             self.boardEnemy = en
-
-    ##
-    # otherTurn
-    ##
-    def otherTurn(self) -> None:
-        """Execute la strategy des tours suivant en utilisant le moteur."""
-        roundMe:RoundMe = Board.currentRound.roundMe
-        roundEnemy:RoundEnemy = Board.currentRound.roundEnemies[self.boardEnemy.entity]

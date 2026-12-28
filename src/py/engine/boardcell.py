@@ -7,6 +7,9 @@ from __future__ import annotations
 
 from typing import Final, overload
 
+from .relativecell import RelativeCell
+from .tool import Tool
+
 
 ########################################################################################
 # BoardCell
@@ -129,6 +132,32 @@ class BoardCell:
                        for newX in range(self.x + incX, x2, incX))
 
         return ret
+
+    ##
+    # getRelativeCells
+    ##
+    def getRelativeCells(self, tools:list[Tool]) -> dict[int,RelativeCell]:
+        """Determine les cellules que l on peut viser pour atteindre self.
+        Ne verifie pas que le tool peut atteindre la cellule visee.
+        
+        Args:
+            tools : la liste des tools dont on veut les relativeCells
+        
+        Returns:
+            La liste des relativeCells
+        """
+        ret:dict[int,RelativeCell] = {}
+        # TODO: tout
+        return ret
+
+    ##
+    # __addRelativeCell
+    ##
+    def __addRelativeCell(self, ret:dict[int,RelativeCell], reachableCell:Cell,
+                         direction:str, tool:Tool, percent:float) -> Cell | None:
+        """Macro pour getRelativeCells."""
+        # TODO: tout
+        return reachableCell
 
     ##
     # __str__

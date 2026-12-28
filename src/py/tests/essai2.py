@@ -1,17 +1,20 @@
 from leekwars.src.py.gamedebug import GD
-import copy
+from copy import deepcopy
 
-class Toto:
-    a:int
-    def __init__(self):
-        self.a = 1
+appliedEffectByCategories:dict[int,dict[int,list[list[int | bool]]]]
 
-elem:list[Toto] = [Toto(),Toto()]
+source = {1:{1:[[1,2,3,4],[1,2,3,4],[1,2,3,4],[1,2,3,4]],2:[[1,2,3,4],[1,2,3,4],[1,2,3,4],[1,2,3,4]]}}
 
-elem2 = copy.copy(elem)
-elem[0].a = 2
-print(elem2[0].a)
-print(elem[0].a)
+GD.addOperation()
+appliedEffectByCategories = deepcopy(source)
+GD.add(appliedEffectByCategories,"app", depth=4)
+GD.addOperation("deepcopy")
+appliedEffectByCategories = {cat: {k: [eff[:] for eff in v] for k, v in effects.items()} for cat, effects 
+in source.items()}
+GD.add(appliedEffectByCategories,"app2", depth=4)
+GD.addOperation("comprehensive")
+
+
 
 
 

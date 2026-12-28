@@ -21,6 +21,7 @@ class _Board:
     MAX_COORD:Final[int]    = 18
     MIN_COORD:Final[int]    = -17
     NB_CELLS:Final[int]     = 613  # 35*35/2+0.5
+    CENTER_CELL_ID:Final[int] = 306
 
     boardCellFromXY:dict[tuple[int, int], BoardCell]
     isFirstRound:bool

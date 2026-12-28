@@ -3,6 +3,8 @@
 
 """Mixin de basics strategy, gérant le premier tour."""
 
+from abc import ABC
+
 from leekwars.src.py.engine import (
     Board,
     BoardEnemy,
@@ -16,7 +18,7 @@ from leekwars.src.py.utils import dictfirst
 ########################################################################################
 # FirstRoundMixin
 ########################################################################################
-class FirstRoundMixin:
+class FirstRoundMixin(ABC):
     """Mixin de basics strategy, gérant le premier tour."""
 
     boardEnemy:BoardEnemy
