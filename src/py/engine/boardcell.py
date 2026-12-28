@@ -5,10 +5,11 @@
 
 from __future__ import annotations
 
-from typing import Final, overload
+from typing import TYPE_CHECKING, Final, overload
 
-from .relativecell import RelativeCell
-from .tool import Tool
+if TYPE_CHECKING:
+    from .relativecell import RelativeCell
+    from .tool import Tool
 
 
 ########################################################################################
@@ -138,11 +139,12 @@ class BoardCell:
     ##
     def getRelativeCells(self, tools:list[Tool]) -> dict[int,RelativeCell]:
         """Determine les cellules que l on peut viser pour atteindre self.
+
         Ne verifie pas que le tool peut atteindre la cellule visee.
-        
+
         Args:
             tools : la liste des tools dont on veut les relativeCells
-        
+
         Returns:
             La liste des relativeCells
         """
@@ -155,7 +157,11 @@ class BoardCell:
     ##
     def __addRelativeCell(self, ret:dict[int,RelativeCell], reachableCell:Cell,
                          direction:str, tool:Tool, percent:float) -> Cell | None:
-        """Macro pour getRelativeCells."""
+        """Macro pour getRelativeCells.
+
+        Returns:
+            TODO:
+        """
         # TODO: tout
         return reachableCell
 
