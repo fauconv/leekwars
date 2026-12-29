@@ -528,7 +528,7 @@ class RoundMe(RoundLeek):
         """
         self.roundObj.roundLeeksOnCell[self.currentCell.id] = None
         self.entity.moveToward(cell)
-        self.currentCell = cell
+        self.currentCell = self.entity.cell
         self.roundObj.roundLeeksOnCell[self.currentCell.id] = self
 
     ##

@@ -2,12 +2,12 @@
 # Copyright (c) 2026 FauconV
 
 """Script python qui initialise le moteur et choisi la strategie."""
-from leekwars.src.py.engine import Board, Strategy
+from leekwars.src.py.engine import Board, DefaultStrategy, Strategy
 from leekwars.src.py.gamedebug import GD
 
 # BoardEffect.checkData()  # test l integrite du code par rapport au nouveaute du jeu
 
-strategy:Strategy = Strategy()
+strategy:Strategy = DefaultStrategy()
 
 ##
 # strategies

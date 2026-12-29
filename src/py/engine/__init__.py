@@ -4,10 +4,10 @@
 """Package du moteur pour leekwars."""
 
 from .board import Board
-from .boardcell import BoardCell, InterCellInfo
+from .boardcell import BoardCell, InterCellInfo, RelativeCell
 from .boardeffect import BoardEffect
 from .boardleek import BoardAllie, BoardEnemy, BoardLeek, BoardMe
-from .relativecell import RelativeCell
+from .defaultstrategy import DefaultStrategy
 from .round import (
     Action,
     MoveAction,
@@ -37,6 +37,7 @@ __all__ = [
     "BoardLeek",
     "BoardMe",
     "ChipTool",
+    "DefaultStrategy",
     "InterCellInfo",
     "MoveAction",
     "RealRound",

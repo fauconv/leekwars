@@ -16,16 +16,14 @@ from leekwars.src.py.engine import (
 )
 from leekwars.src.py.gamedebug import GD
 
+from .root import Root
+
 
 ########################################################################################
 # SimulationMixin
 ########################################################################################
-class SimulationMixin(ABC):
+class SimulationMixin(Root, ABC):
     """Algo de la simulation."""
-
-    boardEnemy:BoardEnemy
-    roundMe:RoundMe
-    roundEnemy:RoundEnemy
 
     ##
     # simulation

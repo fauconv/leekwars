@@ -7,8 +7,6 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Final, overload
 
-from .relativecell import RelativeCell
-
 if TYPE_CHECKING:
     from .tool import Tool
 
@@ -324,3 +322,31 @@ class InterCellInfo:
     def __str__(self) -> str:
         """Les objets de engine renvoi aux moins leur nom et leur id."""  # ruff: ignore[missing-docstring-returns-section]
         return f"{self.__class__.__name__} : ({self.distance})"
+
+
+########################################################################################
+# RelativeCell
+########################################################################################
+class RelativeCell:
+    """Cellule relative a une target.
+
+    Une targetCell est une cellule qui contient un poireau.
+    une RelativeCell est une cellule qui peut etre visé par une des armes.
+    de tools et toucher la targetCell via l'AOE.
+    """
+    cell:BoardCell        # la cellule vise
+    AoE:float
+    targetCell:BoardCell  # la cellule qui contient vraiment le poireau cible
+    tools:dict[Tool,Tool]  # on doit mettre un dict pour s'assurer de l unicité
+
+    ##
+    # __init__
+    ##
+    def __init__(self, cell:BoardCell, AoE:float, targetCell:BoardCell,
+                 tools:dict[Tool, Tool]) -> None:
+        """Attention le tableau tools n'est pas copie."""
+        self.cell = cell
+        self.AoE = AoE
+        self.targetCell = targetCell
+        self.tools = tools
+

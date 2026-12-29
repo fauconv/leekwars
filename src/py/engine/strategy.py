@@ -3,45 +3,49 @@
 
 """Classe exemple pour créer une nouvelle strategie de combat."""
 
+from abc import ABC, abstractmethod
 from typing import Self
 
 
 ########################################################################################
 # Strategy
 ########################################################################################
-class Strategy:
-    """Classe par defaut pour une strategie."""
+class Strategy(ABC):
+    """La classe doit implementer 4 méthodes."""
 
     ##
     # isValide
     ##
     @classmethod
+    @abstractmethod
     def isValide(cls: type[Self])  -> bool:
         """Renvoi True si la stratégie est utilisable pour ce combat.
 
         Returns:
-            Toujours True, car la stratégie par défaut est toujours utilisable.
+            True si la stratégie est utilisable pour ce combat.
         """
-        return True
 
     ##
     # __init__
     ##
+    @abstractmethod
     def __init__(self) -> None:
         """Initiation de la strategie.
 
-        On ne fait rien car la stratégie par défaut ne nécessite pas d'initialisation.
+        Executé seulement au premier tour avant de début du tour, mais
+        après l'initialisation du board.
         """
 
     ##
     # firstTurn
     ##
-    def firstTurn(self) -> None:  # ruff: ignore[unused-self]
-        """Execute la strategy du premier tour en utilisant le moteur."""
-        Fight.me.say("Je n'ai pas été codé pour ce mode de combat. Je ne ferai rien !")
+    @abstractmethod
+    def firstTurn(self) -> None:
+        """Execute la strategy du premier tour."""
 
     ##
     # otherTurn
     ##
+    @abstractmethod
     def otherTurn(self) -> None:
         """Execute la strategy des tours suivant en utilisant le moteur."""
