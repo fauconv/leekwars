@@ -166,10 +166,8 @@ class BoardCell:
                     case Item.LaunchType.LINE:
                         pass
                     case _:  #  Tool.LAUNCH_TYPE_SQUARE
+                        pass
 
-                
-
-        # TODO: tout
         return ret
 
     ##
