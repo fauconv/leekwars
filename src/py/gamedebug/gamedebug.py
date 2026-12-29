@@ -235,4 +235,6 @@ class GameDebug:
             short=False, totalCount=True)
         print(cls.__str)  # ruff: ignore[T201]
         cls.__str = ""
+        cls.__opt = 0
+        cls.__ram = 0
         Debug.pause()
