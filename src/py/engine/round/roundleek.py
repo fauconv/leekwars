@@ -11,11 +11,12 @@ from typing import TYPE_CHECKING, overload
 
 from leekwars.src.py.utils import SET_WEAPON_COST, dictpush
 
+from ..boardcell import BoardCell
 from ..boardeffect import BoardEffect
 from .roundtool import RoundChip, RoundTool, RoundWeapon
 
 if TYPE_CHECKING:
-    from ..boardcell import BoardCell, InterCellInfo
+    from ..boardcell import InterCellInfo
     from ..boardleek import BoardAllie, BoardEnemy, BoardLeek, BoardMe
     from .action import Action
     from .round import Round
