@@ -200,7 +200,13 @@ class RoundLeek(ABC):
             self.currentCell = leek.currentCell
             self.moveState = leek.moveState
             self.combatState = leek.combatState
-            self.appliedEffectByCategories = {cat: {k: [eff[:] for eff in v] for k, v in effects.items()} for cat, effects in leek.appliedEffectByCategories.items()}
+            self.appliedEffectByCategories = {
+                cat: {
+                    k: [eff[:] for eff in v]
+                    for k, v in effects.items()
+                }
+                for cat, effects in leek.appliedEffectByCategories.items()
+            }
             self.roundWeapons = {}
             self.roundChips = {}
             self.roundToolsByCategory = {}
@@ -262,8 +268,8 @@ class RoundLeek(ABC):
         self.minMagic = self.maxMagic = self.midMagic = ent.magic
         self.minScience = self.maxScience = self.midScience = ent.science
         self.minWisdom = self.maxWisdom = self.midWisdom = ent.wisdom
-        self.minAbsoluteShield = self.maxAbsoluteShield = self.midAbsoluteShield = ent.absoluteShield  # ruff: ignore[E501]
-        self.minRelativeShield = self.maxRelativeShield = self.midRelativeShield = ent.relativeShield  # ruff: ignore[E501]
+        self.minAbsoluteShield = self.maxAbsoluteShield = self.midAbsoluteShield = ent.absoluteShield  # ruff: ignore[line-too-long]
+        self.minRelativeShield = self.maxRelativeShield = self.midRelativeShield = ent.relativeShield  # ruff: ignore[line-too-long]
         self.minDmgReturn = self.maxDmgReturn = self.midDmgReturn = ent.damageReturn
         self.minMP = self.maxMP = self.midMP = ent.mp
         self.minPower = self.maxPower = self.midPower = ent.power
@@ -335,7 +341,7 @@ class RoundLeek(ABC):
         Returns:
             un dictionnaire {Cell: remainingMP}
         """
-        from ..board import Board
+        from ..board import Board  # ruff: ignore[import-outside-top-level]
 
         reachableCells:dict[int,list[BoardCell]] = {remainingMP:[
             Board.boardCells[self.currentCell.id]]}
@@ -358,7 +364,7 @@ class RoundLeek(ABC):
     # __str__
     ##
     def __str__(self) -> str:
-        """Les objets de engine renvoi aux moins leur nom et leur id."""  # ruff: ignore[DOC201]
+        """Les objets de engine renvoi aux moins leur nom et leur id."""  # ruff: ignore[missing-docstring-returns-section]
         return f"{self.__class__.__name__}: {self.boardLeek.name}"
 
 
@@ -475,8 +481,8 @@ class RoundMe(RoundLeek):
         super().__init__(roundObj, leek)
         if isinstance(leek, RoundMe):
             # clonage
-            self.__relativeCenterCell = leek.__relativeCenterCell  # ruff: ignore[SLF001]
-            self.__pathToCenter = leek.__pathToCenter.copy()  # ruff: ignore[SLF001]
+            self.__relativeCenterCell = leek.__relativeCenterCell  # ruff: ignore[private-member-access]
+            self.__pathToCenter = leek.__pathToCenter.copy()  # ruff: ignore[private-member-access]
         else:
             # premier tour ou cas normal
             self.__relativeCenterCell = None
@@ -503,7 +509,7 @@ class RoundMe(RoundLeek):
     ##
     def setWeaponUpdate(self,roundWeapon:RoundWeapon) -> None:
         """Racourcis pour setWeapon + update du round.
-        
+
         Attention on ne verifie pas qu'on a assez de PT pour le faire.
         """
         self.entity.setWeapon(roundWeapon.item)
@@ -517,7 +523,7 @@ class RoundMe(RoundLeek):
     ##
     def moveTowardUpdate(self, cell:Cell) -> None:
         """Racourcis pour moveToward + update du round.
-        
+
         Attention on ne verifie pas qu'on a assez de MP pour le faire
         """
         self.roundObj.roundLeeksOnCell[self.currentCell.id] = None
@@ -536,7 +542,7 @@ class RoundMe(RoundLeek):
         """
         if self.__relativeCenterCell is not None:
             return self.__relativeCenterCell
-        from ..board import Board
+        from ..board import Board  # ruff: ignore[import-outside-top-level]
         if not Board.centerBoardCell.isDeadEnd:
             self.__pathToCenter = self.currentCell.path(Board.centerBoardCell.cell)
         if self.__pathToCenter:

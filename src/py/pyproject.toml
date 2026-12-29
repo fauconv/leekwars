@@ -15,7 +15,7 @@ src = ["../../../"]
 line-length = 88
 target-version = "py312" 
 output-format = "concise"
-output-prefer-rule-codes = true
+output-prefer-rule-codes = false
 builtins = [
     "Debug",
     "Fight",
@@ -60,7 +60,6 @@ ignore = [
     "E231", # Autorise a ne pas avoir d espace apres ":"
     "PLR0913", # Autorise plus de parametre
     "PLR0917", # Autorise plus de parametre
-    "RUF106", # Autorise les codes courts (ex: B006) dans les commentaires d'exclusion
     "TID252", # Autorise les imports de type dans les blocs if TYPE_CHECKING
     "TD002", # Autorise les TODO: sans auteur
     "TD003", # Autorise les TODO sans lien vers un ticket

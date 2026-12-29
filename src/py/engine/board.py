@@ -97,7 +97,7 @@ class _Board:
                     if (direction not in cell.neighbors
                         or cell.neighbors[direction].isDeadEnd):
                         deadCount += 1
-                if deadCount >= 3:  # ruff: ignore[PLR2004]
+                if deadCount >= 3:  # ruff: ignore[magic-value-comparison]
                     cell.isDeadEnd = True
                     deadEndLoop = True
 

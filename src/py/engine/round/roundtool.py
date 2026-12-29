@@ -50,7 +50,7 @@ class RoundTool(ABC):
     # __str__
     ##
     def __str__(self) -> str:
-        """Les objets de engine renvoi aux moins leur nom et leur id."""  # ruff: ignore[DOC201]
+        """Les objets de engine renvoi aux moins leur nom et leur id."""  # ruff: ignore[missing-docstring-returns-section]
         return f"{self.__class__.__name__}: {self.item.name}"
 
 

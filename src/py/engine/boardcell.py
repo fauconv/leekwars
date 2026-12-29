@@ -44,6 +44,19 @@ class BoardCell:
         "rightBottom"
     ]
 
+    HEIGHT_DIRECTION:Final[list[str]] = [
+        "top",
+        "bottom"
+    ]
+
+    WIDTH_DIRECTION:Final[list[str]] = [
+        "left",
+        "right"
+    ]
+
+    AOE_DEC_LINE_FACTOR:Final[float] = 0.2
+    AOE_DEC_DIAG_FACTOR:Final[float] = 0.4
+
     id:int
     x:int
     y:int
@@ -95,7 +108,7 @@ class BoardCell:
             for cellToId in range(self.id + 1):
                 cellTo:BoardCell = cells[cellToId]
                 if not cellTo.isWall:
-                    self.interCellInfo[cellToId] = cellTo.interCellInfo[self.id] = InterCellInfo(maxAOERange, self, cellTo)  # ruff: ignore[E501]
+                    self.interCellInfo[cellToId] = cellTo.interCellInfo[self.id] = InterCellInfo(maxAOERange, self, cellTo)  # ruff: ignore[line-too-long]
 
     ##
     # getTrajectory
@@ -108,7 +121,7 @@ class BoardCell:
         Returns:
             Une liste de BoardCell entre self et endCell.
         """
-        from .board import Board
+        from .board import Board  # ruff: ignore[import-outside-top-level]
         x2:int = endCell.x
         y2:int = endCell.y
         dx:int = x2 - self.x
@@ -155,38 +168,115 @@ class BoardCell:
 
         for tool in tools:
             # cas des monocibles : je vise directement le poireau
-            self.__addRelativeCell(ret, self, tool, 1.0)
+            if self.id in ret:
+                ret[self.id].tools[tool] = tool
+            else:
+                ret[self.id] = RelativeCell(self, 1.0, self, {tool:tool})
 
             if tool.isAOE:
                 match tool.AOELaunchType:
                     case Item.LaunchType.CIRCLE:
-                        pass
+                        self.__addCircleRelativeCells(ret, tool)
                     case Item.LaunchType.DIAGONAL:
-                        pass
+                        for direction in BoardCell.DIAG_DIRECTION:
+                            self.__addRelativeLine(
+                                ret, self, direction, tool, tool.AOERange,
+                                BoardCell.AOE_DEC_DIAG_FACTOR)
                     case Item.LaunchType.LINE:
-                        pass
-                    case _:  #  Tool.LAUNCH_TYPE_SQUARE
-                        pass
-
+                        for direction in BoardCell.LINE_DIRECTION:
+                            self.__addRelativeLine(
+                                ret, self, direction, tool, tool.AOERange,
+                                BoardCell.AOE_DEC_LINE_FACTOR)
+                    case _:  # Tool.LAUNCH_TYPE_SQUARE
+                        self.__addSquareRelativeCells(ret, tool)
         return ret
 
     ##
-    # __addRelativeCell
+    # __addCircleRelativeCells
     ##
-    def __addRelativeCell(self, ret:dict[int,RelativeCell], reachableCell:BoardCell,
-                          tool:Tool, percent:float) -> None:
-        """Macro pour getRelativeCells."""
-        if reachableCell.id in ret:
-            ret[reachableCell.id].tools[tool] = tool
-        else:
-            ret[reachableCell.id] = RelativeCell(reachableCell, percent, self, {tool:tool})
+    def __addCircleRelativeCells(self, ret:dict[int,RelativeCell],
+                                 tool:Tool) -> None:
+        """Ajoute les cellules atteignables par une zone circulaire."""
+        for direction in BoardCell.HEIGHT_DIRECTION:
+            self.__addRelativeLine(
+                ret, self, direction, tool, tool.AOERange,
+                BoardCell.AOE_DEC_LINE_FACTOR)
+
+        for direction in BoardCell.WIDTH_DIRECTION:
+            reachableCell:BoardCell | None = self
+            percent:float = 1.0
+            for i in range(tool.AOERange, 0, -1):
+                reachableCell = self.__addRelativeLine(
+                    ret, reachableCell, direction, tool, 1,
+                    BoardCell.AOE_DEC_LINE_FACTOR)
+                if reachableCell is None:
+                    break
+                percent -= BoardCell.AOE_DEC_LINE_FACTOR
+                for direction2 in BoardCell.HEIGHT_DIRECTION:
+                    self.__addRelativeLine(
+                        ret, reachableCell, direction2, tool, i - 1,
+                        BoardCell.AOE_DEC_LINE_FACTOR, percent)
+
+    ##
+    # __addSquareRelativeCells
+    ##
+    def __addSquareRelativeCells(self, ret:dict[int,RelativeCell],
+                                 tool:Tool) -> None:
+        """Ajoute les cellules atteignables par une zone carree."""
+        for direction in BoardCell.HEIGHT_DIRECTION:
+            self.__addRelativeLine(
+                ret, self, direction, tool, tool.AOERange,
+                BoardCell.AOE_DEC_LINE_FACTOR)
+
+        for direction in BoardCell.WIDTH_DIRECTION:
+            reachableCell:BoardCell | None = self
+            for _ in range(tool.AOERange):
+                reachableCell = self.__addRelativeLine(
+                    ret, reachableCell, direction, tool, 1,
+                    BoardCell.AOE_DEC_LINE_FACTOR)
+                if reachableCell is None:
+                    break
+                for direction2 in BoardCell.HEIGHT_DIRECTION:
+                    self.__addRelativeLine(
+                        ret, reachableCell, direction2, tool, tool.AOERange,
+                        BoardCell.AOE_DEC_LINE_FACTOR)
+
+    ##
+    # __addRelativeLine
+    ##
+    def __addRelativeLine(self,
+                          ret:dict[int,RelativeCell],
+                          reachableCell:BoardCell | None,
+                          direction:str,
+                          tool:Tool,
+                          steps:int,
+                          factor:float,
+                          percent:float = 1.0) -> BoardCell | None:
+        """Ajoute une ligne de cellules atteignables.
+
+        Returns:
+            La derniere cellule atteinte.
+        """
+        for _ in range(steps):
+            percent -= factor
+            if reachableCell is None:
+                return None
+            reachableCell = reachableCell.neighbors.get(direction)
+            if reachableCell is None or reachableCell.isWall:
+                return None
+            if reachableCell.id in ret:
+                ret[reachableCell.id].tools[tool] = tool
+            else:
+                ret[reachableCell.id] = RelativeCell(
+                    reachableCell, percent, self, {tool:tool})
+        return reachableCell
 
     ##
     # __str__
     ##
     def __str__(self) -> str:
-        """Les objets de engine renvoi aux moins leur nom et leur id."""  # ruff: ignore[DOC201]
-        return f"{self.__class__.__name__}: {{ id:{self.id} x:{self.x} y:{self.y} isWall:{self.isWall} }}"  # ruff: ignore[E501]
+        """Les objets de engine renvoi aux moins leur nom et leur id."""  # ruff: ignore[missing-docstring-returns-section]
+        return f"{self.__class__.__name__}: {{ id:{self.id} x:{self.x} y:{self.y} isWall:{self.isWall} }}"  # ruff: ignore[line-too-long]
 
 
 ########################################################################################
@@ -232,5 +322,5 @@ class InterCellInfo:
     # __str__
     ##
     def __str__(self) -> str:
-        """Les objets de engine renvoi aux moins leur nom et leur id."""  # ruff: ignore[DOC201]
+        """Les objets de engine renvoi aux moins leur nom et leur id."""  # ruff: ignore[missing-docstring-returns-section]
         return f"{self.__class__.__name__} : ({self.distance})"

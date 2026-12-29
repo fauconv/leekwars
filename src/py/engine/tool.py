@@ -49,7 +49,7 @@ class Tool(ABC):
     ##
     # __init__
     ##
-    def __init__(self, item:Weapon | Chip) -> None:  # ruff: ignore[PLR0912]
+    def __init__(self, item:Weapon | Chip) -> None:  # ruff: ignore[too-many-branches]
         """Constructeur de la classe Tool (Abstract Base Class)."""
         self.item     = item
         self.areaType = item.area
@@ -72,10 +72,10 @@ class Tool(ABC):
             boardEffect:BoardEffect = BoardEffect(effect, self)
             self.boardEffects.append(boardEffect)
             self.categories[boardEffect.category] = boardEffect.category
-            self.targetAllie     = self.targetAllie     or boardEffect.targetAllie  # ruff: ignore[E272]
-            self.targetCaster    = self.targetCaster    or boardEffect.targetCaster  # ruff: ignore[E272]
-            self.targetEnemy     = self.targetEnemy     or boardEffect.targetEnemy  # ruff: ignore[E272]
-            self.targetSummon    = self.targetSummon    or boardEffect.targetSummon  # ruff: ignore[E272]
+            self.targetAllie     = self.targetAllie     or boardEffect.targetAllie  # ruff: ignore[multiple-spaces-before-keyword]
+            self.targetCaster    = self.targetCaster    or boardEffect.targetCaster  # ruff: ignore[multiple-spaces-before-keyword]
+            self.targetEnemy     = self.targetEnemy     or boardEffect.targetEnemy  # ruff: ignore[multiple-spaces-before-keyword]
+            self.targetSummon    = self.targetSummon    or boardEffect.targetSummon  # ruff: ignore[multiple-spaces-before-keyword]
             self.targetNonSummon = self.targetNonSummon or boardEffect.targetNonSummon
 
         self.isLaser = False
@@ -147,7 +147,7 @@ class Tool(ABC):
                 self.AOERange = 0
                 self.AOELaunchType = Item.LaunchType.LINE  # juste pour qu'il soit def
                 Debug.log(f"Tool.__init__:AreaType ({self.areaType}) inconnu",Color.RED)
-                Registers.set(f"({self.areaType}) Tool.__init__", f"AreaType ({self.areaType}) inconnu")  # ruff: ignore[E501]
+                Registers.set(f"({self.areaType}) Tool.__init__", f"AreaType ({self.areaType}) inconnu")  # ruff: ignore[line-too-long]
 
         self.maxAOERange = self.maxRange + self.AOERange
         self.minAOERange = max(self.minRange - self.AOERange,0)
@@ -156,7 +156,7 @@ class Tool(ABC):
     # __str__
     ##
     def __str__(self) -> str:
-        """Les objets de engine renvoi aux moins leur nom et leur id."""  # ruff: ignore[DOC201]
+        """Les objets de engine renvoi aux moins leur nom et leur id."""  # ruff: ignore[missing-docstring-returns-section]
         return f"{self.__class__.__name__}: {self.item.name} ({self.maxAOERange})"
 
 

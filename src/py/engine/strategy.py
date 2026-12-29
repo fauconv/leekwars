@@ -36,7 +36,7 @@ class Strategy:
     ##
     # firstTurn
     ##
-    def firstTurn(self) -> None:  # ruff: ignore[PLR6301]
+    def firstTurn(self) -> None:  # ruff: ignore[unused-self]
         """Execute la strategy du premier tour en utilisant le moteur."""
         Fight.me.say("Je n'ai pas été codé pour ce mode de combat. Je ne ferai rien !")
 
