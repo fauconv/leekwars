@@ -5,17 +5,11 @@
 
 from abc import ABC
 
-from leekwars.src.py.engine import (
-    Board,
-    BoardEnemy,
-    BoardMe,
-    RoundEnemy,
-    RoundMe,
-    RoundWeapon,
-)
+from leekwars.src.py.engine import Board, RoundWeapon
 from leekwars.src.py.utils import dictfirst
 
 from .root import Root
+
 
 ########################################################################################
 # FirstRoundMixin
@@ -54,4 +48,3 @@ class FirstRoundMixin(Root, ABC):
 
         if relativeCenter is not None:
             self.roundMe.moveTowardUpdate(relativeCenter)
-

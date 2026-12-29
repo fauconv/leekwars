@@ -349,4 +349,3 @@ class RelativeCell:
         self.AoE = AoE
         self.targetCell = targetCell
         self.tools = tools
-
