@@ -30,6 +30,7 @@ class SimulationMixin(Root, ABC):
     # simulation
     ##
     def simulation(self) -> None:
+        """Effectue la simulation d anticipation."""
         w = dictfirst(Board.boardMe.weaponTools)
         if w is not None:
             l = Board.centerBoardCell.getRelativeCells([w])

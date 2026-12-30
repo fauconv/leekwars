@@ -209,7 +209,7 @@ class RoundLeek(ABC):
             for category in BoardEffect.Category:
                 self.roundToolsByCategory[category] = []
             for roundTool in leek.roundChips.values():
-                c:RoundChip = RoundChip(roundTool, self.boardLeek.isMe)
+                c:RoundChip = RoundChip(roundTool, isMe=self.boardLeek.isMe)
                 for category in c.tool.categories:
                     self.roundToolsByCategory[category].append(c)
                 self.roundChips[c.item] = c
@@ -398,7 +398,7 @@ class RoundEnemy(RoundLeek):
                 d2:int = myInter[previousRoundEnemy.currentCell.id].distance
                 if d1 < d2:
                     self.moveState = RoundLeek.MoveState.APPROACH
-                else:
+                elif d1 > d2:
                     self.moveState = RoundLeek.MoveState.ESCAPE
                 d1 = centerInter[self.currentCell.id].distance
                 d2 = centerInter[previousRoundEnemy.currentCell.id].distance

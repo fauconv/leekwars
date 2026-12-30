@@ -6,9 +6,7 @@
 from leekwars.src.py.engine import (
     Board,
     BoardCell,
-    BoardLeek,
     RelativeCell,
-    Round,
     RoundLeek,
     Tool,
 )
@@ -17,7 +15,7 @@ from leekwars.src.py.engine import (
 ########################################################################################
 # MoveCell
 ########################################################################################
-class MoveCell():
+class MoveCell:
     """Une cellule ou le owner peut aller ce tour."""
 
     myCell:BoardCell
@@ -31,19 +29,21 @@ class MoveCell():
     ##
     # __init__
     ##
-    def __init__(self, 
-                 boardCell:BoardCell,  
+    def __init__(self,
+                 boardCell:BoardCell,
                  simsList:dict[int, RoundLeek],
                  enemyCellId:int,
                  enemyTools:list[Tool],
                  enemyRelativeCells:dict[int,RelativeCell]
                 ) -> None:
-        """Constructeur
+        """Constructeur.
 
         Args:
             boardCell : la cell de la moveCell
             simsList : la liste des leek qui arrive a cette cell avec leurs actions
             enemyCellId : l id de la cell ou est l enemy
+            enemyTools:  TODO
+            enemyRelativeCells: TODO
         """
         self.myCell = boardCell
         self.simulations = simsList
@@ -53,9 +53,3 @@ class MoveCell():
         self.myRelativeCells = boardCell.getRelativeCells(enemyTools)
         # je filtre les enemyRelativeCells
         # pour ne garder que les atteignables
-
-
-
-
-
-

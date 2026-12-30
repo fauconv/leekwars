@@ -39,8 +39,8 @@ class FirstRoundMixin(Root, ABC):
             roundWeapon:RoundWeapon | None = dictfirst(self.roundMe.roundWeapons)
             if roundWeapon is not None:
                 Board.currentRound.setWeaponUpdate(roundWeapon.item)
-                Debug.log(f"FirstRoundMixin.firstTurn: Weapon({roundWeapon.item.name}) nom prévu par la stratégie.")  # ruff: ignore[E501]
-                Registers.set(f"({roundWeapon.item.name}) FirstRoundMixin.firstTurn",f"Weapon({roundWeapon.item.name}) nom prévu par la stratégie.")  # ruff: ignore[E501]
+                Debug.log(f"FirstRoundMixin.firstTurn: Weapon({roundWeapon.item.name}) nom prévu par la stratégie.")  # ruff: ignore[line-too-long]
+                Registers.set(f"({roundWeapon.item.name}) FirstRoundMixin.firstTurn",f"Weapon({roundWeapon.item.name}) nom prévu par la stratégie.")  # ruff: ignore[line-too-long]
             else:
                 Debug.log("FirstRoundMixin.firstTurn: Pas d'arme.")
                 Registers.set("FirstRoundMixin.firstTurn", "Pas d'arme.")
