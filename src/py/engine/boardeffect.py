@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, Final, Self
 
 if TYPE_CHECKING:
     from .round.roundleek import RoundLeek
+    from .boardleek import BoardLeek
 
 
 ########################################################################################
@@ -178,7 +179,22 @@ class BoardEffect:
                     nbTargets:int,
                     midCriticalLuck:float) -> None:
         """Calcul les nouvelles caracteristique du shooter et de la target."""
-        pass  # TODO: a faire ici
+        targetLeek:BoardLeek = target.boardLeek
+        shooterLeek:BoardLeek = shooter.boardLeek
+        if (targetLeek.isAllie and shooterLeek.isAllie and not self.targetAllie or
+            targetLeek.isEnemy and shooterLeek.isEnemy and not self.targetAllie or
+            targetLeek.isEnemy and shooterLeek.isAllie and not self.targetEnemy or
+            targetLeek.isAllie and shooterLeek.isEnemy and not self.targetEnemy or
+            targetLeek.isSummon and not self.targetSummon or
+            not targetLeek.isSummon and not self.targetNonSummon or
+            self.modNoRep and self.effectType in target.appliedEffectByCategories[self.category] or
+            shooter.entity == target.entity and not self.targetCaster):
+            return
+        
+        if self.modMulti:
+            AoE *= nbTargets
+        
+        getattr(self, self.simulateUseFunction)(shooter,target)
 
     ##
     # __str__
