@@ -282,7 +282,7 @@ class RoundLeek(ABC):
                 BoardEffect.TYPE_TRANSLATOR[effectType][1]], effectType, effect.raw)
 
         for chipTool in self.boardLeek.chipTools.values():
-            c:RoundChip = RoundChip(chipTool, self.boardLeek.isMe)
+            c:RoundChip = RoundChip(chipTool, isMe=self.boardLeek.isMe)
             for category in c.tool.categories:
                 self.roundToolsByCategory[category].append(c)
             self.roundChips[c.item] = c
