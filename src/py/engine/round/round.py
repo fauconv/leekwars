@@ -7,7 +7,11 @@ from abc import ABC
 from enum import IntEnum
 from typing import TYPE_CHECKING
 
-from .roundleek import RoundAllie, RoundEnemy, RoundLeek, RoundMe
+from leekwars.src.py.utils import AOE_DEC_LINE_FACTOR, SET_WEAPON_COST
+
+from .roundleek import RoundAllie, RoundEnemy, RoundLeek, RoundMe, RoundWeapon, RoundChip
+from .roundtool import RoundTool
+from ..boardcell import BoardCell
 
 if TYPE_CHECKING:
     from ..board import _Board
@@ -37,9 +41,112 @@ class Round(ABC):
 
     roundEnemies:dict[Entity,RoundEnemy]
     roundAllies:dict[Entity,RoundAllie]
+    roundLeeks:dict[Entity,RoundLeek]
 
     maxAOERange:int
     whoHasMaxAOERange:Who
+
+    ##
+    # routes
+    ##
+    def routes(self, currentCell:BoardCell, remainingMP:int) -> dict[BoardCell, int]:
+        """Retourne les cellId  atteignables avec remainingMP.
+        
+        A partir de la position currentCell.
+
+        Args:
+            remainingMP : nombre de MP qui peuvent etre utilise
+
+        Returns:
+            un dictionnaire {Cell: remainingMP}
+        """
+        from ..board import Board  # ruff: ignore[import-outside-top-level]
+
+        reachableCells:dict[int,list[BoardCell]] = {remainingMP:[
+            Board.boardCells[currentCell.id]]}
+        flatReachableCells:dict[BoardCell, int] = {currentCell: remainingMP}
+        for i in range(remainingMP, 0, -1):
+            futurMP:int = i - 1
+            reachableCells[futurMP] = []
+            for cell in reachableCells[i]:
+                for direction in BoardCell.LINE_DIRECTION:
+                    if direction in cell.neighbors:
+                        voisin = cell.neighbors[direction]
+                        if (voisin not in flatReachableCells and
+                            not voisin.isWall and
+                            self.roundLeeksOnCell[voisin.id] is None):
+                            reachableCells[futurMP].append(voisin)
+                            flatReachableCells[voisin] = futurMP
+        return flatReachableCells
+
+    ##
+    # simulateSetWeapon(self.__weapon)
+    ##
+    def simulateSetWeapon(self, entity:Entity, weapon:Weapon):
+        leek:RoundLeek = self.roundLeeks[entity]
+        leek.minTP -= SET_WEAPON_COST
+        leek.maxTP -= SET_WEAPON_COST
+        leek.midTP -= SET_WEAPON_COST
+        leek.roundWeapon = leek.roundWeapons[weapon]
+
+    ##
+    # simulateSetWeapon(self.__weapon)
+    ##
+    def simulateMoveToward(self, entity:Entity, cell:Cell, usedMP:int):
+        leek:RoundLeek = self.roundLeeks[entity]
+        leek.minMP -= usedMP
+        leek.maxMP -= usedMP
+        leek.midMP -= usedMP
+        self.roundLeeksOnCell[leek.currentCell.id] = None
+        leek.currentCell = cell
+        self.roundLeeksOnCell[cell.id] = leek
+
+    ##
+    # simulateUseChipOnCell
+    ##
+    def simulateUseChipOnCell(self, entity:Entity, chip:Chip, targetCell:Cell):
+        owner:RoundLeek = self.roundLeeks[entity]
+        rc:RoundChip = owner.roundChips[chip]  #attention sa crache si on appel une chip que l'entite n a pas
+        self.__simulateUseOnCell(owner, rc, Fight.me.chipTargets(rc.item, targetCell), targetCell)  # TODO: Refaire la fonction manuellement
+
+    ##
+    # simulateUseWeaponOnCell
+    ##
+    def simulateUseWeaponOnCell(self, entity:Entity, targetCell:Cell):
+        owner:RoundLeek = self.roundLeeks[entity]
+        rw:RoundWeapon | None = owner.roundWeapon
+        if rw is not None:
+            self.__simulateUseOnCell(owner, rw, Fight.me.weaponTargets(targetCell, rw.item), targetCell)  # TODO: Refaire la fonction manuellement
+    
+    ##
+    # _simulateUseOnCell
+    ##
+    def __simulateUseOnCell(self, owner: RoundLeek, roundTool: RoundTool, targets:list[Entity], cell:Cell):
+        t = roundTool.tool
+        cost = t.cost
+        owner.minTP -= cost
+        owner.maxTP -= cost
+        owner.midTP -= cost
+        roundTool.cooldown = t.cooldown
+        if roundTool.usable > 0:
+            roundTool.usable -= 1
+        midCriticalLuck:float = owner.midAgility/1000.0
+        if owner.maxAgility <= 0:
+            midCriticalLuck = 0.0
+        elif midCriticalLuck > 1.0:
+            midCriticalLuck = 1.0
+        nbTargets:int = len(targets)
+        from ..board import Board
+        inters:list[InterCellInfo] = Board.boardCells[cell.id].interCellInfo
+        AoEs:list[float] = [max(0.0, 1.0-inters[self.roundLeeks[entity].currentCell.id].distance*AOE_DEC_LINE_FACTOR) for entity in targets]
+
+        for effect in t.boardEffects:
+            if effect.modOnCast:
+                effect.simulateUse(owner, owner, 1.0, 1, midCriticalLuck)
+            else:
+                for i, entity in enumerate(targets):
+                    target:RoundLeek = self.roundLeeks[entity]
+                    effect.simulateUse(owner, target, AoEs[i], nbTargets, midCriticalLuck)
 
 
 ########################################################################################
@@ -66,11 +173,12 @@ class RealRound(Round):
         self.whoHasMaxAOERange = Round.Who.ME
         self.roundEnemies = {}
         self.roundAllies = {}
+        self.roundLeeks = {}
 
         # add me et enemies
         if previousRound is not None and prevPreviousRound is not None:
             centerInter:list[InterCellInfo] = board.centerBoardCell.interCellInfo
-            self.roundMe = RoundMe(self, board.boardMe, centerInter,
+            self.roundMe = RoundMe(board.boardMe, centerInter,
                                    previousRound.roundMe, prevPreviousRound.roundMe)
             self.roundLeeksOnCell[self.roundMe.currentCell.id] = self.roundMe
             self.maxAOERange = self.roundMe.maxAOERange
@@ -80,23 +188,25 @@ class RealRound(Round):
             for enemy in board.boardEnemies.values():
                 if not enemy.entity.alive:
                     continue
-                self.appendEnemy(RoundEnemy(self, enemy, myInter, centerInter,
+                self.appendEnemy(RoundEnemy(enemy, myInter, centerInter,
                                             previousRound.roundEnemies[enemy.entity]))
         else:
-            self.roundMe = RoundMe(self, board.boardMe)
+            self.roundMe = RoundMe(board.boardMe)
+            self.roundLeeks[self.roundMe.entity] = self.roundMe
             self.roundLeeksOnCell[self.roundMe.currentCell.id] = self.roundMe
             self.maxAOERange = self.roundMe.maxAOERange
             for enemy in board.boardEnemies.values():
                 if not enemy.entity.alive:
                     continue
-                self.appendEnemy(RoundEnemy(self,enemy))
+                self.appendEnemy(RoundEnemy(enemy))
 
         # add allies
         for allie in board.boardAllies.values():
             if not allie.entity.alive:
                 continue
-            en:RoundAllie = RoundAllie(self,allie)
+            en:RoundAllie = RoundAllie(allie)
             self.roundAllies[en.entity] = en
+            self.roundLeeks[en.entity] = en
             self.roundLeeksOnCell[en.currentCell.id] = en
 
     ##
@@ -105,6 +215,7 @@ class RealRound(Round):
     def appendEnemy(self, en:RoundEnemy) -> None:
         """Juste pour factoriser le code de l init."""
         self.roundEnemies[en.entity] = en
+        self.roundLeeks[en.entity] = en
         self.roundLeeksOnCell[en.currentCell.id] = en
         if en.maxAOERange == self.maxAOERange:
             if self.whoHasMaxAOERange == Round.Who.ME:
@@ -138,6 +249,7 @@ class RealRound(Round):
         for leekId, leek in toDelete:
             self.roundLeeksOnCell[leek.currentCell.id] = None
             del self.roundEnemies[leekId]
+            del self.roundLeeks[leekId]
         toDelete2:list[tuple[Entity,RoundAllie]] = [
             (key, leek)
             for key, leek in self.roundAllies.items()
@@ -146,6 +258,7 @@ class RealRound(Round):
         for leekId, leek in toDelete2:
             self.roundLeeksOnCell[leek.currentCell.id] = None
             del self.roundAllies[leekId]
+            del self.roundLeeks[leekId]
 
         self.roundLeeksOnCell[self.roundMe.currentCell.id] = None
         self.roundMe.update()
@@ -158,6 +271,37 @@ class RealRound(Round):
             self.roundLeeksOnCell[leek.currentCell.id] = None
             leek.update()
             self.roundLeeksOnCell[leek.currentCell.id] = leek
+
+    ##
+    # setWeaponUpdate
+    ##
+    def setWeaponUpdate(self,weapon:Weapon) -> None:
+        """Racourcis pour setWeapon + update du round.
+
+        Attention on ne verifie pas qu'on a assez de PT pour le faire.
+        """
+        Fight.me.setWeapon(weapon)  # = self.roundMe.entity
+        self.minTP -= SET_WEAPON_COST
+        self.maxTP -= SET_WEAPON_COST
+        self.midTP -= SET_WEAPON_COST
+        self.roundMe.roundWeapon = self.roundMe.roundWeapons[weapon]
+
+    ##
+    # moveTowardUpdate
+    ##
+    def moveTowardUpdate(self, cell:Cell) -> None:
+        """Racourcis pour moveToward + update du round.
+
+        Attention on ne verifie pas qu'on a assez de MP pour le faire
+        """
+        self.roundLeeksOnCell[self.roundMe.currentCell.id] = None
+        me:Me = Fight.me
+        mp:int = me.moveToward(cell)  # = self.roundMe.entity
+        self.maxMP -= mp
+        self.minMP -= mp
+        self.midMP -= mp
+        self.roundMe.currentCell = me.cell
+        self.roundLeeksOnCell[self.roundMe.currentCell.id] = self.roundMe
 
     ##
     # __str__
@@ -182,23 +326,27 @@ class SimulatedRound(Round):
         self.roundLeeksOnCell = [None] * board.NB_CELLS
         self.roundEnemies = {}
         self.roundAllies = {}
+        self.roundLeeks = {}
 
         self.id = clone.id
         self.maxAOERange = clone.maxAOERange
         self.whoHasMaxAOERange = clone.whoHasMaxAOERange
 
         # add me
-        self.roundMe = RoundMe(self, clone.roundMe)
+        self.roundMe = RoundMe(clone.roundMe)
+        self.roundLeeks[self.roundMe.entity] = self.roundMe
         self.roundLeeksOnCell[self.roundMe.currentCell.id] = self.roundMe
 
         # add enemies
         for enemy in clone.roundEnemies.values():
-            en = RoundEnemy(self, enemy)
+            en = RoundEnemy(enemy)
             self.roundLeeksOnCell[en.currentCell.id] = en
             self.roundEnemies[en.entity] = en
+            self.roundLeeks[en.entity] = en
 
         # add allies
         for ally in clone.roundAllies.values():
-            en = RoundAllie(self, ally)
+            en = RoundAllie(ally)
             self.roundLeeksOnCell[en.currentCell.id] = en
             self.roundAllies[en.entity] = en
+            self.roundLeeks[en.entity] = en

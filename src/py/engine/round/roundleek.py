@@ -9,17 +9,15 @@ from abc import ABC
 from enum import IntFlag
 from typing import TYPE_CHECKING, overload
 
-from leekwars.src.py.utils import SET_WEAPON_COST, dictpush
+from leekwars.src.py.utils import dictpush
 
-from ..boardcell import BoardCell
+from ..boardcell import BoardCell, InterCellInfo
 from ..boardeffect import BoardEffect
+from .action import Action
 from .roundtool import RoundChip, RoundTool, RoundWeapon
 
 if TYPE_CHECKING:
-    from ..boardcell import InterCellInfo
     from ..boardleek import BoardAllie, BoardEnemy, BoardLeek, BoardMe
-    from .action import Action
-    from .round import Round
 
 
 ########################################################################################
@@ -65,9 +63,9 @@ class RoundLeek(ABC):
         HEAL     = 32
 
     entity: Me | Entity
-    roundObj:Round
     boardLeek:BoardLeek
     currentCell:Cell
+    # TODO: ajouter currentCellId pour les moveTowardUpdates
     roundWeapon:RoundWeapon | None
     roundWeapons:dict[Weapon,RoundWeapon]
     roundChips:dict[Chip,RoundChip]
@@ -134,16 +132,14 @@ class RoundLeek(ABC):
     ##
     # __init__
     ##
-    def __init__(self, roundObj:Round, leek:BoardLeek | RoundLeek) -> None:
+    def __init__(self, leek:BoardLeek | RoundLeek) -> None:
         """Constructeur.
 
         Args:
-            roundObj : le round auquel appartient le leekRound
             leek :
                 - si c est un BoardLeek : cree le RoundLeek correspondant
                 - si c est un RoundLeek : clone le RoundLeek
         """
-        self.roundObj = roundObj
         self.entity = leek.entity
         if isinstance(leek, RoundLeek):
             # clonage
@@ -213,12 +209,12 @@ class RoundLeek(ABC):
             for category in BoardEffect.Category:
                 self.roundToolsByCategory[category] = []
             for roundTool in leek.roundChips.values():
-                c:RoundChip = RoundChip(self, roundTool)
+                c:RoundChip = RoundChip(roundTool, self.boardLeek.isMe)
                 for category in c.tool.categories:
                     self.roundToolsByCategory[category].append(c)
                 self.roundChips[c.item] = c
             for roundTool in leek.roundWeapons.values():
-                w:RoundWeapon = RoundWeapon(self, roundTool)
+                w:RoundWeapon = RoundWeapon(roundTool)
                 for category in w.tool.categories:
                     self.roundToolsByCategory[category].append(w)
                 self.roundWeapons[w.item] = w
@@ -228,6 +224,8 @@ class RoundLeek(ABC):
                 self.roundWeapon = self.roundWeapons[leek.roundWeapon.item]
 
             # attention je ne copie pas les actions, je ne copie que la liste
+            # car les actions ne contienne que des elements Final
+            # ils ne dispose pas de lien avec vers le parent
             self.actionsStack = leek.actionsStack.copy()
             self.simulatedActions = leek.simulatedActions.copy()
 
@@ -284,12 +282,12 @@ class RoundLeek(ABC):
                 BoardEffect.TYPE_TRANSLATOR[effectType][1]], effectType, effect.raw)
 
         for chipTool in self.boardLeek.chipTools.values():
-            c:RoundChip = RoundChip(self, chipTool)
+            c:RoundChip = RoundChip(chipTool, self.boardLeek.isMe)
             for category in c.tool.categories:
                 self.roundToolsByCategory[category].append(c)
             self.roundChips[c.item] = c
         for weaponTool in self.boardLeek.weaponTools.values():
-            w:RoundWeapon = RoundWeapon(self, weaponTool)
+            w:RoundWeapon = RoundWeapon(weaponTool)
             for category in w.tool.categories:
                 self.roundToolsByCategory[category].append(w)
             self.roundWeapons[w.item] = w
@@ -330,37 +328,6 @@ class RoundLeek(ABC):
             # TODO: gerer les debuff qui ne sont pas gerer par la category DEBUFF normal
 
     ##
-    # route
-    ##
-    def routes(self, remainingMP:int) -> dict[Cell, int]:
-        """Retourne les cellId  atteignables avec remainingMP.
-
-        Args:
-            remainingMP : nombre de MP qui peuvent etre utilise
-
-        Returns:
-            un dictionnaire {Cell: remainingMP}
-        """
-        from ..board import Board  # ruff: ignore[import-outside-top-level]
-
-        reachableCells:dict[int,list[BoardCell]] = {remainingMP:[
-            Board.boardCells[self.currentCell.id]]}
-        flatReachableCells:dict[Cell, int] = {self.currentCell: remainingMP}
-        for i in range(remainingMP, 0, -1):
-            futurMP:int = i - 1
-            reachableCells[futurMP] = []
-            for cell in reachableCells[i]:
-                for direction in BoardCell.LINE_DIRECTION:
-                    if direction in cell.neighbors:
-                        voisin = cell.neighbors[direction]
-                        if (voisin.cell not in flatReachableCells and
-                            not voisin.isWall and
-                            self.roundObj.roundLeeksOnCell[voisin.id] is None):
-                            reachableCells[futurMP].append(voisin)
-                            flatReachableCells[voisin.cell] = futurMP
-        return flatReachableCells
-
-    ##
     # __str__
     ##
     def __str__(self) -> str:
@@ -377,7 +344,7 @@ class RoundAllie(RoundLeek):
     ##
     # __init__
     ##
-    def __init__(self, roundObj:Round, leek:BoardAllie | RoundAllie) -> None:
+    def __init__(self, leek:BoardAllie | RoundAllie) -> None:
         """Constructeur.
 
         Args:
@@ -386,7 +353,7 @@ class RoundAllie(RoundLeek):
                 - si c est un BoardLeek : cree le RoundLeek correspondant
                 - si c est un RoundLeek : clone le RoundLeek
         """
-        super().__init__(roundObj, leek)
+        super().__init__(leek)
 
 
 ########################################################################################
@@ -399,26 +366,25 @@ class RoundEnemy(RoundLeek):
     # __init__
     ##
     @overload
-    def __init__(self, roundObj:Round, leek:RoundEnemy) -> None: ...
+    def __init__(self, leek:RoundEnemy) -> None: ...
     """Cas Clonage."""
     @overload
-    def __init__(self, roundObj:Round, leek:BoardEnemy) -> None: ...
+    def __init__(self, leek:BoardEnemy) -> None: ...
     """Cas du premier tour."""
     @overload
-    def __init__(self, roundObj:Round, leek:BoardEnemy,
+    def __init__(self, leek:BoardEnemy,
                  myInter:list[InterCellInfo],
                  centerInter:list[InterCellInfo],
                  previousRoundEnemy:RoundEnemy) -> None: ...
     """Cas Normal."""
 
     def __init__(self,
-                 roundObj:Round,
                  leek:BoardEnemy | RoundEnemy,
                  myInter:list[InterCellInfo] | None = None,
                  centerInter:list[InterCellInfo] | None = None,
                  previousRoundEnemy:RoundEnemy | None = None) -> None:
         """Constructeur."""
-        super().__init__(roundObj, leek)
+        super().__init__(leek)
         # si c est un clonage ou le premier tour on a rien a faire tout est fait dans
         # super
         if (previousRoundEnemy is not None and
@@ -459,26 +425,25 @@ class RoundMe(RoundLeek):
     # __init__
     ##
     @overload
-    def __init__(self, roundObj:Round, leek:RoundMe) -> None: ...
+    def __init__(self, leek:RoundMe) -> None: ...
     """Cas Clonage."""
     @overload
-    def __init__(self, roundObj:Round, leek:BoardMe) -> None: ...
+    def __init__(self, leek:BoardMe) -> None: ...
     """Cas du premier tour."""
     @overload
-    def __init__(self, roundObj:Round, leek:BoardMe,
+    def __init__(self, leek:BoardMe,
                  centerInter:list[InterCellInfo],
                  previousRoundMe:RoundMe,
                  prevPreviousRoundMe:RoundMe) -> None: ...
     """Cas Normal."""
 
     def __init__(self,
-                 roundObj:Round,
                  leek:BoardMe | RoundMe,
                  centerInter:list[InterCellInfo] | None = None,
                  previousRoundMe:RoundMe | None = None,
                  prevPreviousRoundMe:RoundMe | None = None) -> None:
         """Constructeur."""
-        super().__init__(roundObj, leek)
+        super().__init__(leek)
         if isinstance(leek, RoundMe):
             # clonage
             self.__relativeCenterCell = leek.__relativeCenterCell  # ruff: ignore[private-member-access]
@@ -505,33 +470,6 @@ class RoundMe(RoundLeek):
                     self.moveState |= RoundLeek.MoveState.CENTER
 
     ##
-    # setWeaponUpdate
-    ##
-    def setWeaponUpdate(self,roundWeapon:RoundWeapon) -> None:
-        """Racourcis pour setWeapon + update du round.
-
-        Attention on ne verifie pas qu'on a assez de PT pour le faire.
-        """
-        self.entity.setWeapon(roundWeapon.item)
-        self.minTP -= SET_WEAPON_COST
-        self.maxTP -= SET_WEAPON_COST
-        self.midTP -= SET_WEAPON_COST
-        self.roundWeapon = roundWeapon
-
-    ##
-    # moveTowardUpdate
-    ##
-    def moveTowardUpdate(self, cell:Cell) -> None:
-        """Racourcis pour moveToward + update du round.
-
-        Attention on ne verifie pas qu'on a assez de MP pour le faire
-        """
-        self.roundObj.roundLeeksOnCell[self.currentCell.id] = None
-        self.entity.moveToward(cell)
-        self.currentCell = self.entity.cell
-        self.roundObj.roundLeeksOnCell[self.currentCell.id] = self
-
-    ##
     # getRelativeCenter
     ##
     def getRelativeCenter(self) -> Cell | None:
@@ -553,7 +491,7 @@ class RoundMe(RoundLeek):
         ].getTrajectory(Board.centerBoardCell)
         finalCell:BoardCell
         while trajectoryToCenter:
-            finalCell = Board.boardCells[trajectoryToCenter.pop().id]
+            finalCell = trajectoryToCenter.pop()
             if not finalCell.isDeadEnd:
                 self.__pathToCenter = self.currentCell.path(finalCell.cell)
                 if self.__pathToCenter:

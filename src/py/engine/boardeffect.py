@@ -6,10 +6,10 @@
 from __future__ import annotations
 
 from enum import StrEnum
-from typing import TYPE_CHECKING, Final, Self
+from typing import Final, Self, TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from .tool import Tool
+    from .round.roundleek import RoundLeek
 
 
 ########################################################################################
@@ -119,8 +119,6 @@ class BoardEffect:
 
     simulateUseFunction:str
 
-    owner:Tool
-
     ##
     # checkData
     ##
@@ -141,9 +139,8 @@ class BoardEffect:
     # __init__
     # effectArray : [0:type, 1:min, 2:max, 3:turns, 4:targets, 5:modifiers]
     ##
-    def __init__(self, effectArray:Feature, owner:Tool) -> None:
+    def __init__(self, effectArray:Feature) -> None:
         """Constructeur de la classe BoardEffect."""
-        self.owner = owner
         (self.effectType,
          self.minEffect,
          self.maxEffect,
@@ -170,6 +167,12 @@ class BoardEffect:
         self.modOnCast = (modifiers & Effect.Modifier.ON_CASTER) > 0
         self.modStack  = (modifiers & Effect.Modifier.STACKABLE) > 0
         self.feature = effectArray
+
+    ##
+    # simulateUse(owner, owner, 1.0, 1, midCriticalLuck)
+    ##
+    def simulateUse(self, shooter:RoundLeek, target:RoundLeek, AoE:float, nbTargets:int, midCriticalLuck:float):
+        pass  # TODO: a faire ici
 
     ##
     # __str__

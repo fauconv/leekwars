@@ -4,12 +4,8 @@
 """Caracteristique d'un weapon ou d'un chip qui ne varient pas pendant le combat."""
 
 from abc import ABC
-from typing import TYPE_CHECKING
 
 from .boardeffect import BoardEffect
-
-if TYPE_CHECKING:
-    from .boardleek import BoardLeek
 
 
 ########################################################################################
@@ -40,7 +36,6 @@ class Tool(ABC):
     launchType:int     # Enumeration
     AOELaunchType:int  # Enumeration
 
-    owner:"BoardLeek"
     item:Weapon | Chip
 
     boardEffects:list[BoardEffect]
@@ -69,7 +64,7 @@ class Tool(ABC):
 
         effects:list[Feature] = item.features
         for effect in effects:
-            boardEffect:BoardEffect = BoardEffect(effect, self)
+            boardEffect:BoardEffect = BoardEffect(effect)
             self.boardEffects.append(boardEffect)
             self.categories[boardEffect.category] = boardEffect.category
             self.targetAllie     = self.targetAllie     or boardEffect.targetAllie  # ruff: ignore[multiple-spaces-before-keyword]
@@ -168,11 +163,10 @@ class WeaponTool(Tool):
 
     item:Weapon  # pyright: ignore[reportIncompatibleVariableOverride]
 
-    def __init__(self, weapon:Weapon, owner:"BoardLeek") -> None:
+    def __init__(self, weapon:Weapon) -> None:
         """Constructeur de la classe WeaponTool."""
         self.isChip = False
         self.cooldown = 0
-        self.owner = owner
         super().__init__(weapon)
 
 
@@ -184,9 +178,8 @@ class ChipTool(Tool):
 
     item:Chip  # pyright: ignore[reportIncompatibleVariableOverride]
 
-    def __init__(self, weapon:Chip, owner:"BoardLeek") -> None:
+    def __init__(self, weapon:Chip) -> None:
         """Constructeur de la classe ChipTool."""
         self.isChip = True
         self.cooldown = weapon.cooldown
-        self.owner = owner
         super().__init__(weapon)

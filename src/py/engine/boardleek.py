@@ -48,7 +48,7 @@ class BoardLeek(ABC):
 
         weapons:list[Weapon] = leek.weapons
         for weapon in weapons:
-            weaponTool:WeaponTool = WeaponTool(weapon, self)
+            weaponTool:WeaponTool = WeaponTool(weapon)
             self.weaponTools[weaponTool.item] = weaponTool
             for category in weaponTool.categories:
                 self.toolsByCategory[category].append(weaponTool)
@@ -58,7 +58,7 @@ class BoardLeek(ABC):
             self.needsLos = weaponTool.needsLos and self.needsLos
         chips:list[Chip] = leek.chips
         for chip in chips:
-            chipTool:ChipTool = ChipTool(chip, self)
+            chipTool:ChipTool = ChipTool(chip)
             self.chipTools[chipTool.item] = chipTool
             for category in chipTool.categories:
                 self.toolsByCategory[category].append(chipTool)

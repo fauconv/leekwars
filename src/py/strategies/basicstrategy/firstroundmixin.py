@@ -34,11 +34,11 @@ class FirstRoundMixin(Root, ABC):
             weapon = Weapon.magnum
 
         if weapon is not None:
-            self.roundMe.setWeaponUpdate(self.roundMe.roundWeapons[weapon])
+            Board.currentRound.setWeaponUpdate(weapon)
         else:
             roundWeapon:RoundWeapon | None = dictfirst(self.roundMe.roundWeapons)
             if roundWeapon is not None:
-                self.roundMe.setWeaponUpdate(roundWeapon)
+                Board.currentRound.setWeaponUpdate(roundWeapon.item)
                 Debug.log(f"FirstRoundMixin.firstTurn: Weapon({roundWeapon.item.name}) nom prévu par la stratégie.")  # ruff: ignore[E501]
                 Registers.set(f"({roundWeapon.item.name}) FirstRoundMixin.firstTurn",f"Weapon({roundWeapon.item.name}) nom prévu par la stratégie.")  # ruff: ignore[E501]
             else:
@@ -47,4 +47,4 @@ class FirstRoundMixin(Root, ABC):
         relativeCenter:Cell | None  = self.roundMe.getRelativeCenter()
 
         if relativeCenter is not None:
-            self.roundMe.moveTowardUpdate(relativeCenter)
+            Board.currentRound.moveTowardUpdate(relativeCenter)

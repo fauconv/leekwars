@@ -15,6 +15,7 @@ from leekwars.src.py.engine import (
     RoundWeapon,
 )
 from leekwars.src.py.gamedebug import GD
+from leekwars.src.py.utils import dictfirst
 
 from .root import Root
 
@@ -29,4 +30,8 @@ class SimulationMixin(Root, ABC):
     # simulation
     ##
     def simulation(self) -> None:
-        pass
+        w = dictfirst(Board.boardMe.weaponTools)
+        if w is not None:
+            l = Board.centerBoardCell.getRelativeCells([w])
+            GD.add(l.keys)
+            Debug.mark([k for k in l],Color.BLUE)
