@@ -11,11 +11,10 @@ from leekwars.src.py.utils import AOE_DEC_LINE_FACTOR, SET_WEAPON_COST
 
 from .roundleek import RoundAllie, RoundEnemy, RoundLeek, RoundMe, RoundWeapon, RoundChip
 from .roundtool import RoundTool
-from ..boardcell import BoardCell
+from ..boardcell import BoardCell, InterCellInfo
 
 if TYPE_CHECKING:
     from ..board import _Board
-    from ..boardcell import InterCellInfo
 
 
 ########################################################################################
@@ -281,10 +280,11 @@ class RealRound(Round):
         Attention on ne verifie pas qu'on a assez de PT pour le faire.
         """
         Fight.me.setWeapon(weapon)  # = self.roundMe.entity
-        self.minTP -= SET_WEAPON_COST
-        self.maxTP -= SET_WEAPON_COST
-        self.midTP -= SET_WEAPON_COST
-        self.roundMe.roundWeapon = self.roundMe.roundWeapons[weapon]
+        rm:RoundMe = self.roundMe
+        rm.minTP -= SET_WEAPON_COST
+        rm.maxTP -= SET_WEAPON_COST
+        rm.midTP -= SET_WEAPON_COST
+        rm.roundWeapon = rm.roundWeapons[weapon]
 
     ##
     # moveTowardUpdate
@@ -294,14 +294,15 @@ class RealRound(Round):
 
         Attention on ne verifie pas qu'on a assez de MP pour le faire
         """
-        self.roundLeeksOnCell[self.roundMe.currentCell.id] = None
+        rm:RoundMe = self.roundMe
+        self.roundLeeksOnCell[rm.currentCell.id] = None
         me:Me = Fight.me
         mp:int = me.moveToward(cell)  # = self.roundMe.entity
-        self.maxMP -= mp
-        self.minMP -= mp
-        self.midMP -= mp
-        self.roundMe.currentCell = me.cell
-        self.roundLeeksOnCell[self.roundMe.currentCell.id] = self.roundMe
+        rm.maxMP -= mp
+        rm.minMP -= mp
+        rm.midMP -= mp
+        rm.currentCell = me.cell
+        self.roundLeeksOnCell[rm.currentCell.id] = rm
 
     ##
     # __str__

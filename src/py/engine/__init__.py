@@ -10,6 +10,7 @@ from .boardleek import BoardAllie, BoardEnemy, BoardLeek, BoardMe
 from .defaultstrategy import DefaultStrategy
 from .round import (
     Action,
+    ChipAction,
     MoveAction,
     RealRound,
     Round,
@@ -22,7 +23,7 @@ from .round import (
     RoundWeapon,
     SetWeaponAction,
     SimulatedRound,
-    ToolAction,
+    WeaponAction,
 )
 from .strategy import Strategy
 from .tool import ChipTool, Tool, WeaponTool
@@ -36,6 +37,7 @@ __all__ = [
     "BoardEnemy",
     "BoardLeek",
     "BoardMe",
+    "ChipAction",
     "ChipTool",
     "DefaultStrategy",
     "InterCellInfo",
@@ -54,6 +56,6 @@ __all__ = [
     "SimulatedRound",
     "Strategy",
     "Tool",
-    "ToolAction",
+    "WeaponAction",
     "WeaponTool",
 ]

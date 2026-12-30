@@ -3,13 +3,14 @@
 
 """Package qui represente tout ce qui se passe dans un tour de jeu reel ou simule."""
 
-from .action import Action, MoveAction, SetWeaponAction, ToolAction
+from .action import Action, ChipAction, MoveAction, SetWeaponAction, WeaponAction
 from .round import RealRound, Round, SimulatedRound
 from .roundleek import RoundAllie, RoundEnemy, RoundLeek, RoundMe
 from .roundtool import RoundChip, RoundTool, RoundWeapon
 
 __all__ = [
     "Action",
+    "ChipAction",
     "MoveAction",
     "RealRound",
     "Round",
@@ -22,5 +23,5 @@ __all__ = [
     "RoundWeapon",
     "SetWeaponAction",
     "SimulatedRound",
-    "ToolAction",
+    "WeaponAction",
 ]
