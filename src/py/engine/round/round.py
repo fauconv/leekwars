@@ -9,12 +9,19 @@ from typing import TYPE_CHECKING
 
 from leekwars.src.py.utils import AOE_DEC_LINE_FACTOR, SET_WEAPON_COST
 
-from .roundleek import RoundAllie, RoundEnemy, RoundLeek, RoundMe, RoundWeapon, RoundChip
-from .roundtool import RoundTool
 from ..boardcell import BoardCell, InterCellInfo
+from .roundleek import (
+    RoundAllie,
+    RoundChip,
+    RoundEnemy,
+    RoundLeek,
+    RoundMe,
+    RoundWeapon,
+)
+from .roundtool import RoundTool
 
 if TYPE_CHECKING:
-    from ..board import _Board
+    from ..board import _Board  # pyright: ignore[reportPrivateUsage]
 
 
 ########################################################################################
@@ -49,11 +56,12 @@ class Round(ABC):
     # routes
     ##
     def routes(self, currentCell:BoardCell, remainingMP:int) -> dict[BoardCell, int]:
-        """Retourne les cellId  atteignables avec remainingMP.
-        
+        """Retourne les Cells  atteignables avec remainingMP.
+
         A partir de la position currentCell.
 
         Args:
+            currentCell :la position de départ
             remainingMP : nombre de MP qui peuvent etre utilise
 
         Returns:
@@ -81,7 +89,8 @@ class Round(ABC):
     ##
     # simulateSetWeapon(self.__weapon)
     ##
-    def simulateSetWeapon(self, entity:Entity, weapon:Weapon):
+    def simulateSetWeapon(self, entity:Entity, weapon:Weapon) -> None:
+        """Simule un setWeapon sans faire d'update."""
         leek:RoundLeek = self.roundLeeks[entity]
         leek.minTP -= SET_WEAPON_COST
         leek.maxTP -= SET_WEAPON_COST
@@ -91,7 +100,8 @@ class Round(ABC):
     ##
     # simulateSetWeapon(self.__weapon)
     ##
-    def simulateMoveToward(self, entity:Entity, cell:Cell, usedMP:int):
+    def simulateMoveToward(self, entity:Entity, cell:Cell, usedMP:int) -> None:
+        """Simule un déplacement d un poireau sans faire d'update."""
         leek:RoundLeek = self.roundLeeks[entity]
         leek.minMP -= usedMP
         leek.maxMP -= usedMP
@@ -103,24 +113,39 @@ class Round(ABC):
     ##
     # simulateUseChipOnCell
     ##
-    def simulateUseChipOnCell(self, entity:Entity, chip:Chip, targetCell:Cell):
+    def simulateUseChipOnCell(self, entity:Entity, chip:Chip, targetCell:Cell) -> None:
+        """Simule l utilisation d une chip sans faire d'update."""
         owner:RoundLeek = self.roundLeeks[entity]
-        rc:RoundChip = owner.roundChips[chip]  #attention sa crache si on appel une chip que l'entite n a pas
-        self.__simulateUseOnCell(owner, rc, Fight.me.chipTargets(rc.item, targetCell), targetCell)  # TODO: Refaire la fonction manuellement
+        rc:RoundChip = owner.roundChips[chip]  # attention sa crache si on appel
+        # une chip que l'entite n a pas
+        self.__simulateUseOnCell(owner, rc, Fight.me.chipTargets(rc.item, targetCell),
+                                 targetCell)  # TODO: Refaire la fonction manuellement
 
     ##
     # simulateUseWeaponOnCell
     ##
-    def simulateUseWeaponOnCell(self, entity:Entity, targetCell:Cell):
+    def simulateUseWeaponOnCell(self, entity:Entity, targetCell:Cell) -> None:
+        """Simule l utilisation de l arme sans faire d'update.
+
+        Ne fait rien si il n y a pas d arme dans la main.
+        """
         owner:RoundLeek = self.roundLeeks[entity]
         rw:RoundWeapon | None = owner.roundWeapon
         if rw is not None:
-            self.__simulateUseOnCell(owner, rw, Fight.me.weaponTargets(targetCell, rw.item), targetCell)  # TODO: Refaire la fonction manuellement
-    
+            self.__simulateUseOnCell(owner, rw,
+                                     Fight.me.weaponTargets(targetCell, rw.item),
+                                     targetCell)  # TODO: Refaire la fonction manuelle
+
     ##
     # _simulateUseOnCell
     ##
-    def __simulateUseOnCell(self, owner: RoundLeek, roundTool: RoundTool, targets:list[Entity], cell:Cell):
+    def __simulateUseOnCell(self,
+                            owner: RoundLeek,
+                            roundTool:
+                            RoundTool,
+                            targets:list[Entity],
+                            cell:Cell) -> None:
+        """Macro pour les simuateUseXXX."""
         t = roundTool.tool
         cost = t.cost
         owner.minTP -= cost
@@ -129,15 +154,17 @@ class Round(ABC):
         roundTool.cooldown = t.cooldown
         if roundTool.usable > 0:
             roundTool.usable -= 1
-        midCriticalLuck:float = owner.midAgility/1000.0
+        midCriticalLuck:float = owner.midAgility / 1000.0
         if owner.maxAgility <= 0:
             midCriticalLuck = 0.0
         elif midCriticalLuck > 1.0:
             midCriticalLuck = 1.0
         nbTargets:int = len(targets)
-        from ..board import Board
+        from ..board import Board  # ruff: ignore[import-outside-top-level]
         inters:list[InterCellInfo] = Board.boardCells[cell.id].interCellInfo
-        AoEs:list[float] = [max(0.0, 1.0-inters[self.roundLeeks[entity].currentCell.id].distance*AOE_DEC_LINE_FACTOR) for entity in targets]
+        AoEs:list[float] = [max(0.0, 1.0 -
+                                inters[self.roundLeeks[entity].currentCell.id].distance
+                                * AOE_DEC_LINE_FACTOR) for entity in targets]
 
         for effect in t.boardEffects:
             if effect.modOnCast:
@@ -145,7 +172,8 @@ class Round(ABC):
             else:
                 for i, entity in enumerate(targets):
                     target:RoundLeek = self.roundLeeks[entity]
-                    effect.simulateUse(owner, target, AoEs[i], nbTargets, midCriticalLuck)
+                    effect.simulateUse(owner, target, AoEs[i],
+                                       nbTargets, midCriticalLuck)
 
 
 ########################################################################################

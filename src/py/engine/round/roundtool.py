@@ -40,7 +40,12 @@ class RoundTool(ABC):
     ##
     # isUsable()
     ##
-    def isUsable(self):
+    def isUsable(self) -> bool:
+        """Le tool est il utilisable maintenant.
+
+        Returns:
+            true si le tool est utilisable.
+        """
         return self.cooldown == 0 and self.usable != 0
 
     ##
@@ -80,7 +85,7 @@ class RoundChip(RoundTool):
     ##
     # __init__
     ##
-    def __init__(self, tool:ChipTool | RoundChip, isMe:bool) -> None:
+    def __init__(self, tool:ChipTool | RoundChip, *, isMe:bool) -> None:
         """Constructeur."""
         super().__init__(tool)
         if isinstance(tool, ChipTool):

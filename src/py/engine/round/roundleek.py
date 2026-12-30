@@ -11,13 +11,13 @@ from typing import TYPE_CHECKING, overload
 
 from leekwars.src.py.utils import dictpush
 
-from ..boardcell import BoardCell, InterCellInfo
 from ..boardeffect import BoardEffect
-from .action import Action
 from .roundtool import RoundChip, RoundTool, RoundWeapon
 
 if TYPE_CHECKING:
+    from ..boardcell import BoardCell, InterCellInfo
     from ..boardleek import BoardAllie, BoardEnemy, BoardLeek, BoardMe
+    from .action import Action
 
 
 ########################################################################################
@@ -348,7 +348,6 @@ class RoundAllie(RoundLeek):
         """Constructeur.
 
         Args:
-            roundObj : le round auquel appartient le leekRound
             leek :
                 - si c est un BoardLeek : cree le RoundLeek correspondant
                 - si c est un RoundLeek : clone le RoundLeek

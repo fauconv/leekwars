@@ -4,10 +4,8 @@
 """Représente les actions simulé que va faire un leek."""
 
 from abc import ABC, abstractmethod
-from typing import TYPE_CHECKING
 
-if TYPE_CHECKING:
-    from .round import Round
+from .round import Round
 
 
 ########################################################################################
@@ -25,7 +23,6 @@ class Action(ABC):
     @abstractmethod
     def execute(self) -> None:
         """Execute une action pour de vrai."""
-        
 
     ##
     # simulate
@@ -190,4 +187,4 @@ class WeaponAction(Action):
     ##
     def __str__(self) -> str:
         """Les objets de engine renvoi aux moins leur nom et leur id."""  # ruff: ignore[missing-docstring-returns-section]
-        return f"{self.__class__.__name__}: use on {self.__targetCell.id}"  # ruff: ignore[line-too-long]
+        return f"{self.__class__.__name__}: use on {self.__targetCell.id}"

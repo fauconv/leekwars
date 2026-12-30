@@ -6,7 +6,7 @@
 from __future__ import annotations
 
 from enum import StrEnum
-from typing import Final, Self, TYPE_CHECKING
+from typing import TYPE_CHECKING, Final, Self
 
 if TYPE_CHECKING:
     from .round.roundleek import RoundLeek
@@ -171,7 +171,13 @@ class BoardEffect:
     ##
     # simulateUse(owner, owner, 1.0, 1, midCriticalLuck)
     ##
-    def simulateUse(self, shooter:RoundLeek, target:RoundLeek, AoE:float, nbTargets:int, midCriticalLuck:float):
+    def simulateUse(self,
+                    shooter:RoundLeek,
+                    target:RoundLeek,
+                    AoE:float,
+                    nbTargets:int,
+                    midCriticalLuck:float) -> None:
+        """Calcul les nouvelles caracteristique du shooter et de la target."""
         pass  # TODO: a faire ici
 
     ##
