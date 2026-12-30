@@ -4,11 +4,9 @@
 """Représente les actions simulé que va faire un leek."""
 
 from abc import ABC, abstractmethod
-from typing import TYPE_CHECKING
 
-if TYPE_CHECKING:
-    from .round import Round
-
+from .round import Round
+    
 
 ########################################################################################
 # Action

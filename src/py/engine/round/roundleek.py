@@ -13,11 +13,11 @@ from leekwars.src.py.utils import dictpush
 
 from ..boardcell import BoardCell, InterCellInfo
 from ..boardeffect import BoardEffect
-from .action import Action
 from .roundtool import RoundChip, RoundTool, RoundWeapon
 
 if TYPE_CHECKING:
     from ..boardleek import BoardAllie, BoardEnemy, BoardLeek, BoardMe
+    from .action import Action
 
 
 ########################################################################################
