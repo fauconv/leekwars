@@ -40,10 +40,10 @@ class FirstRoundMixin(Root, ABC):
             if roundWeapon is not None:
                 Board.currentRound.setWeaponUpdate(roundWeapon.item)
                 Debug.log(f"FirstRoundMixin.firstTurn: Weapon({roundWeapon.item.name}) nom prévu par la stratégie.")  # ruff: ignore[line-too-long]
-                Registers.set(f"({roundWeapon.item.name}) FirstRoundMixin.firstTurn",f"Weapon({roundWeapon.item.name}) nom prévu par la stratégie.")  # ruff: ignore[line-too-long]
+                Registers.set(f"Weapon({roundWeapon.item.name}) nom prévu par la stratégie.", "FirstRoundMixin.firstTurn")  # ruff: ignore[line-too-long]
             else:
                 Debug.log("FirstRoundMixin.firstTurn: Pas d'arme.")
-                Registers.set("FirstRoundMixin.firstTurn", "Pas d'arme.")
+                Registers.set("Pas d'arme.", "FirstRoundMixin.firstTurn")
         relativeCenter:Cell | None  = self.roundMe.getRelativeCenter()
 
         if relativeCenter is not None:

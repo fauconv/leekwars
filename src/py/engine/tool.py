@@ -142,7 +142,7 @@ class Tool(ABC):
                 self.AOERange = 0
                 self.AOELaunchType = Item.LaunchType.LINE  # juste pour qu'il soit def
                 Debug.log(f"Tool.__init__:AreaType ({self.areaType}) inconnu",Color.RED)
-                Registers.set(f"({self.areaType}) Tool.__init__", f"AreaType ({self.areaType}) inconnu")  # ruff: ignore[line-too-long]
+                Registers.set(f"AreaType ({self.areaType}) inconnu", "Tool.__init__")
 
         self.maxAOERange = self.maxRange + self.AOERange
         self.minAOERange = max(self.minRange - self.AOERange,0)
