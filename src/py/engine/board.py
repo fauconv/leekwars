@@ -7,7 +7,7 @@ from typing import Final
 
 from .boardcell import BoardCell, InterCellInfo
 from .boardleek import BoardAllie, BoardEnemy, BoardMe
-from .round.round import RealRound, Round, SimulatedRound
+from .round import RealRound, Round, SimulatedRound
 
 
 ########################################################################################

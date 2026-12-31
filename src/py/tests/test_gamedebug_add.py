@@ -1,5 +1,6 @@
 from types import SimpleNamespace as SN
 from enum import Enum
+from typing import NamedTuple
 from leekwars.src.py.gamedebug import GD
 
 
@@ -44,6 +45,14 @@ def test_gamedebug_add() -> None:
     GD.add(J.__init__,"method")
     j:J = J()
     GD.add(j,"instance")
+    GD.displayMethods(j,"displayMethods of instance")
+    GD.displayMethods(J,"displayMethods of class")
+    class Stats(NamedTuple):
+        min: int
+        max: int
+        mid: int
+    k = Stats(1,2,3)
+    GD.add(k,"NamedTuple")
 
     GD.display()
 

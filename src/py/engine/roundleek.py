@@ -11,13 +11,15 @@ from typing import TYPE_CHECKING, overload
 
 from leekwars.src.py.utils import dictpush
 
-from ..boardeffect import BoardEffect
+from .boardeffect import BoardEffect
 from .roundtool import RoundChip, RoundTool, RoundWeapon
 
 if TYPE_CHECKING:
-    from ..boardcell import BoardCell, InterCellInfo
-    from ..boardleek import BoardAllie, BoardEnemy, BoardLeek, BoardMe
     from .action import Action
+    from .boardcell import BoardCell, InterCellInfo
+    from .boardleek import BoardAllie, BoardEnemy, BoardLeek, BoardMe
+    from .namedtuples import IntTuple
+    
 
 
 ########################################################################################
@@ -76,52 +78,22 @@ class RoundLeek(ABC):
     moveState:int
     combatState:int
 
-    minTP:int
-    maxTP:int
-    midTP:int
-    maxTotalLife:int
-    minTotalLife:int
-    midTotalLife:int
-    maxLife:int
-    midLife:int
-    minLife:int
-    minResistance:int
-    maxResistance:int
-    midResistance:int
-    minAgility:int
-    maxAgility:int
-    midAgility:int
-    minStrength:int
-    maxStrength:int
-    midStrength:int
-    minMagic:int
-    maxMagic:int
-    midMagic:int
-    minScience:int
-    maxScience:int
-    midScience:int
-    minWisdom:int
-    maxWisdom:int
-    midWisdom:int
-    minAbsoluteShield:int
-    maxAbsoluteShield:int
-    midAbsoluteShield:int
-    minRelativeShield:int
-    maxRelativeShield:int
-    midRelativeShield:int
-    minDmgReturn:int
-    maxDmgReturn:int
-    midDmgReturn:int
-    minMP:int
-    maxMP:int
-    midMP:int
-    minPower:int
-    maxPower:int
-    midPower:int
+    tp:IntTuple
+    totalLife:IntTuple
+    life:IntTuple
+    resistance:IntTuple
+    agility:IntTuple
+    strength:IntTuple
+    magic:IntTuple
+    science:IntTuple
+    wisdom:IntTuple
+    absoluteShield:IntTuple
+    relativeShield:IntTuple
+    dmgReturn:IntTuple
+    mp:IntTuple
+    power:IntTuple
 
-    maxInjury:int
-    midInjury:int
-    minInjury:int
+    injury:IntTuple
 
     maxAOERange:int
 
@@ -145,51 +117,21 @@ class RoundLeek(ABC):
             # clonage
             # peut etre tout remplacer par un deepcopy ?
             self.boardLeek = leek.boardLeek
-            self.minTP = leek.minTP
-            self.maxTP = leek.maxTP
-            self.midTP = leek.midTP
-            self.maxTotalLife = leek.maxTotalLife
-            self.minTotalLife = leek.minTotalLife
-            self.midTotalLife = leek.midTotalLife
-            self.maxLife = leek.maxLife
-            self.midLife = leek.midLife
-            self.minLife = leek.minLife
-            self.minResistance = leek.minResistance
-            self.maxResistance = leek.maxResistance
-            self.midResistance = leek.midResistance
-            self.minAgility = leek.minAgility
-            self.maxAgility = leek.maxAgility
-            self.midAgility = leek.midAgility
-            self.minStrength = leek.minStrength
-            self.maxStrength = leek.maxStrength
-            self.midStrength = leek.midStrength
-            self.minMagic = leek.minMagic
-            self.maxMagic = leek.maxMagic
-            self.midMagic = leek.midMagic
-            self.minScience = leek.minScience
-            self.maxScience = leek.maxScience
-            self.midScience = leek.midScience
-            self.minWisdom = leek.minWisdom
-            self.maxWisdom = leek.maxWisdom
-            self.midWisdom = leek.midWisdom
-            self.minAbsoluteShield = leek.minAbsoluteShield
-            self.maxAbsoluteShield = leek.maxAbsoluteShield
-            self.midAbsoluteShield = leek.midAbsoluteShield
-            self.minRelativeShield = leek.minRelativeShield
-            self.maxRelativeShield = leek.maxRelativeShield
-            self.midRelativeShield = leek.midRelativeShield
-            self.minDmgReturn = leek.minDmgReturn
-            self.maxDmgReturn = leek.maxDmgReturn
-            self.midDmgReturn = leek.midDmgReturn
-            self.minMP = leek.minMP
-            self.maxMP = leek.maxMP
-            self.midMP = leek.midMP
-            self.minPower = leek.minPower
-            self.maxPower = leek.maxPower
-            self.midPower = leek.midPower
-            self.maxInjury = leek.maxInjury
-            self.midInjury = leek.midInjury
-            self.minInjury = leek.minInjury
+            self.tp = leek.tp
+            self.totalLife = leek.totalLife
+            self.life = leek.life
+            self.resistance = leek.resistance
+            self.agility = leek.agility
+            self.strength = leek.strength
+            self.magic = leek.magic
+            self.science = leek.science
+            self.wisdom = leek.wisdom
+            self.absoluteShield = leek.absoluteShield
+            self.relativeShield = leek.relativeShield
+            self.dmgReturn = leek.dmgReturn
+            self.mp = leek.mp
+            self.power = leek.power
+            self.injury = leek.injury
 
             self.maxAOERange = leek.maxAOERange
 
@@ -257,21 +199,20 @@ class RoundLeek(ABC):
         self.roundChips = {}
         ent:Entity = self.entity
 
-        self.minTP = self.maxTP = self.midTP = ent.tp
-        self.maxTotalLife = self.minTotalLife = self.midTotalLife = ent.maxLife
-        self.maxLife = self.midLife = self.minLife = ent.life
-        self.minResistance = self.maxResistance = self.midResistance = ent.resistance
-        self.minAgility = self.maxAgility = self.midAgility = ent.agility
-        self.minStrength = self.maxStrength = self.midStrength = ent.strength
-        self.minMagic = self.maxMagic = self.midMagic = ent.magic
-        self.minScience = self.maxScience = self.midScience = ent.science
-        self.minWisdom = self.maxWisdom = self.midWisdom = ent.wisdom
-        self.minAbsoluteShield = self.maxAbsoluteShield = self.midAbsoluteShield = ent.absoluteShield  # ruff: ignore[line-too-long]
-        self.minRelativeShield = self.maxRelativeShield = self.midRelativeShield = ent.relativeShield  # ruff: ignore[line-too-long]
-        self.minDmgReturn = self.maxDmgReturn = self.midDmgReturn = ent.damageReturn
-        self.minMP = self.maxMP = self.midMP = ent.mp
-        self.minPower = self.maxPower = self.midPower = ent.power
-        self.maxInjury = self.midInjury = self.minInjury = 0
+        self.tp = IntTuple(ent.tp, ent.tp, ent.tp)
+        self.totalLife = IntTuple(ent.maxLife, ent.maxLife, ent.maxLife)
+        self.life  = IntTuple(ent.life, ent.life, ent.life)
+        self.resistance = IntTuple(ent.resistance, ent.resistance, ent.resistance)
+        self.agility = IntTuple(ent.agility, ent.agility, ent.agility)
+        self.strength = IntTuple(ent.strength, ent.strength, ent.strength)
+        self.magic = IntTuple(ent.magic, ent.magic, ent.magic)
+        self.science = IntTuple(ent.science, ent.science, ent.science)
+        self.wisdom = IntTuple(ent.wisdom, ent.wisdom, ent.wisdom)
+        self.absoluteShield = IntTuple(ent.absoluteShield, ent.absoluteShield, ent.absoluteShield)  # ruff: ignore[line-too-long]
+        self.relativeShield = IntTuple(ent.relativeShield, ent.relativeShield, ent.relativeShield)  # ruff: ignore[line-too-long]
+        self.dmgReturn = IntTuple(ent.damageReturn, ent.damageReturn, ent.damageReturn)
+        self.mp = IntTuple(ent.mp, ent.mp, ent.mp)
+        self.power = IntTuple(ent.power, ent.power, ent.power)
         self.maxAOERange = 0
 
         self.currentCell = ent.cell
@@ -313,9 +254,9 @@ class RoundLeek(ABC):
         Args:
             previousRoundLeek : l etat du poireau a la fin du tour precedent
         """
-        if previousRoundLeek.midLife < self.midLife:
+        if previousRoundLeek.life.mid < self.life.mid:
             self.combatState |= RoundLeek.CombatState.HEAL
-        elif previousRoundLeek.midLife > self.midLife:
+        elif previousRoundLeek.life.mid > self.life.mid:
             self.combatState |= RoundLeek.CombatState.ATTACKED
         if self.appliedEffectByCategories[BoardEffect.Category.PROTECTION]:
             self.combatState |= RoundLeek.CombatState.PROTECT
@@ -479,7 +420,7 @@ class RoundMe(RoundLeek):
         """
         if self.__relativeCenterCell is not None:
             return self.__relativeCenterCell
-        from ..board import Board  # ruff: ignore[import-outside-top-level]
+        from .board import Board  # ruff: ignore[import-outside-top-level]
         if not Board.centerBoardCell.isDeadEnd:
             self.__pathToCenter = self.currentCell.path(Board.centerBoardCell.cell)
         if self.__pathToCenter:

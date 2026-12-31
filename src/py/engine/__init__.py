@@ -3,28 +3,16 @@
 
 """Package du moteur pour leekwars."""
 
+from .action import Action, ChipAction, MoveAction, SetWeaponAction, WeaponAction
 from .board import Board
 from .boardcell import BoardCell, InterCellInfo, RelativeCell
 from .boardeffect import BoardEffect
 from .boardleek import BoardAllie, BoardEnemy, BoardLeek, BoardMe
 from .defaultstrategy import DefaultStrategy
-from .round import (
-    Action,
-    ChipAction,
-    MoveAction,
-    RealRound,
-    Round,
-    RoundAllie,
-    RoundChip,
-    RoundEnemy,
-    RoundLeek,
-    RoundMe,
-    RoundTool,
-    RoundWeapon,
-    SetWeaponAction,
-    SimulatedRound,
-    WeaponAction,
-)
+from .namedtuples import FloatTuple, IntTuple
+from .round import RealRound, Round, SimulatedRound
+from .roundleek import RoundAllie, RoundEnemy, RoundLeek, RoundMe
+from .roundtool import RoundChip, RoundTool, RoundWeapon
 from .strategy import Strategy
 from .tool import ChipTool, Tool, WeaponTool
 
@@ -40,7 +28,9 @@ __all__ = [
     "ChipAction",
     "ChipTool",
     "DefaultStrategy",
+    "FloatTuple",
     "InterCellInfo",
+    "IntTuple",
     "MoveAction",
     "RealRound",
     "RelativeCell",

@@ -9,7 +9,8 @@ from typing import TYPE_CHECKING
 
 from leekwars.src.py.utils import AOE_DEC_LINE_FACTOR, SET_WEAPON_COST
 
-from ..boardcell import BoardCell, InterCellInfo
+from .boardcell import BoardCell, InterCellInfo
+from .namedtuples import IntTuple
 from .roundleek import (
     RoundAllie,
     RoundChip,
@@ -21,7 +22,7 @@ from .roundleek import (
 from .roundtool import RoundTool
 
 if TYPE_CHECKING:
-    from ..board import _Board  # pyright: ignore[reportPrivateUsage]
+    from .board import _Board  # pyright: ignore[reportPrivateUsage]
 
 
 ########################################################################################
@@ -67,7 +68,7 @@ class Round(ABC):
         Returns:
             un dictionnaire {Cell: remainingMP}
         """
-        from ..board import Board  # ruff: ignore[import-outside-top-level]
+        from .board import Board  # ruff: ignore[import-outside-top-level]
 
         reachableCells:dict[int,list[BoardCell]] = {remainingMP:[
             Board.boardCells[currentCell.id]]}
@@ -92,9 +93,7 @@ class Round(ABC):
     def simulateSetWeapon(self, entity:Entity, weapon:Weapon) -> None:
         """Simule un setWeapon sans faire d'update."""
         leek:RoundLeek = self.roundLeeks[entity]
-        leek.minTP -= SET_WEAPON_COST
-        leek.maxTP -= SET_WEAPON_COST
-        leek.midTP -= SET_WEAPON_COST
+        leek.tp = IntTuple(leek.tp[0] - SET_WEAPON_COST, leek.tp[1] - SET_WEAPON_COST, leek.tp[2] - SET_WEAPON_COST)
         leek.roundWeapon = leek.roundWeapons[weapon]
 
     ##
@@ -103,9 +102,7 @@ class Round(ABC):
     def simulateMoveToward(self, entity:Entity, cell:Cell, usedMP:int) -> None:
         """Simule un déplacement d un poireau sans faire d'update."""
         leek:RoundLeek = self.roundLeeks[entity]
-        leek.minMP -= usedMP
-        leek.maxMP -= usedMP
-        leek.midMP -= usedMP
+        leek.mp = IntTuple(leek.mp[0] - usedMP, leek.mp[1] - usedMP, leek.mp[2] - usedMP)
         self.roundLeeksOnCell[leek.currentCell.id] = None
         leek.currentCell = cell
         self.roundLeeksOnCell[cell.id] = leek
@@ -148,19 +145,17 @@ class Round(ABC):
         """Macro pour les simuateUseXXX."""
         t = roundTool.tool
         cost = t.cost
-        owner.minTP -= cost
-        owner.maxTP -= cost
-        owner.midTP -= cost
+        owner.tp = IntTuple(owner.tp[0] - cost, owner.tp[1] - cost, owner.tp[2] - cost)
         roundTool.cooldown = t.cooldown
         if roundTool.usable > 0:
             roundTool.usable -= 1
-        midCriticalLuck:float = owner.midAgility / 1000.0
-        if owner.maxAgility <= 0:
+        midCriticalLuck:float = owner.agility.mid / 1000.0
+        if owner.agility.max <= 0:
             midCriticalLuck = 0.0
         elif midCriticalLuck > 1.0:
             midCriticalLuck = 1.0
         nbTargets:int = len(targets)
-        from ..board import Board  # ruff: ignore[import-outside-top-level]
+        from .board import Board  # ruff: ignore[import-outside-top-level]
         inters:list[InterCellInfo] = Board.boardCells[cell.id].interCellInfo
         AoEs:list[float] = [max(0.0, 1.0 -
                                 inters[self.roundLeeks[entity].currentCell.id].distance
@@ -309,9 +304,7 @@ class RealRound(Round):
         """
         Fight.me.setWeapon(weapon)  # = self.roundMe.entity
         rm:RoundMe = self.roundMe
-        rm.minTP -= SET_WEAPON_COST
-        rm.maxTP -= SET_WEAPON_COST
-        rm.midTP -= SET_WEAPON_COST
+        rm.tp = IntTuple(rm.tp[0] - SET_WEAPON_COST, rm.tp[1] - SET_WEAPON_COST, rm.tp[2] - SET_WEAPON_COST)
         rm.roundWeapon = rm.roundWeapons[weapon]
 
     ##
@@ -326,9 +319,7 @@ class RealRound(Round):
         self.roundLeeksOnCell[rm.currentCell.id] = None
         me:Me = Fight.me
         mp:int = me.moveToward(cell)  # = self.roundMe.entity
-        rm.maxMP -= mp
-        rm.minMP -= mp
-        rm.midMP -= mp
+        rm.mp = IntTuple(rm.mp[0] - mp, rm.mp[1] - mp, rm.mp[2] - mp)
         rm.currentCell = me.cell
         self.roundLeeksOnCell[rm.currentCell.id] = rm
 

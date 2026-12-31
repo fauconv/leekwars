@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from abc import ABC
 
-from ..tool import ChipTool, Tool, WeaponTool
+from .tool import ChipTool, Tool, WeaponTool
 
 
 ########################################################################################

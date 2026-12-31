@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 from .effectfunctionsmixin import EffectFunctionsMixin
 
 if TYPE_CHECKING:
-    from .round.roundleek import RoundLeek
+    from .roundleek import RoundLeek
     from .boardleek import BoardLeek
 
 

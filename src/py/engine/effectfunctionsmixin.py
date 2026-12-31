@@ -10,7 +10,7 @@ from enum import StrEnum
 from typing import TYPE_CHECKING, Final, Self
 
 if TYPE_CHECKING:
-    from .round.roundleek import RoundLeek
+    from .roundleek import RoundLeek
     from .boardleek import BoardLeek
 
 
@@ -127,7 +127,7 @@ class EffectFunctionsMixin(ABC):
     #############################################################################################
     # Effect functions
     #############################################################################################
-    
+
     ##
     # effectDefault
     ##
