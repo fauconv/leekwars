@@ -5,8 +5,7 @@
 
 from abc import ABC
 
-from leekwars.src.py.engine import Board, RoundWeapon
-from leekwars.src.py.utils import dictfirst
+from leekwars.src.py.engine import Board, dictfirst, RoundWeapon
 
 from .root import Root
 

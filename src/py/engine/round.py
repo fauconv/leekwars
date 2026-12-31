@@ -7,7 +7,7 @@ from abc import ABC
 from enum import IntEnum
 from typing import TYPE_CHECKING
 
-from leekwars.src.py.utils import AOE_DEC_LINE_FACTOR, SET_WEAPON_COST
+from .constants import AOE_DEC_LINE_FACTOR, SET_WEAPON_COST
 
 from .boardcell import BoardCell, InterCellInfo
 from .namedtuples import IntTuple
@@ -170,6 +170,12 @@ class Round(ABC):
                     effect.simulateUse(owner, target, AoEs[i],
                                        nbTargets, midCriticalLuck)
 
+    ##
+    # __str__
+    ##
+    def __str__(self) -> str:
+        """Les objets de engine renvoi aux moins leur nom et leur id."""  # ruff: ignore[missing-docstring-returns-section]
+        return f"{self.__class__.__name__}: {self.id}"
 
 ########################################################################################
 # RealRound
@@ -322,13 +328,6 @@ class RealRound(Round):
         rm.mp = IntTuple(rm.mp[0] - mp, rm.mp[1] - mp, rm.mp[2] - mp)
         rm.currentCell = me.cell
         self.roundLeeksOnCell[rm.currentCell.id] = rm
-
-    ##
-    # __str__
-    ##
-    def __str__(self) -> str:
-        """Les objets de engine renvoi aux moins leur nom et leur id."""  # ruff: ignore[missing-docstring-returns-section]
-        return f"{self.__class__.__name__}: {self.id}"
 
 
 ########################################################################################

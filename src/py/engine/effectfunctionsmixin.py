@@ -118,6 +118,10 @@ class EffectFunctionsMixin(ABC):
             else:
                 Debug.log(cls.TYPE_TRANSLATOR[effectType][0])
 
+    #############################################################################################
+    # Macro functions
+    #############################################################################################
+
     ##
     # _targetDmg
     ##
@@ -185,7 +189,7 @@ class EffectFunctionsMixin(ABC):
     ##
     def _effectBuffMP(self, shooter:RoundLeek, target:RoundLeek) -> None:
         """Calcul les caracteristiques du shooter et de la target pour cet effet."""
-        
+        print("ICI")
 
     ##
     # effectBuffTP
@@ -267,7 +271,7 @@ class EffectFunctionsMixin(ABC):
     ##
     # effectAftereffect
     ##
-    def _effectAftereffect(self, shooter:RoundLeek, target:RoundLeek) -> None:
+    def _effectAfterEffect(self, shooter:RoundLeek, target:RoundLeek) -> None:
         """Calcul les caracteristiques du shooter et de la target pour cet effet."""
         
 
@@ -304,7 +308,7 @@ class EffectFunctionsMixin(ABC):
     ##
     def _effectRawBuffMP(self, shooter:RoundLeek, target:RoundLeek) -> None:
         """Calcul les caracteristiques du shooter et de la target pour cet effet."""
-        
+        print ("non c est LA")
 
     ##
     # effectRawBuffTP

@@ -9,9 +9,9 @@ from leekwars.src.py.engine import (
     Board,
     BoardEffect,
     BoardEnemy,
+    dictfirst,
     Strategy,
 )
-from leekwars.src.py.utils.functions import dictfirst
 
 from .firstroundmixin import FirstRoundMixin
 from .otherturnmixin import OtherTurnMixin

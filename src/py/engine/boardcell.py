@@ -7,6 +7,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Final, overload
 
+from .constants import AOE_DEC_DIAG_FACTOR, AOE_DEC_LINE_FACTOR
+
 if TYPE_CHECKING:
     from .tool import Tool
 
@@ -51,9 +53,6 @@ class BoardCell:
         "left",
         "right"
     ]
-
-    AOE_DEC_LINE_FACTOR:Final[float] = 0.2
-    AOE_DEC_DIAG_FACTOR:Final[float] = 0.4
 
     id:int
     x:int
@@ -179,12 +178,12 @@ class BoardCell:
                         for direction in BoardCell.DIAG_DIRECTION:
                             self.__addRelativeLine(
                                 ret, self, direction, tool, tool.AOERange,
-                                BoardCell.AOE_DEC_DIAG_FACTOR)
+                                AOE_DEC_DIAG_FACTOR)
                     case Item.LaunchType.LINE:
                         for direction in BoardCell.LINE_DIRECTION:
                             self.__addRelativeLine(
                                 ret, self, direction, tool, tool.AOERange,
-                                BoardCell.AOE_DEC_LINE_FACTOR)
+                                AOE_DEC_LINE_FACTOR)
                     case _:  # Tool.LAUNCH_TYPE_SQUARE
                         self.__addSquareRelativeCells(ret, tool)
         return ret
@@ -198,7 +197,7 @@ class BoardCell:
         for direction in BoardCell.HEIGHT_DIRECTION:
             self.__addRelativeLine(
                 ret, self, direction, tool, tool.AOERange,
-                BoardCell.AOE_DEC_LINE_FACTOR)
+                AOE_DEC_LINE_FACTOR)
 
         for direction in BoardCell.WIDTH_DIRECTION:
             reachableCell:BoardCell | None = self
@@ -206,14 +205,14 @@ class BoardCell:
             for i in range(tool.AOERange, 0, -1):
                 reachableCell = self.__addRelativeLine(
                     ret, reachableCell, direction, tool, 1,
-                    BoardCell.AOE_DEC_LINE_FACTOR)
+                    AOE_DEC_LINE_FACTOR)
                 if reachableCell is None:
                     break
-                percent -= BoardCell.AOE_DEC_LINE_FACTOR
+                percent -= AOE_DEC_LINE_FACTOR
                 for direction2 in BoardCell.HEIGHT_DIRECTION:
                     self.__addRelativeLine(
                         ret, reachableCell, direction2, tool, i - 1,
-                        BoardCell.AOE_DEC_LINE_FACTOR, percent)
+                        AOE_DEC_LINE_FACTOR, percent)
 
     ##
     # __addSquareRelativeCells
@@ -224,20 +223,20 @@ class BoardCell:
         for direction in BoardCell.HEIGHT_DIRECTION:
             self.__addRelativeLine(
                 ret, self, direction, tool, tool.AOERange,
-                BoardCell.AOE_DEC_LINE_FACTOR)
+                AOE_DEC_LINE_FACTOR)
 
         for direction in BoardCell.WIDTH_DIRECTION:
             reachableCell:BoardCell | None = self
             for _ in range(tool.AOERange):
                 reachableCell = self.__addRelativeLine(
                     ret, reachableCell, direction, tool, 1,
-                    BoardCell.AOE_DEC_LINE_FACTOR)
+                    AOE_DEC_LINE_FACTOR)
                 if reachableCell is None:
                     break
                 for direction2 in BoardCell.HEIGHT_DIRECTION:
                     self.__addRelativeLine(
                         ret, reachableCell, direction2, tool, tool.AOERange,
-                        BoardCell.AOE_DEC_LINE_FACTOR)
+                        AOE_DEC_LINE_FACTOR)
 
     ##
     # __addRelativeLine

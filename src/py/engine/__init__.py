@@ -8,7 +8,9 @@ from .board import Board
 from .boardcell import BoardCell, InterCellInfo, RelativeCell
 from .boardeffect import BoardEffect
 from .boardleek import BoardAllie, BoardEnemy, BoardLeek, BoardMe
+from .constants import AOE_DEC_DIAG_FACTOR, AOE_DEC_LINE_FACTOR, SET_WEAPON_COST
 from .defaultstrategy import DefaultStrategy
+from .functions import dictfirst, dictpush
 from .namedtuples import FloatTuple, IntTuple
 from .round import RealRound, Round, SimulatedRound
 from .roundleek import RoundAllie, RoundEnemy, RoundLeek, RoundMe

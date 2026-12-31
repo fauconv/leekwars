@@ -6,16 +6,18 @@
 from abc import ABC
 
 from leekwars.src.py.engine import (
+    ChipAction,
     Board,
     BoardEffect,
     BoardEnemy,
     BoardMe,
+    dictfirst,
     RoundEnemy,
     RoundMe,
     RoundWeapon,
+    SimulatedRound
 )
 from leekwars.src.py.gamedebug import GD
-from leekwars.src.py.utils import dictfirst
 
 from .root import Root
 
@@ -36,3 +38,8 @@ class SimulationMixin(Root, ABC):
             l = Board.centerBoardCell.getRelativeCells([w])
             GD.add(l.keys)
             Debug.mark([k for k in l],Color.BLUE)
+        
+        simWithBoot:SimulatedRound = SimulatedRound(Board, Board.currentRound)
+        meInSim:RoundMe = simWithBoot.roundMe
+        act:ChipAction = ChipAction(meInSim.entity,Chip.leatherBoots,meInSim.currentCell)
+        act.simulate(simWithBoot)  # ici je dois avoir les boots dans l entity de la sim

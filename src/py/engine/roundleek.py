@@ -9,7 +9,7 @@ from abc import ABC
 from enum import IntFlag
 from typing import TYPE_CHECKING, overload
 
-from leekwars.src.py.utils import dictpush
+from .functions import dictpush
 
 from .boardeffect import BoardEffect
 from .namedtuples import IntTuple
