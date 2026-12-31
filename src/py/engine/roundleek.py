@@ -12,14 +12,13 @@ from typing import TYPE_CHECKING, overload
 from leekwars.src.py.utils import dictpush
 
 from .boardeffect import BoardEffect
+from .namedtuples import IntTuple
 from .roundtool import RoundChip, RoundTool, RoundWeapon
 
 if TYPE_CHECKING:
     from .action import Action
     from .boardcell import BoardCell, InterCellInfo
     from .boardleek import BoardAllie, BoardEnemy, BoardLeek, BoardMe
-    from .namedtuples import IntTuple
-    
 
 
 ########################################################################################
@@ -213,6 +212,7 @@ class RoundLeek(ABC):
         self.dmgReturn = IntTuple(ent.damageReturn, ent.damageReturn, ent.damageReturn)
         self.mp = IntTuple(ent.mp, ent.mp, ent.mp)
         self.power = IntTuple(ent.power, ent.power, ent.power)
+        self.injury = IntTuple(0,0,0)
         self.maxAOERange = 0
 
         self.currentCell = ent.cell
