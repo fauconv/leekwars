@@ -18,7 +18,7 @@ class Board extends Objects {
   public static Cell centerCell
   
   public static Array<Enemy> enemies = []
-  public static Array<ally> allies  = []
+  public static Array<Ally> allies  = []
   public static Map<integer, Leek> leeks
   public static Array<integer> entitiesToIgnore
   public static Array<Cell> cells = []   // Array(Cell) par consequent Map  
