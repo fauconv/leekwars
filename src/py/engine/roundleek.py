@@ -9,12 +9,12 @@ from abc import ABC
 from enum import IntFlag
 from typing import TYPE_CHECKING, overload
 
+from .action import Action, MoveAction, UseWeaponAction
 from .boardeffect import BoardEffect
 from .functions import dictpush
 from .roundtool import RoundChip, RoundTool, RoundWeapon
 
 if TYPE_CHECKING:
-    from .action import Action
     from .boardcell import BoardCell, InterCellInfo
     from .boardleek import BoardAlly, BoardEnemy, BoardLeek, BoardMe
     from .round import Round
@@ -351,6 +351,18 @@ class RoundLeek(ABC):
             a.simulate()
             self.simulatedActions.append(a)
         self.actionsStack = []
+
+    ##
+    # addMoveAction
+    ##
+    def addMoveAction(self,targetCell:Cell, usedMP:int) -> None:
+        self.actionsStack.append(MoveAction(self, targetCell, usedMP))
+
+    ##
+    # addUseWeaponAction
+    ##
+    def addUseWeaponAction(self,targetCell:Cell) -> None:
+        self.actionsStack.append(UseWeaponAction(self, targetCell))
 
     ##
     # __str__

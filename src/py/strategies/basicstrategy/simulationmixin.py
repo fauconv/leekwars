@@ -29,5 +29,5 @@ class SimulationMixin(Root, ABC):
         if Chip.leatherBoots in self.roundMe.roundChips:
             simWithBoot:SimulatedRound = SimulatedRound(Board, Board.currentRound)
             meInSim:RoundMe = simWithBoot.roundMe
-            meInSim.roundChips[Chip.leatherBoots].addUseAction(meInSim.currentCell)
+            meInSim.roundChips[Chip.leatherBoots].addUseChipAction(meInSim.currentCell)
             meInSim.simulateActions()
