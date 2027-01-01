@@ -8,7 +8,7 @@ class Leek extends Objects {
   public string name;
   public string farmer;
   public boolean isMe;
-  public boolean isAllie;
+  public boolean isAlly;
   public boolean isEnemy;
   public boolean isSummon;
   public integer playOrder
@@ -72,9 +72,9 @@ class Leek extends Objects {
 }
 
 /***************************************************************************
- * Allie
+ * Ally
  ***************************************************************************/
-class Allie extends Leek {
+class Ally extends Leek {
   
   /**
    * constructor
@@ -82,7 +82,7 @@ class Allie extends Leek {
    **/
   public constructor(integer id) {
     isMe     = false;
-    isAllie  = true;
+    isAlly  = true;
     isEnemy  = false;
     isSummon = false;
     super(id)
@@ -102,7 +102,7 @@ class Enemy extends Leek {
    **/
   public constructor(integer id) {
     isMe     = false;
-    isAllie  = false;
+    isAlly  = false;
     isEnemy  = true;
     isSummon = false;
     super(id);
@@ -121,7 +121,7 @@ class Me extends Leek {
    **/
   constructor() {
     isMe     = true;
-    isAllie  = true;
+    isAlly  = true;
     isEnemy  = false;
     isSummon = false;
     super(getEntity());

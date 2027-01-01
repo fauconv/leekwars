@@ -82,7 +82,7 @@ class Effect {
   +integer maxEffect
   +integer midEffect
   +integer turns
-  +boolean targetAllie
+  +boolean targetAlly
   +boolean targetCaster
   +boolean targetSummon
   +boolean targetNonSummon
@@ -223,8 +223,8 @@ class MeRound {
   +integer getRelativeCenter()
   +void execute()
 }
-class AllieRound {
-  +constructor(Round roundObj, Leek|AllieRound leek)
+class AllyRound {
+  +constructor(Round roundObj, Leek|AllyRound leek)
 }
 class EnemyRound {
   +constructor(Round roundObj, EnemyRound|Leek leek)
@@ -246,7 +246,7 @@ abstract class Tool {
   +boolean isChip
   +boolean isAOE
   +boolean isLaser
-  +boolean targetAllie
+  +boolean targetAlly
   +boolean targetSummon
   +boolean targetNonSummon
   +boolean targetEnemy
@@ -282,7 +282,7 @@ abstract class Leek {
   +string name
   +string farmer
   +boolean isMe
-  +boolean isAllie
+  +boolean isAlly
   +boolean isEnemy
   +boolean isSummon
   +boolean needLos
@@ -296,7 +296,7 @@ class Me {
 class Enemy {
   +constructor(integer id)
 }
-class Allie {
+class Ally {
   +constructor(integer id)
 }
 class Strategy {
@@ -314,13 +314,13 @@ Cell <|-- Wall
 RelativeCell o-- Tool
 Board *-- Cell : cells
 Board o-- Enemy : enemies
-Board o-- Allie : allies
+Board o-- Ally : allies
 Board *-- Leek : leeks
 Round <|-- RealRound
 Round <|-right- SimulatedRound
 Leek <|-- Me
 Leek <|-- Enemy
-Leek <|-- Allie
+Leek <|-- Ally
 Leek o-- Weapon : weapons
 Leek o-- Chip : chipsRound
 Leek *-- Tool : tools
@@ -329,10 +329,10 @@ Tool <|-- Weapon
 Tool <|-- Chip
 Tool o-- Effect : effects
 LeekRound <|-- MeRound
-LeekRound <|-- AllieRound
+LeekRound <|-- AllyRound
 LeekRound <|-left- EnemyRound
 Round *-- CellRound : cellsRound
-Round o-- AllieRound : alliesRound
+Round o-- AllyRound : alliesRound
 Round o-- EnemyRound : enemiesRound
 Round *-- LeekRound : leeksRound
 LeekRound *-- ToolRound : toolsRound

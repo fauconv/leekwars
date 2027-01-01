@@ -14,7 +14,7 @@ class Effect extends Objects {
   public integer maxEffect;
   public integer midEffect;
   public integer turns;
-  public boolean targetAllie;
+  public boolean targetAlly;
   public boolean targetCaster;
   public boolean targetSummon;
   public boolean targetNonSummon;
@@ -52,7 +52,7 @@ class Effect extends Objects {
     midEffect = round((minEffect+maxEffect)/2);
     turns = effectArray[3] as integer;
     integer targets = effectArray[4] as integer;
-    targetAllie     = (targets & EFFECT_TARGET_ALLIES) > 0;
+    targetAlly     = (targets & EFFECT_TARGET_ALLIES) > 0;
     targetCaster    = (targets & EFFECT_TARGET_CASTER) > 0;
     targetEnemy     = (targets & EFFECT_TARGET_ENEMIES) > 0;
     targetNonSummon = (targets & EFFECT_TARGET_NON_SUMMONS) > 0;
@@ -75,10 +75,10 @@ class Effect extends Objects {
     
     Leek targetLeek = target.leek;
     Leek shooterLeek = shooter.leek;
-    if((targetLeek.isAllie && shooterLeek.isAllie && !targetAllie) ||
-       (targetLeek.isEnemy && shooterLeek.isEnemy && !targetAllie) ||
-       (targetLeek.isEnemy && shooterLeek.isAllie && !targetEnemy) ||
-       (targetLeek.isAllie && shooterLeek.isEnemy && !targetEnemy) ||
+    if((targetLeek.isAlly && shooterLeek.isAlly && !targetAlly) ||
+       (targetLeek.isEnemy && shooterLeek.isEnemy && !targetAlly) ||
+       (targetLeek.isEnemy && shooterLeek.isAlly && !targetEnemy) ||
+       (targetLeek.isAlly && shooterLeek.isEnemy && !targetEnemy) ||
        (targetLeek.isSummon && !targetSummon) ||
        (!targetLeek.isSummon && !targetNonSummon) ||
        (modNoRep && mapContainsKey(target.appliedEffectCategories[category]!, type)) ||

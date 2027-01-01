@@ -19,7 +19,7 @@ class BoardLeek(ABC):
     maxAOERange:int
     maxWeaponRange:int
     isMe:bool
-    isAllie:bool
+    isAlly:bool
     isEnemy:bool
     isSummon:bool
     playBeforeMe:bool
@@ -89,7 +89,7 @@ class BoardMe(BoardLeek):
     def __init__(self) -> None:
         """Constructeur de la classe BoardMe."""
         self.isMe     = True
-        self.isAllie  = True
+        self.isAlly  = True
         self.isEnemy  = False
         self.isSummon = False
         super().__init__(Fight.me)
@@ -110,7 +110,7 @@ class BoardEnemy(BoardLeek):
     def __init__(self, leek:Entity, myTurnOrder:int) -> None:
         """Constructeur de la classe BoardEnemy."""
         self.isMe     = False
-        self.isAllie  = False
+        self.isAlly  = False
         self.isEnemy  = True
         self.isSummon = False
         super().__init__(leek)
@@ -118,10 +118,10 @@ class BoardEnemy(BoardLeek):
 
 
 ########################################################################################
-# BoardAllie
+# BoardAlly
 ########################################################################################
-class BoardAllie(BoardLeek):
-    """Encapsule un Leek allie."""
+class BoardAlly(BoardLeek):
+    """Encapsule un Leek ally."""
 
     entity:Entity  # pyright: ignore[reportIncompatibleVariableOverride]
 
@@ -129,9 +129,9 @@ class BoardAllie(BoardLeek):
     # __init__
     ##
     def __init__(self, leek:Entity, myTurnOrder:int) -> None:
-        """Constructeur de la classe BoardAllie."""
+        """Constructeur de la classe BoardAlly."""
         self.isMe     = False
-        self.isAllie  = True
+        self.isAlly  = True
         self.isEnemy  = False
         self.isSummon = False
         super().__init__(leek)

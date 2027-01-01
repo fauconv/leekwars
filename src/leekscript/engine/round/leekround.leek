@@ -382,18 +382,18 @@ class LeekRound extends Objects {
 }
 
 /******************************************************************************
- * AllieRound
+ * AllyRound
  ******************************************************************************/
-class AllieRound extends LeekRound {
+class AllyRound extends LeekRound {
   
   /**
    * constructor
    * @param roundObj : le round auquel appartient le leekRound
    * @param leek :
-   *   - si c est un leek : cree le AllieRound correspondant
-   *   - si c est un AllieRound : clone le AllieRound
+   *   - si c est un leek : cree le AllyRound correspondant
+   *   - si c est un AllyRound : clone le AllyRound
    **/
-  public constructor(Round roundObj, Leek|AllieRound leek) {
+  public constructor(Round roundObj, Leek|AllyRound leek) {
     super(roundObj, leek);
   }
   

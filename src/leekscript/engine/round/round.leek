@@ -10,7 +10,7 @@ class Round extends Objects {
   
   public Array<CellRound> cellsRound = [];
   
-  public Array<AllieRound> alliesRound = [];
+  public Array<AllyRound> alliesRound = [];
   public Array<EnemyRound> enemiesRound = [];
   
   public Map<integer, LeekRound> leeksRound = [:];
@@ -67,7 +67,7 @@ class RealRound extends Round {
     //
     for(Leek enemy in Board.allies) {
       if(!isAlive(enemy.id)) continue
-      AllieRound en = new AllieRound(this, enemy);
+      AllyRound en = new AllyRound(this, enemy);
       push(alliesRound, en);
       leeksRound[en.id] = en;
     }
@@ -105,7 +105,7 @@ class RealRound extends Round {
       if(!isAlive(id)) {
         mapRemove(leeksRound,id);
         if(leek.leek.isEnemy) removeElement(enemiesRound,leek);
-        else if(leek.leek.isAllie) removeElement(alliesRound,leek);
+        else if(leek.leek.isAlly) removeElement(alliesRound,leek);
       } else {
         leek.update();
       }  
@@ -155,8 +155,8 @@ class RealRound extends Round {
     //
     // add allies
     //
-    for(AllieRound enemy in clone.alliesRound) {
-      AllieRound en = new AllieRound(this, enemy);
+    for(AllyRound enemy in clone.alliesRound) {
+      AllyRound en = new AllyRound(this, enemy);
       push(alliesRound, en);
       leeksRound[en.id] = en;
     }

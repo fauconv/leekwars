@@ -21,7 +21,7 @@ class Tool extends Objects {
   public boolean isChip;
   public boolean isAOE;
   public boolean isLaser;
-  public boolean targetAllie     = false;
+  public boolean targetAlly     = false;
   public boolean targetSummon    = false;
   public boolean targetNonSummon = false;
   public boolean targetEnemy     = false;
@@ -51,7 +51,7 @@ class Tool extends Objects {
       eff = new Effect(effect, this);
       push(this.effects, eff);
       categories[eff.category] = eff.category;
-      targetAllie     = targetAllie     || eff.targetAllie;
+      targetAlly     = targetAlly     || eff.targetAlly;
       targetCaster    = targetCaster    || eff.targetCaster;
       targetEnemy     = targetEnemy     || eff.targetEnemy;
       targetSummon    = targetSummon    || eff.targetSummon;

@@ -6,7 +6,7 @@
 from typing import Final
 
 from .boardcell import BoardCell, InterCellInfo
-from .boardleek import BoardAllie, BoardEnemy, BoardMe
+from .boardleek import BoardAlly, BoardEnemy, BoardMe
 from .round import RealRound, Round, SimulatedRound
 
 
@@ -33,7 +33,7 @@ class _Board:
     boardMe:BoardMe
     myTurnOrder:int
     boardEnemies:dict[Entity,BoardEnemy]
-    boardAllies:dict[Entity,BoardAllie]
+    boardAllies:dict[Entity,BoardAlly]
 
     currentRound:RealRound
     previousRounds:list[Round]
@@ -61,12 +61,12 @@ class _Board:
             self.boardEnemies[leek.entity] = leek
             self.maxAOERange = max(self.maxAOERange, leek.maxAOERange)
 
-        # creation des Allies
+        # creation des allies
         ens = Fight.getAliveAllies()
         self.boardAllies = {}
         for en in ens:
-            allie:BoardAllie = BoardAllie(en,self.myTurnOrder)
-            self.boardAllies[allie.entity] = allie
+            ally:BoardAlly = BoardAlly(en,self.myTurnOrder)
+            self.boardAllies[ally.entity] = ally
 
         # creation des cells
         interCellNone:InterCellInfo = InterCellInfo(_Board.MAX_DISTANCE)

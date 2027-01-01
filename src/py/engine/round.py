@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 
 from .boardcell import BoardCell, InterCellInfo
 from .roundleek import (
-    RoundAllie,
+    RoundAlly,
     RoundEnemy,
     RoundLeek,
     RoundMe,
@@ -41,7 +41,7 @@ class Round(ABC):
     roundLeeksOnCell: list[RoundLeek | None]
 
     roundEnemies:dict[Entity,RoundEnemy]
-    roundAllies:dict[Entity,RoundAllie]
+    roundAllies:dict[Entity,RoundAlly]
     roundLeeks:dict[Entity,RoundLeek]
 
     maxAOERange:int
@@ -128,7 +128,7 @@ class RealRound(Round):
             for enemy in board.boardEnemies.values():
                 if not enemy.entity.alive:
                     continue
-                self.appendEnemy(RoundEnemy(self, enemy, myInter, centerInter,
+                self._appendEnemy(RoundEnemy(self, enemy, myInter, centerInter,
                                             previousRound.roundEnemies[enemy.entity]))
         else:
             self.roundMe = RoundMe(self, board.boardMe)
@@ -138,21 +138,21 @@ class RealRound(Round):
             for enemy in board.boardEnemies.values():
                 if not enemy.entity.alive:
                     continue
-                self.appendEnemy(RoundEnemy(self, enemy))
+                self._appendEnemy(RoundEnemy(self, enemy))
 
         # add allies
-        for allie in board.boardAllies.values():
-            if not allie.entity.alive:
+        for ally in board.boardAllies.values():
+            if not ally.entity.alive:
                 continue
-            en:RoundAllie = RoundAllie(self, allie)
+            en:RoundAlly = RoundAlly(self, ally)
             self.roundAllies[en.entity] = en
             self.roundLeeks[en.entity] = en
             self.roundLeeksOnCell[en.currentCell.id] = en
 
     ##
-    # appendEnemy
+    # _appendEnemy
     ##
-    def appendEnemy(self, en:RoundEnemy) -> None:
+    def _appendEnemy(self, en:RoundEnemy) -> None:
         """Juste pour factoriser le code de l init."""
         self.roundEnemies[en.entity] = en
         self.roundLeeks[en.entity] = en
@@ -190,7 +190,7 @@ class RealRound(Round):
             self.roundLeeksOnCell[leek.currentCell.id] = None
             del self.roundEnemies[leekId]
             del self.roundLeeks[leekId]
-        toDelete2:list[tuple[Entity,RoundAllie]] = [
+        toDelete2:list[tuple[Entity,RoundAlly]] = [
             (key, leek)
             for key, leek in self.roundAllies.items()
             if not leek.entity.alive
@@ -248,7 +248,7 @@ class SimulatedRound(Round):
 
         # add allies
         for ally in clone.roundAllies.values():
-            en = RoundAllie(self, ally)
+            en = RoundAlly(self, ally)
             self.roundLeeksOnCell[en.currentCell.id] = en
             self.roundAllies[en.entity] = en
             self.roundLeeks[en.entity] = en

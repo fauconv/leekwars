@@ -1,7 +1,7 @@
 @startuml classes_LeekWars
 set namespaceSeparator none
-class "BoardAllie" as engine.boardleek.BoardAllie {
-  isAllie : bool
+class "BoardAlly" as engine.boardleek.BoardAlly {
+  isAlly : bool
   isEnemy : bool
   isMe : bool
   isSummon : bool
@@ -35,7 +35,7 @@ class "BoardEffect" as engine.boardeffect.BoardEffect {
   modStack : bool
   owner : str
   simulateUseFunction : str
-  targetAllie : bool
+  targetAlly : bool
   targetCaster : bool
   targetEnemy : bool
   targetNonSummon : bool
@@ -44,7 +44,7 @@ class "BoardEffect" as engine.boardeffect.BoardEffect {
   checkData() -> None
 }
 class "BoardEnemy" as engine.boardleek.BoardEnemy {
-  isAllie : bool
+  isAlly : bool
   isEnemy : bool
   isMe : bool
   isSummon : bool
@@ -55,7 +55,7 @@ class "BoardLeek" as engine.boardleek.BoardLeek {
   chips : dict[int, ChipTool]
   entity : Entity
   id : int
-  isAllie : bool
+  isAlly : bool
   isEnemy : bool
   isMe : bool
   isSummon : bool
@@ -68,7 +68,7 @@ class "BoardLeek" as engine.boardleek.BoardLeek {
   weapons : dict[int, WeaponTool]
 }
 class "BoardMe" as engine.boardleek.BoardMe {
-  isAllie : bool
+  isAlly : bool
   isEnemy : bool
   isMe : bool
   isSummon : bool
@@ -113,7 +113,7 @@ class "Tool" as engine.tool.Tool {
   minRange : int
   needsLos : bool
   owner : str
-  targetAllie : bool
+  targetAlly : bool
   targetCaster : bool
   targetEnemy : bool
   targetNonSummon : bool
@@ -129,7 +129,7 @@ class "_Board" as engine.board._Board {
   MAX_DISTANCE : Final[int]
   MIN_COORD : Final[int]
   NB_CELLS : Final[int]
-  allies : list[BoardAllie]
+  allies : list[BoardAlly]
   cellFromXY : dict[tuple[int, int], BoardCell]
   cells : list[BoardCell]
   centerCell
@@ -146,7 +146,7 @@ class "_Board" as engine.board._Board {
   clean() -> None
   {abstract}update() -> None
 }
-engine.boardleek.BoardAllie --|> engine.boardleek.BoardLeek
+engine.boardleek.BoardAlly --|> engine.boardleek.BoardLeek
 engine.boardleek.BoardEnemy --|> engine.boardleek.BoardLeek
 engine.boardleek.BoardMe --|> engine.boardleek.BoardLeek
 engine.tool.ChipTool --|> engine.tool.Tool

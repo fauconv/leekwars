@@ -31,7 +31,7 @@ class Tool(ABC):
     isChip:bool
     isAOE:bool
     isLaser:bool
-    targetAllie:bool
+    targetAlly:bool
     targetSummon:bool
     targetNonSummon:bool
     targetEnemy:bool
@@ -59,7 +59,7 @@ class Tool(ABC):
         self.launchType = item.launchType
         self.minRange = item.minRange
         self.maxRange = item.maxRange
-        self.targetAllie = False
+        self.targetAlly = False
         self.targetSummon = False
         self.targetNonSummon = False
         self.targetEnemy = False
@@ -72,7 +72,7 @@ class Tool(ABC):
             boardEffect:BoardEffect = BoardEffect(effect, self)
             self.boardEffects.append(boardEffect)
             self.categories[boardEffect.category] = boardEffect.category
-            self.targetAllie     = self.targetAllie     or boardEffect.targetAllie  # ruff: ignore[multiple-spaces-before-keyword]
+            self.targetAlly     = self.targetAlly     or boardEffect.targetAlly  # ruff: ignore[multiple-spaces-before-keyword]
             self.targetCaster    = self.targetCaster    or boardEffect.targetCaster  # ruff: ignore[multiple-spaces-before-keyword]
             self.targetEnemy     = self.targetEnemy     or boardEffect.targetEnemy  # ruff: ignore[multiple-spaces-before-keyword]
             self.targetSummon    = self.targetSummon    or boardEffect.targetSummon  # ruff: ignore[multiple-spaces-before-keyword]

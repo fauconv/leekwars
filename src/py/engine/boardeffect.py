@@ -26,7 +26,7 @@ class BoardEffect(EffectFunctionsMixin):
     maxEffect:int
     midEffect:int
     turns:int
-    targetAllie:bool
+    targetAlly:bool
     targetCaster:bool
     targetSummon:bool
     targetNonSummon:bool
@@ -64,7 +64,7 @@ class BoardEffect(EffectFunctionsMixin):
         self.category = self.TYPE_TRANSLATOR[self.effectType][1]
         self.simulateUseFunction = self.TYPE_TRANSLATOR[self.effectType][2]
         self.midEffect = round((self.minEffect + self.maxEffect) / 2)
-        self.targetAllie     = (targets & Effect.Target.ALLIES) > 0
+        self.targetAlly     = (targets & Effect.Target.ALLIES) > 0
         self.targetCaster    = (targets & Effect.Target.CASTER) > 0
         self.targetEnemy     = (targets & Effect.Target.ENEMIES) > 0
         self.targetNonSummon = (targets & Effect.Target.NON_SUMMONS) > 0
@@ -88,10 +88,10 @@ class BoardEffect(EffectFunctionsMixin):
         """Calcul les nouvelles caracteristique du shooter et de la target."""
         targetLeek:BoardLeek = target.boardLeek
         shooterLeek:BoardLeek = shooter.boardLeek
-        if ((targetLeek.isAllie and shooterLeek.isAllie and not self.targetAllie) or  # ruff: ignore[too-many-boolean-expressions]
-            (targetLeek.isEnemy and shooterLeek.isEnemy and not self.targetAllie) or
-            (targetLeek.isEnemy and shooterLeek.isAllie and not self.targetEnemy) or
-            (targetLeek.isAllie and shooterLeek.isEnemy and not self.targetEnemy) or
+        if ((targetLeek.isAlly and shooterLeek.isAlly and not self.targetAlly) or  # ruff: ignore[too-many-boolean-expressions]
+            (targetLeek.isEnemy and shooterLeek.isEnemy and not self.targetAlly) or
+            (targetLeek.isEnemy and shooterLeek.isAlly and not self.targetEnemy) or
+            (targetLeek.isAlly and shooterLeek.isEnemy and not self.targetEnemy) or
             (targetLeek.isSummon and not self.targetSummon) or
             (not targetLeek.isSummon and not self.targetNonSummon) or
             (self.modNoRep and

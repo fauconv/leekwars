@@ -18,7 +18,7 @@ class Board extends Objects {
   public static Cell centerCell
   
   public static Array<Enemy> enemies = []
-  public static Array<Allie> allies  = []
+  public static Array<ally> allies  = []
   public static Map<integer, Leek> leeks
   public static Array<integer> entitiesToIgnore
   public static Array<Cell> cells = []   // Array(Cell) par consequent Map  
@@ -59,7 +59,7 @@ class Board extends Objects {
       ens = getAllies();
       for(integer en in ens) {
         if(en != myId) {
-          leeks[en] = new Allie(en);
+          leeks[en] = new Ally(en);
           push(entitiesToIgnore, en)
           push(allies, leeks[en]);
         }

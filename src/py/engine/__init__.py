@@ -7,12 +7,12 @@ from .action import Action, MoveAction, SetWeaponAction, UseChipAction, UseWeapo
 from .board import Board
 from .boardcell import BoardCell, InterCellInfo, RelativeCell
 from .boardeffect import BoardEffect
-from .boardleek import BoardAllie, BoardEnemy, BoardLeek, BoardMe
+from .boardleek import BoardAlly, BoardEnemy, BoardLeek, BoardMe
 from .constants import AOE_DEC_DIAG_FACTOR, AOE_DEC_LINE_FACTOR, SET_WEAPON_COST
 from .defaultstrategy import DefaultStrategy
 from .functions import dictfirst, dictpush
 from .round import RealRound, Round, SimulatedRound
-from .roundleek import RoundAllie, RoundEnemy, RoundLeek, RoundMe
+from .roundleek import RoundAlly, RoundEnemy, RoundLeek, RoundMe
 from .roundtool import RoundChip, RoundTool, RoundWeapon
 from .strategy import Strategy
 from .tool import ChipTool, Tool, WeaponTool
@@ -23,7 +23,7 @@ __all__ = [
     "SET_WEAPON_COST",
     "Action",
     "Board",
-    "BoardAllie",
+    "BoardAlly",
     "BoardCell",
     "BoardEffect",
     "BoardEnemy",
@@ -36,7 +36,7 @@ __all__ = [
     "RealRound",
     "RelativeCell",
     "Round",
-    "RoundAllie",
+    "RoundAlly",
     "RoundChip",
     "RoundEnemy",
     "RoundLeek",

@@ -16,7 +16,7 @@ from .roundtool import RoundChip, RoundTool, RoundWeapon
 if TYPE_CHECKING:
     from .action import Action
     from .boardcell import BoardCell, InterCellInfo
-    from .boardleek import BoardAllie, BoardEnemy, BoardLeek, BoardMe
+    from .boardleek import BoardAlly, BoardEnemy, BoardLeek, BoardMe
     from .round import Round
 
 
@@ -24,7 +24,7 @@ if TYPE_CHECKING:
 # RoundLeek
 ########################################################################################
 class RoundLeek(ABC):
-    """Un poireau Générique abstrait pour les RoundMe, RoundAllie et RoundEnemy."""
+    """Un poireau Générique abstrait pour les RoundMe, RoundAlly et RoundEnemy."""
 
     class MoveState(IntFlag):
         """Que fait le poireau comme mouvement, par rapport a moi et au centre.
@@ -361,15 +361,15 @@ class RoundLeek(ABC):
 
 
 ########################################################################################
-# RoundAllie
+# RoundAlly
 ########################################################################################
-class RoundAllie(RoundLeek):
+class RoundAlly(RoundLeek):
     """Caracteristiques variables d'un poireau allié pendant un tour de jeu."""
 
     ##
     # __init__
     ##
-    def __init__(self, roundObj:Round, leek:BoardAllie | RoundAllie) -> None:
+    def __init__(self, roundObj:Round, leek:BoardAlly | RoundAlly) -> None:
         """Constructeur.
 
         Args:

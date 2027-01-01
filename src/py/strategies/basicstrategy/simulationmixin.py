@@ -30,4 +30,4 @@ class SimulationMixin(Root, ABC):
             simWithBoot:SimulatedRound = SimulatedRound(Board, Board.currentRound)
             meInSim:RoundMe = simWithBoot.roundMe
             meInSim.roundChips[Chip.leatherBoots].addUseAction(meInSim.currentCell)
-            meInSim.executeSimulatedActions()
+            meInSim.simulateActions()
