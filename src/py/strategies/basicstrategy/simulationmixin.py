@@ -36,7 +36,6 @@ class SimulationMixin(Root, ABC):
         w = dictfirst(Board.boardMe.weaponTools)
         if w is not None:
             l = Board.centerBoardCell.getRelativeCells([w])
-            GD.add(l.keys)
             Debug.mark([k for k in l],Color.BLUE)
         
         simWithBoot:SimulatedRound = SimulatedRound(Board, Board.currentRound)
