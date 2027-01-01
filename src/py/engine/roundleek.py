@@ -343,6 +343,15 @@ class RoundLeek(ABC):
         self.roundObj.roundLeeksOnCell[cell.id] = self
 
     ##
+    # simulateActions
+    ##
+    def simulateActions(self):
+        for a in self.actionsStack:
+            a.simulate()
+            self.simulatedActions.append(a)
+        self.actionsStack = []
+
+    ##
     # __str__
     ##
     def __str__(self) -> str:
@@ -501,6 +510,37 @@ class RoundMe(RoundLeek):
         self.midMP -= mp
         self.currentCell = self.entity.cell
         self.roundObj.roundLeeksOnCell[self.currentCell.id] = self
+
+    ##
+    # executeSimulatedActions
+    ##
+    def executeSimulatedActions(self) -> None:
+        from .board import Board
+        for a in self.simulatedActions:
+            a.execute()
+            if Fight.getAliveEnemiesCount() <= 0:
+                break
+        Board.currentRound.update()  
+        # ca vide la simulatedActions du realRound mais pas celle de la simulation si self.roundObj est une simulation
+        # ca vide aussi l actionStack du realRound seulement
+    
+    ##
+    # executeSimulatedActions
+    ##
+    def executeAllActions(self) -> None:
+        from .board import Board
+        for a in self.simulatedActions:
+            a.execute()
+            if Fight.getAliveEnemiesCount() <= 0:
+                Board.currentRound.update()
+                return
+        for a in self.actionsStack:
+            a.execute()
+            if Fight.getAliveEnemiesCount() <= 0:
+                break
+        Board.currentRound.update()
+        # ca vide la simulatedActions du realRound mais pas celle de la simulation si self.roundObj est une simulation
+        # ca vide aussi l actionStack du realRound seulement  
 
     ##
     # getRelativeCenter

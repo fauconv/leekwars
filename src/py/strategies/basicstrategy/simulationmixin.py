@@ -26,5 +26,10 @@ class SimulationMixin(Root, ABC):
             l = Board.centerBoardCell.getRelativeCells([w.tool])
             Debug.mark(list(l),Color.BLUE)
 
-        simWithBoot:SimulatedRound = SimulatedRound(Board, Board.currentRound)
-        meInSim:RoundMe = simWithBoot.roundMe
+        if Chip.leatherBoots in self.roundMe.roundChips:
+            simWithBoot:SimulatedRound = SimulatedRound(Board, Board.currentRound)
+            meInSim:RoundMe = simWithBoot.roundMe
+            meInSim.roundChips[Chip.leatherBoots].addUseAction(meInSim.currentCell)
+            meInSim.executeSimulatedActions()
+
+        

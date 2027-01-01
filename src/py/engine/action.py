@@ -4,8 +4,11 @@
 """Représente les actions simulé que va faire un leek."""
 
 from abc import ABC, abstractmethod
+from typing import TYPE_CHECKING
 
-from .round import Round
+if TYPE_CHECKING:
+    from .roundleek import RoundLeek
+    from .roundtool import RoundChip, RoundWeapon
 
 
 ########################################################################################
@@ -13,7 +16,6 @@ from .round import Round
 ########################################################################################
 class Action(ABC):
     """Action que doit realiser un leek en simulation en ou vrai."""
-    _entity:Entity
 
     ##
     # execute
@@ -28,7 +30,7 @@ class Action(ABC):
     # simulate
     ##
     @abstractmethod
-    def simulate(self, roundObj:Round) -> None:
+    def simulate(self) -> None:
         """Simule une action dans le round."""
 
 
@@ -38,15 +40,14 @@ class Action(ABC):
 class SetWeaponAction(Action):
     """Simulation d'un Fight.me.setWeapon."""
 
-    __weapon:Weapon
+    __roundWeapon:RoundWeapon
 
     ##
     # __init__
     ##
-    def __init__(self, entity:Entity, weapon:Weapon) -> None:
+    def __init__(self, roundWeapon: RoundWeapon) -> None:
         """Constructeur."""
-        self.__weapon = weapon
-        self._entity = entity
+        self.__roundWeapon = roundWeapon
 
     ##
     # execute
@@ -55,21 +56,21 @@ class SetWeaponAction(Action):
     ##
     def execute(self) -> None:
         """Execute une action pour de vrai."""
-        Fight.me.setWeapon(self.__weapon)
+        Fight.me.setWeapon(self.__roundWeapon.item)
 
     ##
     # simulate
     ##
-    def simulate(self, roundObj:Round) -> None:
+    def simulate(self) -> None:
         """Simule une action dans le round."""
-        roundObj.simulateSetWeapon(self._entity, self.__weapon)
+        self.__roundWeapon.simulateSetWeapon()
 
     ##
     # __str__
     ##
     def __str__(self) -> str:
         """Les objets de engine renvoi aux moins leur nom et leur id."""  # ruff: ignore[missing-docstring-returns-section]
-        return f"{self.__class__.__name__}: {self.__weapon.name}"
+        return f"{self.__class__.__name__}: {self.__roundWeapon.item.name}"
 
 
 ########################################################################################
@@ -80,15 +81,16 @@ class MoveAction(Action):
 
     __cell:Cell
     __usedMP:int
+    __roundLeek: RoundLeek
 
     ##
     # __init__
     ##
-    def __init__(self, entity:Entity, cell:Cell, usedMP:int) -> None:
+    def __init__(self, roundLeek:RoundLeek, cell:Cell, usedMP:int) -> None:
         """Constructeur."""
         self.__cell = cell
         self.__usedMP = usedMP
-        self._entity = entity
+        self.__roundLeek = roundLeek
 
     ##
     # execute
@@ -100,9 +102,9 @@ class MoveAction(Action):
     ##
     # simulate
     ##
-    def simulate(self, roundObj:Round) -> None:
+    def simulate(self) -> None:
         """Simule une action dans le round."""
-        roundObj.simulateMoveToward(self._entity, self.__cell, self.__usedMP)
+        self.__roundLeek.simulateMoveToward(self.__cell, self.__usedMP)
 
     ##
     # __str__
@@ -113,60 +115,60 @@ class MoveAction(Action):
 
 
 ########################################################################################
-# ChipAction
+# UseChipAction
 ########################################################################################
-class ChipAction(Action):
+class UseChipAction(Action):
     """Simulation d'utilisation d'une chip."""
 
-    __chip:Chip
+    __roundChip:RoundChip
     __targetCell:Cell
 
     ##
     # __init__
     ##
-    def __init__(self, entity:Entity, chip:Chip, targetCell:Cell) -> None:
+    def __init__(self, roundChip:RoundChip, targetCell:Cell) -> None:
         """Constructeur."""
         self.__targetCell = targetCell
-        self.__chip = chip
-        self._entity = entity
+        self.__roundChip = roundChip
 
     ##
     # execute
     ##
     def execute(self) -> None:
         """Execute une action pour de vrai."""
-        Fight.me.useChipOnCell(self.__chip, self.__targetCell)
+        Fight.me.useChipOnCell(self.__roundChip.item, self.__targetCell)
 
     ##
     # simulate
     ##
-    def simulate(self, roundObj:Round) -> None:
+    def simulate(self) -> None:
         """Simule une action dans le round."""
-        roundObj.simulateUseChipOnCell(self._entity, self.__chip, self.__targetCell)
+        self.__roundChip.simulateUseOnCell(self.__targetCell)
 
     ##
     # __str__
     ##
     def __str__(self) -> str:
         """Les objets de engine renvoi aux moins leur nom et leur id."""  # ruff: ignore[missing-docstring-returns-section]
-        return f"{self.__class__.__name__}: use {self._entity.name} on {self.__targetCell.id}"  # ruff: ignore[line-too-long]
+        return f"{self.__class__.__name__}: use {self.__roundChip.item.name} on {self.__targetCell.id}"  # ruff: ignore[line-too-long]
 
 
 ########################################################################################
-# WeaponAction
+# UseWeaponAction
 ########################################################################################
-class WeaponAction(Action):
+class UseWeaponAction(Action):
     """Simulation d'utilisation d'une arme. On ne verifie pas que l'arme est degaine."""
 
     __targetCell:Cell
+    __roundLeek:RoundLeek
 
     ##
     # __init__
     ##
-    def __init__(self, entity:Entity, targetCell:Cell) -> None:
+    def __init__(self, roundLeek:RoundLeek, targetCell:Cell) -> None:
         """Constructeur."""
         self.__targetCell = targetCell
-        self._entity = entity
+        self.__roundLeek = roundLeek
 
     ##
     # execute
@@ -178,13 +180,14 @@ class WeaponAction(Action):
     ##
     # simulate
     ##
-    def simulate(self, roundObj:Round) -> None:
+    def simulate(self) -> None:
         """Simule une action dans le round."""
-        roundObj.simulateUseWeaponOnCell(self._entity, self.__targetCell)
+        if self.__roundLeek.roundWeapon is not None:
+            self.__roundLeek.roundWeapon.simulateUseOnCell(self.__targetCell)
 
     ##
     # __str__
     ##
     def __str__(self) -> str:
         """Les objets de engine renvoi aux moins leur nom et leur id."""  # ruff: ignore[missing-docstring-returns-section]
-        return f"{self.__class__.__name__}: use on {self.__targetCell.id}"
+        return f"{self.__class__.__name__}: use weapon on {self.__targetCell.id}"

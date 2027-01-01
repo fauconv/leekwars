@@ -8,6 +8,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING
 
+from .action import UseChipAction
 from .constants import AOE_DEC_LINE_FACTOR, SET_WEAPON_COST
 from .tool import ChipTool, Tool, WeaponTool
 
@@ -192,3 +193,12 @@ class RoundChip(RoundTool):
         """Simule l utilisation d une chip sans faire d'update."""
         self._simulateUseOnCell(Fight.me.chipTargets(self.item, targetCell),
                                 targetCell)  # TODO: Refaire la fonction manuellement
+
+    ##
+    # addUseAction
+    ##
+    def addUseAction(self, targetCell:Cell) -> None:
+        """Ajoute une action d'utilisation de la chip au owner."""
+        self.owner.actionsStack.append(UseChipAction(self, targetCell))
+
+
