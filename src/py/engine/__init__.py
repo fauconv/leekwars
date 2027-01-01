@@ -3,7 +3,7 @@
 
 """Package du moteur pour leekwars."""
 
-from .action import Action, ChipAction, MoveAction, SetWeaponAction, WeaponAction
+from .action import Action, MoveAction, SetWeaponAction, UseChipAction, UseWeaponAction
 from .board import Board
 from .boardcell import BoardCell, InterCellInfo, RelativeCell
 from .boardeffect import BoardEffect
@@ -29,7 +29,6 @@ __all__ = [
     "BoardEnemy",
     "BoardLeek",
     "BoardMe",
-    "ChipAction",
     "ChipTool",
     "DefaultStrategy",
     "InterCellInfo",
@@ -48,7 +47,8 @@ __all__ = [
     "SimulatedRound",
     "Strategy",
     "Tool",
-    "WeaponAction",
+    "UseChipAction",
+    "UseWeaponAction",
     "WeaponTool",
     "dictfirst",
     "dictpush"

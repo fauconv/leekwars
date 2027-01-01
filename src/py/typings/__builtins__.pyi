@@ -98,6 +98,7 @@ class Weapon(Item):
 class Chip(Item):
     currentCooldown:int
     cooldown:int
+    leatherBoots:Chip
 
 class Effect:
     raw:list[int | bool]
