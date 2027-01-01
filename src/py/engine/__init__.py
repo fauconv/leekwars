@@ -18,6 +18,9 @@ from .strategy import Strategy
 from .tool import ChipTool, Tool, WeaponTool
 
 __all__ = [
+    "AOE_DEC_DIAG_FACTOR",
+    "AOE_DEC_LINE_FACTOR",
+    "SET_WEAPON_COST",
     "Action",
     "Board",
     "BoardAllie",
@@ -47,4 +50,6 @@ __all__ = [
     "Tool",
     "WeaponAction",
     "WeaponTool",
+    "dictfirst",
+    "dictpush"
 ]

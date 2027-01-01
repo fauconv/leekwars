@@ -7,19 +7,13 @@ from abc import ABC
 from enum import IntEnum
 from typing import TYPE_CHECKING
 
-from .constants import AOE_DEC_LINE_FACTOR, SET_WEAPON_COST
-
 from .boardcell import BoardCell, InterCellInfo
-from .namedtuples import IntTuple
 from .roundleek import (
     RoundAllie,
-    RoundChip,
     RoundEnemy,
     RoundLeek,
     RoundMe,
-    RoundWeapon,
 )
-from .roundtool import RoundTool
 
 if TYPE_CHECKING:
     from .board import _Board  # pyright: ignore[reportPrivateUsage]
@@ -94,6 +88,7 @@ class Round(ABC):
         """Les objets de engine renvoi aux moins leur nom et leur id."""  # ruff: ignore[missing-docstring-returns-section]
         return f"{self.__class__.__name__}: {self.id}"
 
+
 ########################################################################################
 # RealRound
 ########################################################################################
@@ -123,7 +118,7 @@ class RealRound(Round):
         # add me et enemies
         if previousRound is not None and prevPreviousRound is not None:
             centerInter:list[InterCellInfo] = board.centerBoardCell.interCellInfo
-            self.roundMe = RoundMe(board.boardMe, centerInter,
+            self.roundMe = RoundMe(self, board.boardMe, centerInter,
                                    previousRound.roundMe, prevPreviousRound.roundMe)
             self.roundLeeksOnCell[self.roundMe.currentCell.id] = self.roundMe
             self.maxAOERange = self.roundMe.maxAOERange
@@ -133,23 +128,23 @@ class RealRound(Round):
             for enemy in board.boardEnemies.values():
                 if not enemy.entity.alive:
                     continue
-                self.appendEnemy(RoundEnemy(enemy, myInter, centerInter,
+                self.appendEnemy(RoundEnemy(self, enemy, myInter, centerInter,
                                             previousRound.roundEnemies[enemy.entity]))
         else:
-            self.roundMe = RoundMe(board.boardMe)
+            self.roundMe = RoundMe(self, board.boardMe)
             self.roundLeeks[self.roundMe.entity] = self.roundMe
             self.roundLeeksOnCell[self.roundMe.currentCell.id] = self.roundMe
             self.maxAOERange = self.roundMe.maxAOERange
             for enemy in board.boardEnemies.values():
                 if not enemy.entity.alive:
                     continue
-                self.appendEnemy(RoundEnemy(enemy))
+                self.appendEnemy(RoundEnemy(self, enemy))
 
         # add allies
         for allie in board.boardAllies.values():
             if not allie.entity.alive:
                 continue
-            en:RoundAllie = RoundAllie(allie)
+            en:RoundAllie = RoundAllie(self, allie)
             self.roundAllies[en.entity] = en
             self.roundLeeks[en.entity] = en
             self.roundLeeksOnCell[en.currentCell.id] = en
@@ -240,20 +235,20 @@ class SimulatedRound(Round):
         self.whoHasMaxAOERange = clone.whoHasMaxAOERange
 
         # add me
-        self.roundMe = RoundMe(clone.roundMe)
+        self.roundMe = RoundMe(self, clone.roundMe)
         self.roundLeeks[self.roundMe.entity] = self.roundMe
         self.roundLeeksOnCell[self.roundMe.currentCell.id] = self.roundMe
 
         # add enemies
         for enemy in clone.roundEnemies.values():
-            en = RoundEnemy(enemy)
+            en = RoundEnemy(self, enemy)
             self.roundLeeksOnCell[en.currentCell.id] = en
             self.roundEnemies[en.entity] = en
             self.roundLeeks[en.entity] = en
 
         # add allies
         for ally in clone.roundAllies.values():
-            en = RoundAllie(ally)
+            en = RoundAllie(self, ally)
             self.roundLeeksOnCell[en.currentCell.id] = en
             self.roundAllies[en.entity] = en
             self.roundLeeks[en.entity] = en

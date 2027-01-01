@@ -9,9 +9,8 @@ from abc import ABC
 from enum import IntFlag
 from typing import TYPE_CHECKING, overload
 
-from .functions import dictpush
-
 from .boardeffect import BoardEffect
+from .functions import dictpush
 from .roundtool import RoundChip, RoundTool, RoundWeapon
 
 if TYPE_CHECKING:
@@ -486,7 +485,6 @@ class RoundMe(RoundLeek):
                     self.moveState |= RoundLeek.MoveState.DECENTER
                 elif d1 < d2:
                     self.moveState |= RoundLeek.MoveState.CENTER
-
 
     ##
     # moveTowardUpdate

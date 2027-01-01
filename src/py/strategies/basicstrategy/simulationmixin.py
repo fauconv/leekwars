@@ -5,19 +5,7 @@
 
 from abc import ABC
 
-from leekwars.src.py.engine import (
-    ChipAction,
-    Board,
-    BoardEffect,
-    BoardEnemy,
-    BoardMe,
-    dictfirst,
-    RoundEnemy,
-    RoundMe,
-    RoundWeapon,
-    SimulatedRound
-)
-from leekwars.src.py.gamedebug import GD
+from leekwars.src.py.engine import Board, RoundMe, SimulatedRound
 
 from .root import Root
 
@@ -33,12 +21,10 @@ class SimulationMixin(Root, ABC):
     ##
     def simulation(self) -> None:
         """Effectue la simulation d anticipation."""
-        w = dictfirst(Board.boardMe.weaponTools)
+        w = self.roundMe.roundWeapon
         if w is not None:
-            l = Board.centerBoardCell.getRelativeCells([w])
-            Debug.mark([k for k in l],Color.BLUE)
-        
+            l = Board.centerBoardCell.getRelativeCells([w.tool])
+            Debug.mark(list(l),Color.BLUE)
+
         simWithBoot:SimulatedRound = SimulatedRound(Board, Board.currentRound)
         meInSim:RoundMe = simWithBoot.roundMe
-        act:ChipAction = ChipAction(meInSim.entity,Chip.leatherBoots,meInSim.currentCell)
-        act.simulate(simWithBoot)  # ici je dois avoir les boots dans l entity de la sim

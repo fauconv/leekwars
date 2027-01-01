@@ -5,7 +5,7 @@
 
 from abc import ABC
 
-from leekwars.src.py.engine import Board, dictfirst, RoundWeapon
+from leekwars.src.py.engine import Board, RoundWeapon, dictfirst
 
 from .root import Root
 
@@ -25,25 +25,25 @@ class FirstRoundMixin(Root, ABC):
         self.roundEnemy = Board.currentRound.roundEnemies[self.boardEnemy.entity]
 
         # choix de l arme
-        weapon:Weapon | None = None
+        weapon:RoundWeapon | None = None
         if (self.boardEnemy.maxWeaponRange <= Weapon.shotgun.maxRange and
-            Weapon.shotgun in Board.boardMe.weaponTools):
-            weapon = Weapon.shotgun
-        elif Weapon.magnum in Board.boardMe.weaponTools:
-            weapon = Weapon.magnum
+            Weapon.shotgun in self.roundMe.roundWeapons):
+            weapon = self.roundMe.roundWeapons[Weapon.shotgun]
+        elif Weapon.magnum in self.roundMe.roundWeapons:
+            weapon = self.roundMe.roundWeapons[Weapon.magnum]
 
         if weapon is not None:
-            Board.currentRound.setWeaponUpdate(weapon)
+            weapon.setWeaponUpdate()
         else:
-            roundWeapon:RoundWeapon | None = dictfirst(self.roundMe.roundWeapons)
-            if roundWeapon is not None:
-                Board.currentRound.setWeaponUpdate(roundWeapon.item)
-                Debug.log(f"FirstRoundMixin.firstTurn: Weapon({roundWeapon.item.name}) nom prévu par la stratégie.")  # ruff: ignore[line-too-long]
-                Registers.set(f"Weapon({roundWeapon.item.name}) nom prévu par la stratégie.", "FirstRoundMixin.firstTurn")  # ruff: ignore[line-too-long]
+            weapon = dictfirst(self.roundMe.roundWeapons)
+            if weapon is not None:
+                weapon.setWeaponUpdate()
+                Debug.log(f"FirstRoundMixin.firstTurn: Weapon({weapon.item.name}) nom prévu par la stratégie.")  # ruff: ignore[line-too-long]
+                Registers.set(f"Weapon({weapon.item.name}) nom prévu par la stratégie.", "FirstRoundMixin.firstTurn")  # ruff: ignore[line-too-long]
             else:
                 Debug.log("FirstRoundMixin.firstTurn: Pas d'arme.")
                 Registers.set("Pas d'arme.", "FirstRoundMixin.firstTurn")
         relativeCenter:Cell | None  = self.roundMe.getRelativeCenter()
 
         if relativeCenter is not None:
-            Board.currentRound.moveTowardUpdate(relativeCenter)
+            self.roundMe.moveTowardUpdate(relativeCenter)

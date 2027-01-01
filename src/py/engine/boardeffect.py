@@ -10,8 +10,8 @@ from typing import TYPE_CHECKING
 from .effectfunctionsmixin import EffectFunctionsMixin
 
 if TYPE_CHECKING:
-    from .roundleek import RoundLeek
     from .boardleek import BoardLeek
+    from .roundleek import RoundLeek
     from .tool import Tool
 
 
@@ -41,6 +41,7 @@ class BoardEffect(EffectFunctionsMixin):
     simulateUseFunction:str
 
     owner:Tool
+
     ##
     # __init__
     # effectArray : [0:type, 1:min, 2:max, 3:turns, 4:targets, 5:modifiers]
@@ -86,20 +87,38 @@ class BoardEffect(EffectFunctionsMixin):
                     midCriticalLuck:float) -> None:
         """Calcul les nouvelles caracteristique du shooter et de la target."""
         targetLeek:BoardLeek = target.boardLeek
-        shooterLeek:BoardLeek = shooter.boardLeek  # equivalent a self.owner
-        if (targetLeek.isAllie and shooterLeek.isAllie and not self.targetAllie or
-            targetLeek.isEnemy and shooterLeek.isEnemy and not self.targetAllie or
-            targetLeek.isEnemy and shooterLeek.isAllie and not self.targetEnemy or
-            targetLeek.isAllie and shooterLeek.isEnemy and not self.targetEnemy or
-            targetLeek.isSummon and not self.targetSummon or
-            not targetLeek.isSummon and not self.targetNonSummon or
-            self.modNoRep and self.effectType in target.appliedEffectByCategories[self.category] or
-            shooter.entity == target.entity and not self.targetCaster):
+        shooterLeek:BoardLeek = shooter.boardLeek
+        if ((targetLeek.isAllie and shooterLeek.isAllie and not self.targetAllie) or  # ruff: ignore[too-many-boolean-expressions]
+            (targetLeek.isEnemy and shooterLeek.isEnemy and not self.targetAllie) or
+            (targetLeek.isEnemy and shooterLeek.isAllie and not self.targetEnemy) or
+            (targetLeek.isAllie and shooterLeek.isEnemy and not self.targetEnemy) or
+            (targetLeek.isSummon and not self.targetSummon) or
+            (not targetLeek.isSummon and not self.targetNonSummon) or
+            (self.modNoRep and
+             self.effectType in target.appliedEffectByCategories[self.category]) or
+            (shooter.entity == target.entity and not self.targetCaster)):
             return
-        
+
         if self.modMulti:
             AoE *= nbTargets
-        
+
+        self.tmpMidCriticalLuck = midCriticalLuck
+        match midCriticalLuck:
+            case 1.0:
+                self.tmpMinEffect = self.minEffect * AoE * Fight.CRITICAL_FACTOR
+                self.tmpMaxEffect = self.maxEffect * AoE * Fight.CRITICAL_FACTOR
+                self.tmpMidEffect = self.midEffect * AoE * Fight.CRITICAL_FACTOR
+            case 0.0:
+                self.tmpMinEffect = self.minEffect * AoE
+                self.tmpMaxEffect = self.maxEffect * AoE
+                self.tmpMidEffect = self.midEffect * AoE
+            case _:
+                self.tmpMinEffect = self.minEffect * AoE
+                self.tmpMaxEffect = self.maxEffect * AoE * Fight.CRITICAL_FACTOR
+                self.tmpMidEffect = (self.midEffect * AoE *
+                                     (1.0 + midCriticalLuck *
+                                      (Fight.CRITICAL_FACTOR - 1.0)))
+
         getattr(self, self.simulateUseFunction)(shooter,target)
 
     ##

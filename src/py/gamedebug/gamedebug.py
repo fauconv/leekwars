@@ -95,9 +95,9 @@ class GameDebug:
         *,  # <-- Tout ce qui suit est obligatoire en argument nommé
         condition:bool = True,
         depth:int = 1,
-        limit:list[int] = [],    # ruff: ignore[B006]
-        start:list[int] = [],    # ruff: ignore[B006]
-        revers:list[bool] = [],  # ruff: ignore[B006]
+        limit:list[int] = [],    # ruff: ignore[mutable-parameter-default]
+        start:list[int] = [],    # ruff: ignore[mutable-parameter-default]
+        revers:list[bool] = [],  # ruff: ignore[mutable-parameter-default]
         _space:str = ""
     ) -> None:
         """Ajoute un element a detailler dans les logs.
@@ -124,7 +124,7 @@ class GameDebug:
             case _ if hasattr(element, "__dict__"):
                 cls.__str += name
                 if depth > 0:
-                    cls.__dicoParcour(getattr(element, "__dict__"),  # ruff: ignore[B009]
+                    cls.__dicoParcour(getattr(element, "__dict__"),  # ruff: ignore[getattr-with-constant]
                         depth, limit, start, revers, _space)
             case Mapping():
                 cls.__str += name
@@ -233,7 +233,7 @@ class GameDebug:
         cls.addOperation(
             f"( {Fight.me.tp} TP / {Fight.me.mp} MP left ) total operations",
             short=False, totalCount=True)
-        print(cls.__str)  # ruff: ignore[T201]
+        print(cls.__str)  # ruff: ignore[print]
         cls.__str = ""
         cls.__opt = 0
         cls.__ram = 0

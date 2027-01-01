@@ -5,11 +5,14 @@
 
 from __future__ import annotations
 
-from abc import ABC, abstractMethod
+from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING
 
+from .constants import AOE_DEC_LINE_FACTOR, SET_WEAPON_COST
 from .tool import ChipTool, Tool, WeaponTool
+
 if TYPE_CHECKING:
+    from .boardcell import InterCellInfo
     from .round import Round
     from .roundleek import RoundLeek
 
@@ -55,16 +58,14 @@ class RoundTool(ABC):
             true si le tool est utilisable.
         """
         return self.cooldown == 0 and self.usable != 0
-    
+
     ##
     # simulateUseOnCell
     ##
-    @abstractMethod
-    def simulateUseOnCell(self, targetCell:Cell) -> None: ...
-        """Simule l utilisation d'une arme ou d'une chip.
-        
-        Ne verifie pas qu'on a bien l'arme dans la main.
-        """
+    @abstractmethod
+    def simulateUseOnCell(self, targetCell:Cell) -> None:
+        """Simule l utilisation du tool sans faire d'update."""
+        raise NotImplementedError
 
     ##
     # _simulateUseOnCell
@@ -80,17 +81,17 @@ class RoundTool(ABC):
         self.cooldown = t.cooldown
         if self.usable > 0:
             self.usable -= 1
-        midCriticalLuck:float = owner.agility.mid / 1000.0
-        if owner.agility.max <= 0:
+        midCriticalLuck:float = owner.midAgility / 1000.0
+        if owner.maxAgility <= 0:
             midCriticalLuck = 0.0
         elif midCriticalLuck > 1.0:
             midCriticalLuck = 1.0
         nbTargets:int = len(targets)
         from .board import Board  # ruff: ignore[import-outside-top-level]
         inters:list[InterCellInfo] = Board.boardCells[cell.id].interCellInfo
-        AoEs:list[float] = [max(0.0, 1.0 -
-                                inters[self.roundObj.roundLeeks[entity].currentCell.id].distance
-                                * AOE_DEC_LINE_FACTOR) for entity in targets]
+        AoEs:list[float] = [max(0.0,
+                1.0 - inters[self.roundObj.roundLeeks[entity].currentCell.id].distance *
+                AOE_DEC_LINE_FACTOR) for entity in targets]
 
         for effect in t.boardEffects:
             if effect.modOnCast:
@@ -125,7 +126,7 @@ class RoundWeapon(RoundTool):
         self.cooldown = 0  # if tool.class.super.name == "Tool" inutile ici car la
         # valeur va etre ecrase dans super()
         super().__init__(owner, tool)
-    
+
     ##
     # simulateSetWeapon
     ##
@@ -136,7 +137,7 @@ class RoundWeapon(RoundTool):
         owner.maxTP -= SET_WEAPON_COST
         owner.midTP -= SET_WEAPON_COST
         owner.roundWeapon = self
-    
+
     ##
     # setWeaponUpdate
     ##
@@ -146,25 +147,22 @@ class RoundWeapon(RoundTool):
         Attention on ne verifie pas qu'on a assez de PT pour le faire.
         """
         owner:RoundLeek = self.owner
-        owner.entity.setWeapon(self.item)
+        Fight.me.setWeapon(self.item)
         owner.minTP -= SET_WEAPON_COST
         owner.maxTP -= SET_WEAPON_COST
         owner.midTP -= SET_WEAPON_COST
         owner.roundWeapon = self
-    
+
     ##
     # simulateUseOnCell
     ##
     def simulateUseOnCell(self, targetCell:Cell) -> None:
         """Simule l utilisation de l arme sans faire d'update.
-        
+
         Ne verifie pas qu'on a bien l'arme dans la main.
         """
         self._simulateUseOnCell(Fight.me.weaponTargets(targetCell, self.item),
                                 targetCell)  # TODO: Refaire la fonction manuelle
-
-
-
 
 
 ########################################################################################
@@ -186,7 +184,7 @@ class RoundChip(RoundTool):
             if not self.owner.boardLeek.isMe and self.cooldown > 0:
                 self.cooldown -= 1  # on veut le cooldown du PROCHAIN tour des autres
                 # joueurs pas son cooldown courant
-    
+
     ##
     # simulateUseOnCell
     ##

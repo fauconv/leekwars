@@ -102,6 +102,11 @@ class EffectFunctionsMixin(ABC):
 
     effectType:int
 
+    tmpMidCriticalLuck:float
+    tmpMinEffect:float
+    tmpMaxEffect:float
+    tmpMidEffect:float
+
     ##
     # checkData
     ##
