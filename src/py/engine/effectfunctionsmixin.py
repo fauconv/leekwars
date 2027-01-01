@@ -130,8 +130,51 @@ class EffectFunctionsMixin(ABC):
     ##
     # _targetDmg
     ##
-    def _targetDmg(self):
-        pass
+    def _targetDmg(self, mini:int, maxi:int, mid:int) -> tuple[float,float,float]:
+        return (max(0.0, self.tmpMinEffect*(1.0+(mini/100.0))),
+                max(0.0, self.tmpMaxEffect*(1.0+(maxi/100.0))),
+                max(0.0, self.tmpMidEffect*(1.0+(mid/100.0))))
+    
+    ##
+    # _applyDmg
+    ##
+    def _applyDmg(self, target:RoundLeek, mini:int, maxi:int, mid:int) -> None:
+        target.minInjury += mini
+        target.maxInjury += maxi
+        target.midInjury += mid
+        target.minLife -= maxi
+        target.maxLife -= mini
+        target.midLife -= mid
+    
+    ##
+    # _applyErosion
+    ##
+    def _applyErosion(self, target:RoundLeek, erosionFactor:float, mini:int, maxi:int, mid:int) -> None:
+        target.maxTotalLife = max(target.maxLife, target.maxTotalLife-round(erosionFactor * mini))
+        target.minTotalLife = max(target.minLife, target.minTotalLife-round((erosionFactor + Fight.Erosion.CRITICAL_BONUS) * maxi))
+        target.midTotalLife = max(target.midLife, target.midTotalLife-round((erosionFactor + Fight.Erosion.CRITICAL_BONUS) * mid))
+    
+    ##
+    # _applyHeal
+    ##
+    def _applyHeal(self, target:RoundLeek, rmini:int, rmaxi:int, rmid:int):
+        tmpMini:int = min(rmini, target.minTotalLife-target.minLife)
+        tmpMaxi:int = min(rmaxi, target.maxTotalLife-target.maxLife)
+        tmpMid:int = min(rmid, target.midTotalLife-target.midLife)
+        target.minInjury -= tmpMaxi  # injury target
+        target.maxInjury -= tmpMini
+        target.midInjury -= tmpMid
+        target.minLife += tmpMini  # life target
+        target.maxLife += tmpMaxi
+        target.midLife += tmpMid
+
+    ##
+    # _dmgReturn
+    ##
+    def _dmgReturn(self, target:RoundLeek, mini:float, maxi:float, mid:float) -> tuple[int,int,int]:
+        return (round(mini * target.minDmgReturn / 100.0),
+                round(maxi * target.maxDmgReturn / 100.0),
+                round(mid * target.midDmgReturn / 100.0))
 
     #############################################################################################
     # Effect functions
@@ -152,6 +195,10 @@ class EffectFunctionsMixin(ABC):
     ##
     def _effectDamage(self, shooter:RoundLeek, target:RoundLeek) -> None:
         """Calcul les caracteristiques du shooter et de la target pour cet effet."""
+        (mini, maxi, mid) = self._targetDmg(shooter.minStrength, shooter.maxStrength, shooter.midStrength)
+        dmgReturn:tuple[int,int,int] = (0,0,0)
+        if target.entity != shooter.entity:
+            dmgReturn = self._dmgReturn(target, mini, maxi, mid)
         
 
     ##
@@ -166,7 +213,10 @@ class EffectFunctionsMixin(ABC):
     ##
     def _effectBuffStrength(self, shooter:RoundLeek, target:RoundLeek) -> None:
         """Calcul les caracteristiques du shooter et de la target pour cet effet."""
-        
+        (mini,  maxi, mid) = self._targetDmg(shooter.minScience, shooter.maxScience, shooter.midScience)
+        target.minStrength += round(mini)
+        target.maxStrength += round(maxi)
+        target.midStrength += round(mid)
 
     ##
     # effectRawBuffAgility
@@ -187,27 +237,44 @@ class EffectFunctionsMixin(ABC):
     ##
     def effectAbsoluteShield(self, shooter:RoundLeek, target:RoundLeek) -> None:
         """Calcul les caracteristiques du shooter et de la target pour cet effet."""
-        
+        (mini,  maxi, mid) = self._targetDmg(shooter.minResistance, shooter.maxResistance, shooter.midResistance);
+        target.minAbsoluteShield += round(mini)
+        target.maxAbsoluteShield += round(maxi)
+        target.midAbsoluteShield += round(mid)
 
     ##
     # effectBuffMP
     ##
     def _effectBuffMP(self, shooter:RoundLeek, target:RoundLeek) -> None:
         """Calcul les caracteristiques du shooter et de la target pour cet effet."""
-        print("ICI")
+        (mini,  maxi, mid) = self._targetDmg(shooter.minScience, shooter.maxScience, shooter.midScience)
+        target.minMP += round(mini)
+        target.maxMP += round(maxi)
+        target.midMP += round(mid)
 
     ##
     # effectBuffTP
     ##
     def effectBuffTP(self, shooter:RoundLeek, target:RoundLeek) -> None:
         """Calcul les caracteristiques du shooter et de la target pour cet effet."""
-        
+        (mini,  maxi, mid) = self._targetDmg(shooter.minScience, shooter.maxScience, shooter.midScience)
+        target.minTP += round(mini)
+        target.maxTP += round(maxi)
+        target.midTP += round(mid)
 
     ##
     # effectBoostMaxLife
     ##
     def _effectBoostMaxLife(self, shooter:RoundLeek, target:RoundLeek) -> None:
         """Calcul les caracteristiques du shooter et de la target pour cet effet."""
+        (mini,  maxi, mid) = self._targetDmg(shooter.minWisdom, shooter.maxWisdom, shooter.midWisdom)
+        rmini:int = round(mini)
+        rmaxi:int = round(maxi)
+        rmid:int = round(mid)
+        target.maxTotalLife += rmaxi
+        target.minTotalLife += rmini
+        target.midTotalLife += rmid
+        self._applyHeal(target, rmini, rmaxi, rmid)
         
 
     ##
@@ -257,14 +324,20 @@ class EffectFunctionsMixin(ABC):
     ##
     def _effectBuffResistance(self, shooter:RoundLeek, target:RoundLeek) -> None:
         """Calcul les caracteristiques du shooter et de la target pour cet effet."""
-        
+        (mini,  maxi, mid) = self._targetDmg(shooter.minScience, shooter.maxScience, shooter.midScience)
+        target.minResistance += round(mini)
+        target.maxResistance += round(maxi)
+        target.midResistance += round(mid)
 
     ##
     # effectBuffWisdom
     ##
     def _effectBuffWisdom(self, shooter:RoundLeek, target:RoundLeek) -> None:
         """Calcul les caracteristiques du shooter et de la target pour cet effet."""
-        
+        (mini,  maxi, mid) = self._targetDmg(shooter.minScience, shooter.maxScience, shooter.midScience)
+        target.minWisdom += round(mini)
+        target.maxWisdom += round(maxi)
+        target.midWisdom += round(mid)
 
     ##
     # effectShackleMagic
@@ -278,6 +351,12 @@ class EffectFunctionsMixin(ABC):
     ##
     def _effectAfterEffect(self, shooter:RoundLeek, target:RoundLeek) -> None:
         """Calcul les caracteristiques du shooter et de la target pour cet effet."""
+        (mini,  maxi, mid) = self._targetDmg(shooter.minScience, shooter.maxScience, shooter.midScience);
+        rmini:int = round(mini)
+        rmaxi:int = round(maxi)
+        rmid:int = round(mid)
+        self._applyDmg(target,rmini, rmaxi, rmid)
+        self._applyErosion(target, Fight.Erosion.DAMAGE, rmini, rmaxi, rmid)
         
 
     ##
@@ -292,6 +371,9 @@ class EffectFunctionsMixin(ABC):
     ##
     def _effectAbsoluteVulnerability(self, shooter:RoundLeek, target:RoundLeek) -> None:
         """Calcul les caracteristiques du shooter et de la target pour cet effet."""
+        target.minAbsoluteShield -= round(self.tmpMinEffect)
+        target.maxAbsoluteShield -= round(self.tmpMaxEffect)
+        target.midAbsoluteShield -= round(self.tmpMidEffect)
         
 
     ##
@@ -355,7 +437,10 @@ class EffectFunctionsMixin(ABC):
     ##
     def _effectBuffAgility(self, shooter:RoundLeek, target:RoundLeek) -> None:
         """Calcul les caracteristiques du shooter et de la target pour cet effet."""
-        
+        (mini,  maxi, mid) = self._targetDmg(shooter.minScience, shooter.maxScience, shooter.midScience)
+        target.minAgility += round(mini)
+        target.maxAgility += round(maxi)
+        target.midAgility += round(mid)
 
     ##
     # effectRawBuffResistance

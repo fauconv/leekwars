@@ -5,7 +5,7 @@
 
 from abc import ABC
 
-from leekwars.src.py.engine import Board, RoundMe, SimulatedRound
+from leekwars.src.py.engine import Board, BoardCell, RoundMe, SimulatedRound
 
 from .root import Root
 
@@ -26,8 +26,10 @@ class SimulationMixin(Root, ABC):
             ll = Board.centerBoardCell.getRelativeCells([w.tool])
             Debug.mark(list(ll),Color.BLUE)
 
+
         if Chip.leatherBoots in self.roundMe.roundChips:
             simWithBoot:SimulatedRound = SimulatedRound(Board, Board.currentRound)
             meInSim:RoundMe = simWithBoot.roundMe
             meInSim.roundChips[Chip.leatherBoots].addUseChipAction(meInSim.currentCell)
             meInSim.simulateActions()
+            cellAteignables:dict[BoardCell, int] = simWithBoot.routes(Board.boardCells[meInSim.currentCell.id], meInSim.maxMP)
