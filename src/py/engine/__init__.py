@@ -11,7 +11,6 @@ from .boardleek import BoardAllie, BoardEnemy, BoardLeek, BoardMe
 from .constants import AOE_DEC_DIAG_FACTOR, AOE_DEC_LINE_FACTOR, SET_WEAPON_COST
 from .defaultstrategy import DefaultStrategy
 from .functions import dictfirst, dictpush
-from .namedtuples import FloatTuple, IntTuple
 from .round import RealRound, Round, SimulatedRound
 from .roundleek import RoundAllie, RoundEnemy, RoundLeek, RoundMe
 from .roundtool import RoundChip, RoundTool, RoundWeapon
@@ -30,9 +29,7 @@ __all__ = [
     "ChipAction",
     "ChipTool",
     "DefaultStrategy",
-    "FloatTuple",
     "InterCellInfo",
-    "IntTuple",
     "MoveAction",
     "RealRound",
     "RelativeCell",

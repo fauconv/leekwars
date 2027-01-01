@@ -12,6 +12,7 @@ from .effectfunctionsmixin import EffectFunctionsMixin
 if TYPE_CHECKING:
     from .roundleek import RoundLeek
     from .boardleek import BoardLeek
+    from .tool import Tool
 
 
 ########################################################################################
@@ -39,12 +40,14 @@ class BoardEffect(EffectFunctionsMixin):
 
     simulateUseFunction:str
 
+    owner:Tool
     ##
     # __init__
     # effectArray : [0:type, 1:min, 2:max, 3:turns, 4:targets, 5:modifiers]
     ##
-    def __init__(self, effectArray:Feature) -> None:
+    def __init__(self, effectArray:Feature, owner:Tool) -> None:
         """Constructeur de la classe BoardEffect."""
+        self.owner = owner
         (self.effectType,
          self.minEffect,
          self.maxEffect,
@@ -73,7 +76,7 @@ class BoardEffect(EffectFunctionsMixin):
         self.feature = effectArray
 
     ##
-    # simulateUse(owner, owner, 1.0, 1, midCriticalLuck)
+    # simulateUse
     ##
     def simulateUse(self,
                     shooter:RoundLeek,
@@ -83,7 +86,7 @@ class BoardEffect(EffectFunctionsMixin):
                     midCriticalLuck:float) -> None:
         """Calcul les nouvelles caracteristique du shooter et de la target."""
         targetLeek:BoardLeek = target.boardLeek
-        shooterLeek:BoardLeek = shooter.boardLeek
+        shooterLeek:BoardLeek = shooter.boardLeek  # equivalent a self.owner
         if (targetLeek.isAllie and shooterLeek.isAllie and not self.targetAllie or
             targetLeek.isEnemy and shooterLeek.isEnemy and not self.targetAllie or
             targetLeek.isEnemy and shooterLeek.isAllie and not self.targetEnemy or
