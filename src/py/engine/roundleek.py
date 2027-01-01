@@ -345,7 +345,8 @@ class RoundLeek(ABC):
     ##
     # simulateActions
     ##
-    def simulateActions(self):
+    def simulateActions(self) -> None:
+        """Simule les actions dans actionsStack et ne fait pas d'update."""
         for a in self.actionsStack:
             a.simulate()
             self.simulatedActions.append(a)
@@ -515,20 +516,26 @@ class RoundMe(RoundLeek):
     # executeSimulatedActions
     ##
     def executeSimulatedActions(self) -> None:
-        from .board import Board
+        """Execute les actions dans simulatedActions et fait un update du round."""
+        from .board import Board  # ruff: ignore[import-outside-top-level]
         for a in self.simulatedActions:
             a.execute()
             if Fight.getAliveEnemiesCount() <= 0:
                 break
-        Board.currentRound.update()  
-        # ca vide la simulatedActions du realRound mais pas celle de la simulation si self.roundObj est une simulation
+        Board.currentRound.update()
+        # ca vide la simulatedActions du realRound mais pas celle de la simulation si
+        # self.roundObj est une simulation
         # ca vide aussi l actionStack du realRound seulement
-    
+
     ##
     # executeSimulatedActions
     ##
     def executeAllActions(self) -> None:
-        from .board import Board
+        """Execute les actions dans simulatedActions et actionsStack.
+
+        Fait un update du current round.
+        """
+        from .board import Board  # ruff: ignore[import-outside-top-level]
         for a in self.simulatedActions:
             a.execute()
             if Fight.getAliveEnemiesCount() <= 0:
@@ -539,8 +546,9 @@ class RoundMe(RoundLeek):
             if Fight.getAliveEnemiesCount() <= 0:
                 break
         Board.currentRound.update()
-        # ca vide la simulatedActions du realRound mais pas celle de la simulation si self.roundObj est une simulation
-        # ca vide aussi l actionStack du realRound seulement  
+        # ca vide la simulatedActions du realRound mais pas celle de la simulation si
+        # self.roundObj est une simulation
+        # ca vide aussi l actionStack du realRound seulement
 
     ##
     # getRelativeCenter

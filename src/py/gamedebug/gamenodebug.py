@@ -40,9 +40,9 @@ class GameNoDebug:
         *,  # <-- Tout ce qui suit est obligatoire en argument nommé
         condition:bool = True,
         depth:int = 1,
-        limit:list[int] = [],    # ruff: ignore[B006]
-        start:list[int] = [],    # ruff: ignore[B006]
-        revers:list[bool] = [],  # ruff: ignore[B006]
+        limit:list[int] = [],    # ruff: ignore[mutable-parameter-default]
+        start:list[int] = [],    # ruff: ignore[mutable-parameter-default]
+        revers:list[bool] = [],  # ruff: ignore[mutable-parameter-default]
         _space:str = ""
     ) -> None:
         """Ne fait rien."""

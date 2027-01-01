@@ -200,5 +200,3 @@ class RoundChip(RoundTool):
     def addUseAction(self, targetCell:Cell) -> None:
         """Ajoute une action d'utilisation de la chip au owner."""
         self.owner.actionsStack.append(UseChipAction(self, targetCell))
-
-

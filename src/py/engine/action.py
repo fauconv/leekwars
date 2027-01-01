@@ -2,6 +2,7 @@
 # Copyright (c) 2026 FauconV
 
 """Représente les actions simulé que va faire un leek."""
+from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING

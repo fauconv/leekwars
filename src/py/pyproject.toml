@@ -47,30 +47,30 @@ preview = true
 
 # Ignore uniquement les règles incompatibles avec `ruff format` ou mutuellement exclusives
 ignore = [
-    "D203",   # Conflit avec D211 (ligne vide avant docstring de classe)
-    "D213",   # Conflit avec D212 (docstring multi-ligne sur la 2e ligne)
-    "COM812", # Conflit avec le formateur Ruff (virgule finale)
-    "ISC001", # Conflit avec le formateur Ruff (concaténation implicite)
-    "ERA001", # j en veux pas
-    "N802", # Autorise le camelCase pour les noms de fonctions/méthodes (ex: isValide, checkData)
-    "N803", # Autorise le camelCase pour les arguments (ex: shooterLeek, roundObj)
-    "N806", # Autorise le camelCase pour les variables locales dans une fonction (ex: weaponTool)
-    "N815", # Autorise le camelCase pour les attributs de classe (ex: maxAOERange, roundMe)
-    "N816", # Autorise le camelCase pour les variables globales 
-    "E231", # Autorise a ne pas avoir d espace apres ":"
-    "PLR0913", # Autorise plus de parametre
-    "PLR0917", # Autorise plus de parametre
-    "TID252", # Autorise les imports de type dans les blocs if TYPE_CHECKING
-    "TD002", # Autorise les TODO: sans auteur
-    "TD003", # Autorise les TODO sans lien vers un ticket
-    "FIX002", # Autorise les FIXME: sans auteur
-    "E221", # Autorise les espaces multiples dans les assignations (ex: a  =  1)
-    "PLR0915", # Autorise les fonctions trop longues
+    "incorrect-blank-line-before-class-docstring",   # Conflit avec D211 (ligne vide avant docstring de classe)
+    "multiline-docstring-summary-on-first-line",   # Conflit avec D212 (docstring multi-ligne sur la 2e ligne)
+    "missing-trailing-comma", # Conflit avec le formateur Ruff (virgule finale)
+    "single-line-implicit-string-concatenation", # Conflit avec le formateur Ruff (concaténation implicite)
+    "commented-out-code", # j en veux pas
+    "non-lowercase-function-name", # Autorise le camelCase pour les noms de fonctions/méthodes (ex: isValide, checkData)
+    "non-lowercase-parameter-name", # Autorise le camelCase pour les arguments (ex: shooterLeek, roundObj)
+    "non-lowercase-variable-in-function", # Autorise le camelCase pour les variables locales dans une fonction (ex: weaponTool)
+    "mixed-case-variable-in-class-scope", # Autorise le camelCase pour les attributs de classe (ex: maxAOERange, roundMe)
+    "mixed-case-variable-in-global-scope", # Autorise le camelCase pour les variables globales 
+    "missing-whitespace", # Autorise a ne pas avoir d espace apres ":"
+    "too-many-parameters", # Autorise plus de parametre
+    "too-many-positional-parameters", # Autorise plus de parametre
+    "relative-imports", # Autorise les imports de type dans les blocs if TYPE_CHECKING
+    "missing-todo-author", # Autorise les TODO: sans auteur
+    "missing-todo-link", # Autorise les TODO sans lien vers un ticket
+    "line-contains-todo", # Autorise les FIXME: sans auteur
+    "multiple-spaces-before-operator", # Autorise les espaces multiples dans les assignations (ex: a  =  1)
+    "too-many-statements", # Autorise les fonctions trop longues
 ]
 
 # Règles strictes pour les tests (autorise `assert` et les valeurs magiques dans tests/)
 [tool.ruff.lint.per-file-ignores]
-"tests/*.py" = ["S101", "PLR2004", "ANN", "D"]
+"tests/*.py" = ["assert", "magic-value-comparison", "ANN", "D"]
 
 [tool.ruff.lint.pydocstyle]
 # Choisit une convention unique de docstrings ("google", "numpy" ou "pep257")

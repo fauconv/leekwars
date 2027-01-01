@@ -23,13 +23,11 @@ class SimulationMixin(Root, ABC):
         """Effectue la simulation d anticipation."""
         w = self.roundMe.roundWeapon
         if w is not None:
-            l = Board.centerBoardCell.getRelativeCells([w.tool])
-            Debug.mark(list(l),Color.BLUE)
+            ll = Board.centerBoardCell.getRelativeCells([w.tool])
+            Debug.mark(list(ll),Color.BLUE)
 
         if Chip.leatherBoots in self.roundMe.roundChips:
             simWithBoot:SimulatedRound = SimulatedRound(Board, Board.currentRound)
             meInSim:RoundMe = simWithBoot.roundMe
             meInSim.roundChips[Chip.leatherBoots].addUseAction(meInSim.currentCell)
             meInSim.executeSimulatedActions()
-
-        

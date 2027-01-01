@@ -21,10 +21,10 @@ class MoveCell:
     myCell:BoardCell
     distanceToCenter:int
     distanceToEnemy:int
-    simulations:dict[int,RoundLeek]  # comment on arrive a cette cell = 
+    simulations:dict[int,RoundLeek]  # comment on arrive a cette cell =
     # un roundLeek avec ses actions
     myRelativeCells:dict[int,RelativeCell]  # les relativeCells de la moveCell
-    enemyRelativeCells:dict[int,RelativeCell]  # les relativeCells atteignable depuis moveCell
+    enemyRelativeCells:dict[int,RelativeCell]  # les relativeCells atteignable depuis MC
 
     ##
     # __init__

@@ -20,7 +20,7 @@ tout en recuperant un maximum d operation il suffit de de changer la ligne
 en commentaire dans ce fichier.
 """
 
-from .gamedebug import GameDebug as GD  # mode actif  # ruff: ignore[N817]
+from .gamedebug import GameDebug as GD  # mode actif  # ruff: ignore[camel-case-imported-as-acronym]
 
 # from .gamenodebug import GameNoDebug as GD  # mode inactif
 

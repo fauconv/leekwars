@@ -217,7 +217,7 @@ class GameDebug:
                 if not totalCount:
                     previousRam = cls.__ram
                 ram2 = System.usedRAM - previousRam
-                cls.__str += f" ({opt2 / System.maxOperations:%} Ops) / {ram2} ({ram2 / System.maxRAM:%} RAM)\n"  # ruff: ignore[E501]
+                cls.__str += f" ({opt2 / System.maxOperations:%} Ops) / {ram2} ({ram2 / System.maxRAM:%} RAM)\n"  # ruff: ignore[line-too-long]
         cls.__ram = System.usedRAM
         cls.__opt = System.operations
 
