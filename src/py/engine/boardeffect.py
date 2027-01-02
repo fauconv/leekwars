@@ -40,8 +40,6 @@ class BoardEffect(EffectFunctionsMixin):
 
     simulateUseFunction:str
 
-    owner:Tool
-
     ##
     # __init__
     # effectArray : [0:type, 1:min, 2:max, 3:turns, 4:targets, 5:modifiers]
