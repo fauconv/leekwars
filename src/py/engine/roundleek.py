@@ -356,12 +356,14 @@ class RoundLeek(ABC):
     # addMoveAction
     ##
     def addMoveAction(self,targetCell:Cell, usedMP:int) -> None:
+        """Ajoute une action de deplacement dans la pile d action."""
         self.actionsStack.append(MoveAction(self, targetCell, usedMP))
 
     ##
     # addUseWeaponAction
     ##
     def addUseWeaponAction(self,targetCell:Cell) -> None:
+        """Ajoute une action d utilisation d arme dans la pile d action."""
         self.actionsStack.append(UseWeaponAction(self, targetCell))
 
     ##

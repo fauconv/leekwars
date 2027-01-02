@@ -127,54 +127,62 @@ class EffectFunctionsMixin(ABC):
             else:
                 Debug.log(cls.TYPE_TRANSLATOR[effectType][0])
 
-    #############################################################################################
+    ####################################################################################
     # Macro functions
-    #############################################################################################
+    ####################################################################################
 
     ##
     # _targetDmg
     # penser a modifier _targetDmgRound si on modifie ici
     ##
     def _targetDmg(self, mini:int, maxi:int, mid:int) -> tuple[float,float,float]:
-        return (max(0.0, self.tmpMinEffect*(1.0+(mini/100.0))),
-                max(0.0, self.tmpMaxEffect*(1.0+(maxi/100.0))),
-                max(0.0, self.tmpMidEffect*(1.0+(mid/100.0))))
-    
+        return (max(0.0, self.tmpMinEffect * (1.0 + (mini / 100.0))),
+                max(0.0, self.tmpMaxEffect * (1.0 + (maxi / 100.0))),
+                max(0.0, self.tmpMidEffect * (1.0 + (mid / 100.0))))
+
     ##
     # _targetDmgRound
     # penser a modifier _targetDmg si on modifie ici
     ##
     def _targetDmgRound(self, mini:int, maxi:int, mid:int) -> tuple[int,int,int]:
-        return (max(0, round(self.tmpMinEffect*(1.0+(mini/100.0)))),
-                max(0, round(self.tmpMaxEffect*(1.0+(maxi/100.0)))),
-                max(0, round(self.tmpMidEffect*(1.0+(mid/100.0)))))
-    
+        return (max(0, round(self.tmpMinEffect * (1.0 + (mini / 100.0)))),
+                max(0, round(self.tmpMaxEffect * (1.0 + (maxi / 100.0)))),
+                max(0, round(self.tmpMidEffect * (1.0 + (mid / 100.0)))))
+
     ##
     # _applyDmg
     ##
-    def _applyDmg(self, target:RoundLeek, mini:int, maxi:int, mid:int) -> None:
+    @staticmethod
+    def _applyDmg(target:RoundLeek, mini:int, maxi:int, mid:int) -> None:
         target.minInjury += mini
         target.maxInjury += maxi
         target.midInjury += mid
         target.minLife -= maxi
         target.maxLife -= mini
         target.midLife -= mid
-    
+
     ##
     # _applyErosion
     ##
-    def _applyErosion(self, target:RoundLeek, erosionFactor:float, mini:int, maxi:int, mid:int) -> None:
-        target.maxTotalLife = max(target.maxLife, target.maxTotalLife-round(erosionFactor * mini))
-        target.minTotalLife = max(target.minLife, target.minTotalLife-round((erosionFactor + Fight.Erosion.CRITICAL_BONUS) * maxi))
-        target.midTotalLife = max(target.midLife, target.midTotalLife-round((erosionFactor + Fight.Erosion.CRITICAL_BONUS) * self.tmpMidCriticalLuck))
-    
+    def _applyErosion(self, target:RoundLeek, erosionFactor:float,
+                      mini:int, maxi:int) -> None:
+        target.maxTotalLife = max(target.maxLife, target.maxTotalLife -
+                                  round(erosionFactor * mini))
+        target.minTotalLife = max(target.minLife, target.minTotalLife -
+                                  round((erosionFactor + Fight.Erosion.CRITICAL_BONUS) *
+                                         maxi))
+        target.midTotalLife = max(target.midLife, target.midTotalLife -
+                                  round((erosionFactor + Fight.Erosion.CRITICAL_BONUS) *
+                                         self.tmpMidCriticalLuck))
+
     ##
     # _applyHeal
     ##
-    def _applyHeal(self, target:RoundLeek, rmini:int, rmaxi:int, rmid:int):
-        tmpMini:int = min(rmini, target.minTotalLife-target.minLife)
-        tmpMaxi:int = min(rmaxi, target.maxTotalLife-target.maxLife)
-        tmpMid:int = min(rmid, target.midTotalLife-target.midLife)
+    @staticmethod
+    def _applyHeal(target:RoundLeek, rmini:int, rmaxi:int, rmid:int) -> None:
+        tmpMini:int = min(rmini, target.minTotalLife - target.minLife)
+        tmpMaxi:int = min(rmaxi, target.maxTotalLife - target.maxLife)
+        tmpMid:int = min(rmid, target.midTotalLife - target.midLife)
         target.minInjury -= tmpMaxi  # injury target
         target.maxInjury -= tmpMini
         target.midInjury -= tmpMid
@@ -185,33 +193,42 @@ class EffectFunctionsMixin(ABC):
     ##
     # _dmgReturn
     ##
-    def _dmgReturn(self, target:RoundLeek, mini:float, maxi:float, mid:float) -> tuple[int,int,int]:
+    @staticmethod
+    def _dmgReturn(target:RoundLeek, mini:float, maxi:float,
+                   mid:float) -> tuple[int,int,int]:
         return (round(mini * target.minDmgReturn / 100.0),
                 round(maxi * target.maxDmgReturn / 100.0),
                 round(mid * target.midDmgReturn / 100.0))
-    
+
     ##
     # _shield
     ##
-    def _shield(self, target:RoundLeek, mini:float, maxi:float, mid:float) -> tuple[int,int,int]:
-        return (max(0,round(mini*(1-(target.maxRelativeShield/100))-target.maxAbsoluteShield)),
-                max(0,round(maxi*(1-(target.minRelativeShield/100))-target.minAbsoluteShield)),
-                max(0,round(mid*(1-(target.midRelativeShield/100))-target.midAbsoluteShield)))
+    @staticmethod
+    def _shield(target:RoundLeek, mini:float, maxi:float,
+                mid:float) -> tuple[int,int,int]:
+        return (max(0,round(mini * (1 - (target.maxRelativeShield / 100)) -
+                            target.maxAbsoluteShield)),
+                max(0,round(maxi * (1 - (target.minRelativeShield / 100)) -
+                            target.minAbsoluteShield)),
+                max(0,round(mid * (1 - (target.midRelativeShield / 100)) -
+                            target.midAbsoluteShield)))
 
     ##
     # _lifeSteal
     ##
-    def _lifeSteal(self, shooter:RoundLeek, rmin:int, rmax:int,rmid:int, drmin:int, drmax:int, drmid:int) -> tuple[int,int,int]:
-        return(max(drmin - round(rmax * (shooter.maxWisdom / 1000)),
-                   shooter.minLife - shooter.minTotalLife),
-               max(drmax - round(rmin * (shooter.minWisdom / 1000)),
-                   shooter.maxLife - shooter.maxTotalLife),
-               max(drmid - round(rmid * (shooter.midWisdom / 1000)),
-                   shooter.midLife - shooter.midTotalLife))
+    @staticmethod
+    def _lifeSteal(shooter:RoundLeek, rmin:int, rmax:int,rmid:int, drmin:int, drmax:int,
+                   drmid:int) -> tuple[int,int,int]:
+        return (max(drmin - round(rmax * (shooter.maxWisdom / 1000)),
+                    shooter.minLife - shooter.minTotalLife),
+                max(drmax - round(rmin * (shooter.minWisdom / 1000)),
+                    shooter.maxLife - shooter.maxTotalLife),
+                max(drmid - round(rmid * (shooter.midWisdom / 1000)),
+                    shooter.midLife - shooter.midTotalLife))
 
-    #############################################################################################
+    ####################################################################################
     # Effect functions
-    #############################################################################################
+    ####################################################################################
 
     ##
     # _effectDefault
@@ -231,12 +248,12 @@ class EffectFunctionsMixin(ABC):
         (mini, maxi, mid) = self._targetDmg(shooter.minStrength, shooter.maxStrength, shooter.midStrength)
         (rmini, rmaxi, rmid) = self._shield(target,mini,maxi,mid)
         self._applyDmg(target, rmini, rmaxi, rmid)
-        self._applyErosion(target, Fight.Erosion.DAMAGE, rmini, rmaxi, rmid)
+        self._applyErosion(target, Fight.Erosion.DAMAGE, rmini, rmaxi)
         if target.entity != shooter.entity:
             (drMin, drMax, drMid) = self._dmgReturn(target, mini, maxi, mid)
             (sMin, sMax, sMid) = self._lifeSteal(shooter,rmini,rmaxi,rmid,drMin,drMax,drMid)
             self._applyDmg(shooter, sMin, sMax, sMid)
-            self._applyErosion(shooter, Fight.Erosion.DAMAGE, drMin, drMax, drMid)
+            self._applyErosion(shooter, Fight.Erosion.DAMAGE, drMin, drMax)
 
     ##
     # _effectHeal
@@ -324,7 +341,7 @@ class EffectFunctionsMixin(ABC):
         """Calcul les caracteristiques du shooter et de la target pour cet effet."""
         (mini, maxi, mid) = self._targetDmgRound(shooter.minMagic, shooter.maxMagic, shooter.midMagic)
         self._applyDmg(target, mini, maxi, mid)
-        self._applyErosion(target,Fight.Erosion.POISON, mini, maxi, mid)
+        self._applyErosion(target,Fight.Erosion.POISON, mini, maxi)
         category:str = self.TYPE_TRANSLATOR[self.effectType][1]
         appliedEffect:list[bool|int] = [self.effectType,mid,shooter.entity.id, Fight.turn, False, self.owner.item.id,0]
         dictpush(target.appliedEffectByCategories[category], self.effectType, appliedEffect)
@@ -352,7 +369,8 @@ class EffectFunctionsMixin(ABC):
     ##
     def _effectShackleTP(self, shooter:RoundLeek, target:RoundLeek) -> None:
         """Calcul les caracteristiques du shooter et de la target pour cet effet."""
-        (mini, maxi, mid) = self._targetDmgRound(shooter.minMagic, shooter.maxMagic, shooter.midMagic)
+        mini = self._targetDmgRound(shooter.minMagic, shooter.maxMagic,
+                                    shooter.midMagic)[0]
         target.minTP -= mini
         target.maxTP -= mini
         target.midTP -= mini
@@ -414,7 +432,7 @@ class EffectFunctionsMixin(ABC):
         """Calcul les caracteristiques du shooter et de la target pour cet effet."""
         (rmini, rmaxi, rmid) = self._targetDmgRound(shooter.minScience, shooter.maxScience, shooter.midScience);
         self._applyDmg(target,rmini, rmaxi, rmid)
-        self._applyErosion(target, Fight.Erosion.DAMAGE, rmini, rmaxi, rmid)
+        self._applyErosion(target, Fight.Erosion.DAMAGE, rmini, rmaxi)
         
 
     ##
@@ -446,11 +464,11 @@ class EffectFunctionsMixin(ABC):
         mid = max(0.0, self.tmpMidEffect/100*shooter.midLife)
         (rmini, rmaxi, rmid) = self._shield(target,mini,maxi,mid)
         self._applyDmg(target, rmini, rmaxi, rmid)
-        self._applyErosion(target, Fight.Erosion.DAMAGE, rmini, rmaxi, rmid)
+        self._applyErosion(target, Fight.Erosion.DAMAGE, rmini, rmaxi)
         if target.entity != shooter.entity:
             (drMin, drMax, drMid) = self._dmgReturn(target, mini, maxi, mid)
             self._applyDmg(shooter, drMin, drMax, drMid)
-            self._applyErosion(shooter, Fight.Erosion.DAMAGE, drMin, drMax, drMid)
+            self._applyErosion(shooter, Fight.Erosion.DAMAGE, drMin, drMax)
 
     ##
     # effectNovaDamage
@@ -458,7 +476,7 @@ class EffectFunctionsMixin(ABC):
     def _effectNovaDamage(self, shooter:RoundLeek, target:RoundLeek) -> None:
         """Calcul les caracteristiques du shooter et de la target pour cet effet."""
         (mini, maxi, mid) = self._targetDmgRound(shooter.minScience, shooter.maxScience, shooter.midScience)
-        self._applyErosion(shooter, Fight.Erosion.DAMAGE, mini, maxi, mid)
+        self._applyErosion(shooter, Fight.Erosion.DAMAGE, mini, maxi)
 
     ##
     # effectRawBuffMP

@@ -8,7 +8,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING
 
-from .action import UseChipAction, SetWeaponAction
+from .action import SetWeaponAction, UseChipAction
 from .constants import AOE_DEC_LINE_FACTOR, SET_WEAPON_COST
 from .tool import ChipTool, Tool, WeaponTool
 
@@ -164,13 +164,14 @@ class RoundWeapon(RoundTool):
         """
         self._simulateUseOnCell(Fight.me.weaponTargets(targetCell, self.item),
                                 targetCell)  # TODO: Refaire la fonction manuelle
-    
+
     ##
     # addUseAction
     ##
     def addSetWeaponAction(self) -> None:
         """Ajoute une action setWeapon."""
         self.owner.actionsStack.append(SetWeaponAction(self))
+
 
 ########################################################################################
 # RoundChip
